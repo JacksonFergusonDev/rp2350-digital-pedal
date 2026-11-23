@@ -1,0 +1,44 @@
+Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package / Footprint,Type,Notes
+1,U7,1,Raspberry Pi,RP2350A,"MCU, dual Cortex-M33, 150 MHz",QFN-60 7x7mm,SMD,LCSC C42411118. Main sourcing risk; consign if PCBWay can't source
+2,U8,1,Winbond,W25Q128JVSIQ,"QSPI NOR flash, 16 MB",SOIC-8 208mil,SMD,As in Raspberry Pi RP2350 minimal design
+3,U9,1,AP Memory,APS6404L-3SQR-SN,"QSPI PSRAM, 8 MB, on XIP CS1",SOIC-8,SMD,LCSC C5333729 (stock varies); Mouser has high stock
+4,Y1,1,Abracon,ABM8-272-T3,"Crystal, 12 MHz, 10 pF",3.2x2.5mm 4-pad,SMD,Crystal qualified by Raspberry Pi for RP2350
+5,L1,1,Abracon,AOTA-B201610S3R3-101-T,"Inductor, 3.3 uH, RP2350 core regulator",0806 (2016 metric),SMD,Per RP2350 minimal design; confirm against Hardware design with RP2350
+6,U6,1,Texas Instruments,PCM3060PWR,"Audio codec, 24-bit stereo ADC/DAC",TSSOP-28,SMD,LCSC C2651841. Hardware mode: MODE 220k pull-up
+7,X2,1,JGHC,O3212288153350,"Oscillator, 12.288 MHz, 3.3 V CMOS, 25 ppm",3.2x2.5mm 4-pad,SMD,LCSC C437124. Codec SCKI1/SCKI2
+8,"U1,U5",2,Texas Instruments,TL072CDR,"Dual JFET op-amp",SOIC-8,SMD,
+9,U2,1,Texas Instruments,LP2985-50DBVR,"LDO 5.0 V 150 mA low-noise, codec VCC",SOT-23-5,SMD,
+10,U3,1,Advanced Monolithic Systems,AMS1117-3.3,"LDO 3.3 V 1 A, digital supply",SOT-223,SMD,~0.6 W dissipation; give it copper
+11,U4,1,Aerosemi,MT3608,"Boost converter 5 V -> 9 V, 2 A switch, 1.2 MHz",SOT-23-6,SMD,USB power only; EN pulled low when barrel present. Alt: TI TPS61085
+12,L2,1,TBD,TBD,"Inductor, 22 uH, >=1 A sat, shielded",4x4mm,SMD,Boost inductor
+13,"D1,D3,D4",3,MDD,SS14,"Schottky 1 A 40 V",SMA (DO-214AC),SMD,Reverse polarity + diode-OR + boost rectifier
+14,D2,1,Littelfuse,SMBJ15A,"TVS 15 V",SMB (DO-214AA),SMD,Optional input clamp
+15,"D5,D6",2,Nexperia,BAV99,"Dual switching diode, input ESD clamp",SOT-23,SMD,
+16,"D7,D8",2,Diodes Inc,1N4148W,"Switching diode, relay flyback",SOD-123,SMD,
+17,U10,1,STMicroelectronics,USBLC6-2SC6,"USB ESD protection",SOT-23-6,SMD,
+18,J4,1,GCT,USB4105-GF-A,"USB-C receptacle, USB 2.0, 16-pin",SMD + THT pegs,SMD,
+19,"K1,K2",2,Hongfa,HFD2/005-M,"Signal relay DPDT 5 V non-latching",DIP-8 20.2x10.2mm,THT,Confirm non-latching suffix; alt: Panasonic TQ2-5V
+20,"Q1,Q2",2,Nexperia,MMBT3904,"NPN, relay drivers",SOT-23,SMD,
+21,FB1,1,Murata,BLM18PG221SN1D,"Ferrite bead 220R @100MHz",0603,SMD,Codec VDD filter
+22,"SW1,SW2",2,TBD,TBD,"Tactile switch, BOOTSEL and RUN",SMD 4x4mm,SMD,Internal service buttons
+23,"R1",1,,,"2.2 MOhm 1%",0603,SMD,Input pulldown
+24,"R3",1,,,"1 MOhm 1%",0603,SMD,Input bias
+25,"R2,R10,R10R,Rpot1-4",7,,,"1 kOhm 1%",0603,SMD,RF filter / output isolation / pot filters
+26,"R5,R8,R8R,Rb1,Rb2",5,,,"10 kOhm 1%",0603,SMD,Gain / output input / Vbias divider
+27,"R9,R9R",2,,,"7.5 kOhm 1%",0603,SMD,Output gain -0.75
+28,"R7",1,,,"470 Ohm 1%",0603,SMD,Anti-alias
+29,"R11,R11R",2,,,"100 kOhm 1%",0603,SMD,Output pulldowns
+30,"Rmode",1,,,"220 kOhm 5%",0603,SMD,PCM3060 MODE strap
+31,"Rcc1,Rcc2",2,,,"5.1 kOhm 1%",0603,SMD,USB-C CC pulldowns
+32,"Rusb1,Rusb2",2,,,"27 Ohm 1%",0603,SMD,USB D+/D- series
+33,"Rf",1,,,"47 Ohm 1%",0805,SMD,Op-amp rail filter
+34,"R_misc",10,,,"Various (10k pull-ups, LED, base, boost feedback)",0603,SMD,Values set at schematic capture
+35,"C1",1,,,"47 nF C0G 50 V",1206,SMD,Input coupling (C0G)
+36,"C2",1,,,"220 pF C0G 50 V",0603,SMD,RF filter
+37,"C3",1,,,"4.7 nF C0G 50 V",0805,SMD,Anti-alias
+38,"Cf,C6,C6R",3,,,"100 pF / 470 pF / 470 pF C0G 50 V",0603,SMD,Op-amp feedback
+39,"C4,C5,C5R,C7,C7R,Cvinr",6,,,"10 uF X7R 25 V (or electrolytic)",1206,SMD,Coupling caps
+40,"Cbulk",3,,,"100 uF 25 V electrolytic",6.3x7.7mm SMD can,SMD,Input bulk / rail filter
+41,"Cdec",30,,,"100 nF X7R 25 V",0402,SMD,Decoupling (RP2350 minimal design + codec + op-amps)
+42,"C10u",10,,,"10 uF X5R 25 V",0805,SMD,Regulator / VCOM / bulk decoupling
+43,"Cxtal1,Cxtal2",2,,,"15 pF C0G",0402,SMD,Crystal load (per minimal design)

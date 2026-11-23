@@ -46,7 +46,7 @@ USB-C CC1/CC2 ─► 5.1 kΩ to GND each (USB-C sources supply 5 V)
 | D1 | SS14 Schottky, series | Reverse-polarity protection, and one half of the diode-OR |
 | D2 | SMBJ15A TVS (optional) | Clamps spikes and wrong adapters |
 | J4 | USB-C receptacle (16-pin, USB 2.0) + 2 × 5.1 kΩ CC pulldowns + USB ESD diode array | Data + 5 V power |
-| U4 | Boost converter, 5 → ~9 V (TPS61040/TPS61023 class, ~1 MHz) + inductor + LC output filter | Same headroom on USB as on 9 V |
+| U4 | Boost converter, 5 → ~9 V, **≥1.5 A switch** (MT3608 or TI TPS61085, ~1.2 MHz) + 22 µH inductor + LC output filter | Same headroom on USB as on 9 V. The 9 V rail carries the whole ~200 mA load on USB power, so small 400 mA-switch parts (TPS61040 class) are too weak |
 | Q/R | Divider (or small PFET) from barrel to U4 EN | **Boost off whenever 9 V is present** |
 | D4 | SS14 Schottky | Other half of the diode-OR |
 | R+C | 47 Ω + 100 µF | Filters the op-amp rail → **≈8.7 V** |
