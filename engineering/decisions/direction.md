@@ -1,5 +1,7 @@
 # RP2350 Digital Pedal: Direction and Decisions
 
+> **Currency:** this project uses **CAD**. Prices below are marked **US$** where they came from USD sources; convert at roughly 1.4 CAD per USD.
+
 Status (2026-11-23): §1–4 decided as recommended. Open items are in the checklist at the bottom.
 
 ---
@@ -41,7 +43,7 @@ C++ has less friction for real-time audio, and every reference design is written
 **Recommendation: multi-effect, with a small OLED + rotary encoder + 3–4 pots.**
 
 - **Knob/pots only:** works for 2–4 fixed effects with a selector switch. When you change effects, the pots map to new parameters and you can't see what they do. This gets painful past about 4 effects.
-- **Encoder + screen:** you can see the effect name, parameter values, presets, and tuner. A 0.96"/1.3" 128×64 I2C OLED (SSD1306/SH1106) costs about $3 and is easy to drive.
+- **Encoder + screen:** you can see the effect name, parameter values, presets, and tuner. A 0.96"/1.3" 128×64 I2C OLED (SSD1306/SH1106) costs about US$3 and is easy to drive.
 - **Hybrid (recommended):** 3–4 pots for "live" parameters (shown on screen with their current function), plus 1 encoder w/ push for menus and effect selection. Footswitches: **bypass** + **preset/tap-tempo**.
 - The Pico 2 **W** opens up a phone/browser editor over Wi-Fi as a stretch goal (see §6, it has a catch).
 
@@ -56,28 +58,26 @@ Suggested v1 effect set: clean boost/overdrive, delay (tap tempo), chorus/flange
 - Forum posts say the tool has sometimes offered only the 125B. Check which enclosures it lists before we lay out the panel.
 - I'll generate the hole list directly from the PCB layout (pots, encoder, LEDs, footswitches, jacks), so the drill template and PCB come from one source of truth.
 
-**Watch out: the screen.** As far as I know, Tayda's service drills **round holes only**, so a rectangular OLED window isn't possible with it. I need to confirm this. Options:
-1. Have Tayda drill the round holes, then cut the OLED window by hand (drill + file) using a printed guide.
-2. Use a PCBWay CNC-machined aluminum enclosure, or have PCBWay CNC the window (may fall under the sponsorship).
-3. Mount the display behind a 3D-printed or acrylic bezel.
+**The screen window: solved.** Tayda's Box Tool supports rectangles and triangles as well as round holes, so Tayda cuts the OLED window as a rectangle, with no hand work.
 
 **Enclosure size:** **1590BB** (119 × 94 mm) is my pick for 4 pots + encoder + screen + 2 footswitches. A 125B is possible with top-mounted jacks but tight.
 
 ## 5. Parts sourcing: PCBWay vs Tayda vs AliExpress vs local
 
 ### PCBWay sponsorship: what it means for the design
+
 - It **mainly covers assembly** (plus fab and usually shipping). Components come from third-party suppliers, and **expensive parts may not be fully covered.** So: keep the BOM lean, avoid exotic or pricey parts, and prefer parts PCBWay can source easily.
 - **Customs fees are on us.** Budget for import duties on the shipment.
 - The flow: build a normal PCBA order, add it to the cart with the delivery address, send them the product number, and **stop before checkout**. They review it and decide what they'll cover.
 - The **deliverable is GitHub + blog content** highlighting PCBWay. That's another reason for open hardware: KiCad files, BOM, build log and photos in this repo, with a README credit.
-- The design was described to them as a Pico 2 W pedal. We're switching to the **plain Pico 2** (see §6.5) and will tell them in the timeline email.
+- The design was described to them as a Pico 2 W pedal. The final board uses the **RP2350 chip directly** (§8), with no Pico module and no Wi-Fi. Tell them in the timeline email.
 
 | Source | What to get | Why |
 |---|---|---|
-| **PCBWay (PCBA)** | Bare PCB + **all SMD parts**: codec, op-amps, LDOs/buck, ESD, passives, crystal, relay (if used), **and the Pico 2** (castellated module, machine-placed). Optionally board-mounted through-hole parts PCBWay stocks (headers, DC jack) | Assembly labor is what the sponsorship covers, so push as much soldering onto them as possible, as long as the parts are cheap |
+| **PCBWay (PCBA)** | Bare PCB + **all SMD parts**: codec, op-amps, LDOs/buck, ESD, passives, crystal, relays, **and the RP2350A + flash + PSRAM + crystal** (see §8). Optionally board-mounted through-hole parts PCBWay stocks (headers, DC jack) | Assembly labor is what the sponsorship covers, so push as much soldering onto them as possible, as long as the parts are cheap |
 | **Tayda** | Enclosure + drill + UV print, 3PDT/soft-touch footswitches, Alpha pots, knobs, encoder, 1/4" jacks, DC jack, LED bezels, standoffs | Cheap pedal-specific parts. Their pots/jacks match the Box Tool's hole sizes |
 | **AliExpress** | OLED modules, codec breakout boards for the prototype stage, spare knobs | Cheapest, but 2–4 week shipping and variable quality. Use it only for non-critical parts or where a dud is easy to replace |
-| **Local (e.g. Micro Center)** | Genuine Pico 2 ×2–3, breadboard, jumpers, a few op-amps/caps for prototyping | Available now, so we can start prototyping today |
+| **Local electronics store** | Genuine Pico 2 ×2–3 (prototype only), breadboard, jumpers, a few op-amps/caps for prototyping | Available now, so we can start prototyping today |
 
 Rule of thumb: **anything on the PCB → PCBWay. Anything panel-mounted or mechanical → Tayda. Prototyping odds and ends → local/Ali.** I'll make panel parts through-hole, hand-soldered, and wired or board-mounted. That keeps assembly cheap and lets you swap parts later.
 
@@ -102,15 +102,43 @@ Rule of thumb: **anything on the PCB → PCBWay. Anything panel-mounted or mecha
 
 ---
 
+## 8. Final PCB: RP2350A chip-down. DECIDED
+
+**Decision:** prototype on a Pico 2 module (breadboard), then put the **bare RP2350A chip directly on the final PCB** with 16 MB flash + 8 MB PSRAM, with PCBWay sourcing and placing it. The firmware carries over unchanged because it's the same chip.
+
+| | Pico 2 module on the PCB | RP2350A chip-down |
+|---|---|---|
+| Parts cost | ~US$5 module | ~US$1.10 chip + ~US$1.50 (16 MB flash, 12 MHz crystal, inductor, caps) |
+| Extra RAM | None possible (the module's QSPI bus isn't exposed) | **8 MB PSRAM** (APS6404L-class, ~US$1) on QSPI CS1 → **~87 s** of mono delay/looper memory instead of ~4 s |
+| ADC pins for pots | 3 | **4** (GPIO26–29, since there's no VSYS sense) |
+| USB-C | Pads under the module's test points (needs checking) | Wired straight to the chip |
+| Noise | Good | Slightly better: full control of the ground plane and supplies (the RP2350 still has its own internal switching core regulator) |
+| Risk | Very low | First board might not boot. Mitigated by copying Raspberry Pi's official minimal KiCad design |
+| Hand prototyping | Breadboard-friendly | QFN-60, needs reflow, so PCBWay does it (sponsored assembly) |
+
+How to check PCBWay can supply it: their turnkey assembly sources parts from distributors (RP2350A is stocked at LCSC and DigiKey, ~US$1.10–1.70). Upload a BOM to the **PCBWay assembly quote** (pcbway.com/quotesmt.aspx). It's free, needs no payment, and comes back with a price for each line or flags anything they can't get. We can also simply ask PCBWay before ordering. The fallback is consigning the chips (buying them ourselves and sending them in).
+
+**Evaluated: Waveshare RP2350-USB-C module** (PCBWay gift shop, US$5.49). It's an RP2350A on a small castellated board with 2 MB flash, **no PSRAM**, **15 GPIO**, an RT9013 3.3 V LDO and 2 USB-C ports: the main one is the RP2350's native USB (programming/power), and the second is a "PIO-USB" port, a software USB host for plugging in USB devices like a MIDI controller. The male/female wording comes from its two variants: RP2350-USB-C has a female PIO-USB port, RP2350-USB-CM a male plug. **Not a fit:** no PSRAM, and 15 GPIO is fewer than we need (~20). Chip-down stays the plan. Its [schematic](https://github.com/waveshareteam/RP2350-USB-C/blob/main/hardware/schematics/RP2350-USB-C.pdf) is a handy second reference for an RP2350 + USB-C layout.
+
+References: [Hardware design with RP2350](https://pip-assets.raspberrypi.com/categories/1214-rp2350/documents/RP-008280-DS-2-hardware-design-with-rp2350.pdf) (includes minimal KiCad designs), [RP2350 on general sale](https://www.raspberrypi.com/news/rp2350-now-available-to-buy-a-high-performance-secure-microcontroller-for-your-next-project/), [LCSC RP2350A](https://www.lcsc.com/product-detail/C42411118.html), [PCBWay assembly FAQ](https://pcbway.com/assembly-faq.html).
+
+---
+
 ## Decisions needed from you
+
 - [x] Firmware: our own, borrowing from reference projects
 - [x] Language: C++ on the Pico SDK
-- [x] UI: encoder + OLED + 3 pots (Pico 2 has 3 ADC pins), 2 soft-touch footswitches
-- [x] Bypass: non-latching relay, unpowered = bypass (see docs/ANALOG.md)
-- [x] Analog front end: first pass in docs/ANALOG.md (TL072, unity gain)
-- [x] Wi-Fi: none. Plain Pico 2 (non-W)
-- [ ] Mono or stereo? (default for now: mono in, mono out, stereo-capable codec; see docs/CODEC.md)
+- [x] UI: encoder + OLED + 4 pots (chip-down RP2350A frees the 4th ADC input), 2 soft-touch footswitches
+- [x] Bypass: non-latching relay, unpowered = bypass (see [analog front end](../analog-front-end.md#4-bypass-relay-true-bypass))
+- [x] Analog front end: first pass in [analog front end](../analog-front-end.md) (TL072, unity gain)
+- [x] Wi-Fi: none. Plain Pico 2 (non-W) for prototyping
+- [x] Mono in, **stereo out** (2 output jacks, sums to mono when only L is plugged in)
+- [x] Clip LED (firmware-driven)
+- [x] OLED window: Tayda rectangle cutout
+- [x] Power: 9 V barrel + USB-C (data + full power; boost off when barrel present), see [analog front end §1](../analog-front-end.md#1-power-decided-9-v-barrel--usb-c-either-one-runs-the-whole-pedal)
 - [x] Enclosure: 1590BB
-- [x] Codec: TI PCM3060 (see docs/CODEC.md)
+- [x] Codec: TI PCM3060 (see [codec decision](codec.md))
 - [x] Share the PCBWay sponsorship details
+- [x] Final PCB: RP2350A chip-down + 16 MB flash + 8 MB PSRAM (§8). The Pico 2 module is for the breadboard prototype only
+- [x] Licenses: GPL-3.0-or-later for code, CERN-OHL-S-2.0 for hardware, CC-BY-SA-4.0 for docs (copyleft on both, so derivatives stay open)
 - [ ] Email PCBWay with a timeline once parts sourcing and the full plan are underway

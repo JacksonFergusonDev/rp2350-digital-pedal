@@ -1,8 +1,11 @@
 # Audio Codec Selection
 
+> **Currency:** this project uses **CAD**. Prices below are marked **US$** where they came from USD sources; convert at roughly 1.4 CAD per USD.
+
 Status: **DECIDED 2026-11-23: TI PCM3060** (PCM3060PWR, TSSOP-28). The breadboard prototype will confirm it.
 
 ## What we need
+
 - Stereo-capable 24-bit ADC + DAC at 48 kHz. The pedal is mono for now, so the second channel is spare.
 - **ADC noise matters most.** The guitar signal is small, so the input converter sets the noise floor.
 - Active production and stock at LCSC-type suppliers, so PCBWay can source it cheaply (sponsorship constraint).
@@ -16,7 +19,7 @@ Status: **DECIDED 2026-11-23: TI PCM3060** (PCM3060PWR, TSSOP-28). The breadboar
 | ADC dynamic range | 99 dB | 114 dB | ~94 dB SNR (A-wt) | ~95 dB* | n/a |
 | DAC dynamic range | 104 dB | 114 dB | ~98 dB* | ~96 dB* | n/a |
 | Status | Active | CS4272-CZZ **obsolete**. CS4272K is the recommended replacement and is in production | Active | Active | **EOL** (last delivery Dec 2023) |
-| Approx. price (qty 1) | ~$3–5 (LCSC C2651841) | ~$4–12, varies a lot | ~$2–4* | ~$1* | — |
+| Approx. price (qty 1) | ~US$3–5 (LCSC C2651841) | ~US$4–12, varies a lot | ~US$2–4* | ~US$1* | — |
 | Package | TSSOP-28 | TSSOP-28 | QFN-32 | QFN-28 | — |
 | Control | **Hardware pins (no I2C needed)** or I2C/SPI | Standalone pins or I2C/SPI | I2C only, many registers | I2C, many registers | — |
 | Analog supply | 5 V (more headroom) | 5 V analog, 3.3 V digital | 3.3 V | 3.3 V | — |
@@ -28,25 +31,29 @@ Status: **DECIDED 2026-11-23: TI PCM3060** (PCM3060PWR, TSSOP-28). The breadboar
 Sources: [PCM3060 datasheet](https://www.ti.com/lit/gpn/PCM3060), [CS4272 product page](https://cirrus.com/products/cs4272), [CS4272-CZZ obsolete at DigiKey](https://www.digikey.com/en/products/detail/cirrus-logic-inc/CS4272-CZZ/923162), [CS4272K-CZZ](https://www.digikey.com/en/products/detail/cirrus-logic-inc/CS4272K-CZZ/16529581), [WM8960 datasheet](https://cdn.sparkfun.com/assets/a/3/a/7/4/WM8960_datasheet_v4.2.pdf), [Cirrus EOL list](https://cirrus.com/products/eol), [LCSC PCM3060PWR](https://www.lcsc.com/product-detail/C2651841.html), [LCSC CS4272-CZZR](https://www.lcsc.com/product-image/C2151111.html), [Daisy Seed PCM3060 thread](https://forum.electro-smith.com/t/advice-needed-on-adding-external-codec/4518), [PicoFX](https://github.com/DavidMolTor/PicoFX), [Rust CS4272 driver](https://github.com/samuelleeuwenburg/cs4272).
 
 ## Ruled out
+
 - **WM8731**: end-of-life, and Cirrus advises against it for new designs. Its THD+N is also widely reported as weak for guitar.
 - **WM8960 / ES8388**: cheap, but these are consumer chips built for headphones and microphones, with lower ADC performance and long register setup. The WM8960 is still handy as a quick breakout-board sanity test, but not for the final board.
 
 ## Recommendation: **TI PCM3060**, with CS4272K as the upgrade path
 
 Why PCM3060:
+
 1. **Active part, cheap, and stocked** at LCSC, so it's friendly to the sponsorship (they may not fully cover pricey parts).
 2. **Proven for exactly this job.** Electro-Smith moved the Daisy Seed to it when the WM8731 went EOL, and a lot of guitar pedals now run on it.
 3. **Hardware control mode**: a few strap pins configure it, with no I2C driver needed for audio to flow. Less firmware to debug at bring-up.
 4. **5 V analog supply** gives more input swing and headroom than the 3.3 V consumer codecs.
-5. **TSSOP-28**: PCBWay can place it, and we can hand-solder it onto a $1 adapter board for the breadboard prototype.
+5. **TSSOP-28**: PCBWay can place it, and we can hand-solder it onto a US$1 adapter board for the breadboard prototype.
 6. 99 dB ADC dynamic range is roughly where a guitar rig's own noise (pickups, cable, amp) takes over.
 
 Trade-offs:
+
 - ~~Differential DAC output needs a diff-to-SE op-amp stage.~~ **Not needed.** Hardware mode has a single-ended output option, and per the datasheet it gives up only ~1 dB (dynamic range: 103 dB single-ended vs 104 dB differential).
 - The **ADC input impedance is only 10 kΩ**, so the guitar must go through a high-impedance buffer first (we planned one anyway).
 - The CS4272K is about 15 dB quieter on paper. It stays the fallback if the prototype noise floor disappoints. Its pinout differs, so that decision has to happen before PCB layout.
 
 ## Confirmed configuration (from the TI datasheet, SLAS533B)
+
 Hardware ("H/W") control mode, so **no I2C/SPI driver is needed** to get audio running:
 
 | Pin | Name in H/W mode | Strap | Result |
@@ -58,6 +65,7 @@ Hardware ("H/W") control mode, so **no I2C/SPI driver is needed** to get audio r
 | 15 | RST | RP2350 GPIO (or RC) | Active-low reset/power-down. MODE is sampled at reset |
 
 Electrical facts that drive the schematic:
+
 - **Supplies:** VCC (pin 24) = **5 V analog**, VDD (pin 7) = **3.3 V digital**. Digital inputs are 5 V tolerant and outputs swing to ~3.3 V, so they connect **directly to the RP2350** with no level shifting.
 - **ADC input:** full scale = 0.6 × VCC = **3 Vp-p** at 5 V, biased at VCC/2 internally, **10 kΩ input impedance**. TI's typical circuit AC-couples it with 4.7 µF (≈3 Hz high-pass).
 - **DAC output (single-ended):** full scale = 0.8 × VCC = **4 Vp-p**, centered at VCC/2. Needs AC coupling and a load ≥5 kΩ (AC-coupled). Use VOUTL+/VOUTR+ and leave the "–" pins **open**.
@@ -66,32 +74,35 @@ Electrical facts that drive the schematic:
 - **Separate clock pins:** ADC uses SCKI1/BCK1/LRCK1, DAC uses SCKI2/BCK2/LRCK2. System clock ratios: 256/384/512/768 fs for the ADC.
 
 ## Clocking: decided
-Both codec sections need a **system clock in sync with the audio**: 256 × 48 kHz = **12.288 MHz**. The Pico 2's 150 MHz clock doesn't divide down to that cleanly, and a fractional divider adds jitter, which turns into noise. So:
 
-```
+Both codec sections need a **system clock in sync with the audio**: 256 × 48 kHz = **12.288 MHz**. The RP2350's 150 MHz clock doesn't divide down to that cleanly, and a fractional divider adds jitter, which turns into noise. So:
+
+```text
 12.288 MHz oscillator ──► SCKI1 + SCKI2
 PCM3060 ADC (master, IFMD=HIGH) ──► BCK1/LRCK1 ──┬──► BCK2/LRCK2 (DAC slave)
                                                  └──► RP2350 PIO (I2S slave)
 DOUT ──► RP2350 PIO in        RP2350 PIO out ──► DIN
 ```
 
-- **One ~$1 oscillator** clocks the whole codec. The ADC generates the bit/word clocks, and the DAC and RP2350 follow them. Every clock comes from one crystal, so nothing drifts.
+- **One ~US$1 oscillator** clocks the whole codec. The ADC generates the bit/word clocks, and the DAC and RP2350 follow them. Every clock comes from one crystal, so nothing drifts.
 - The **RP2350 runs as I2S slave**. A PIO program waits on BCK/LRCK edges (PIO handles this easily), and the CPU clock stays free at 150 MHz.
 - Only 4 GPIOs are needed (BCK, LRCK, DOUT, DIN), plus 1 for RST.
 
 ## Mono vs stereo
+
 Default: **mono in, mono out**. The codec is stereo anyway, so the PCB can route the second channel to pads or a jack later at almost no cost. Stereo effects (ping-pong delay, wide chorus) would need a stereo output jack. That's cheap to add now if you want it.
 
 ## Next: breadboard prototype parts
+
 | Part | Qty | Source |
 |---|---|---|
-| Raspberry Pi Pico 2 (non-W) | 2 | Local (Micro Center) |
+| Raspberry Pi Pico 2 (non-W) | 2 | Local electronics store |
 | PCM3060PWR | 3 | DigiKey / Mouser (LCSC is cheaper but ships from China) |
 | TSSOP-28 to DIP adapter boards | 3–5 | AliExpress / Amazon / local |
 | 12.288 MHz 3.3 V crystal oscillator (DIP-8/DIP-14 can is easiest on a breadboard) | 2 | DigiKey / Mouser |
 | TL072 op-amps (input buffer + output buffer) | 4 | Tayda |
 | 220 kΩ resistors (MODE strap), 4.7 µF + 10 µF + 0.1 µF caps | few | Tayda |
-| 78L05 5 V regulator (9 V → 5 V for VCC and Pico VSYS; prototype only, the PCB gets a low-noise LDO) | 3 | Tayda |
+| 78L05 5 V regulator (9 V → 5 V for codec VCC and Pico 2 VSYS on the breadboard; the PCB uses the regulators in the [analog front end](../analog-front-end.md)) | 3 | Tayda |
 | 1/4" jacks, 9 V supply, breadboard, jumpers | — | Tayda / local |
 
 Firmware milestone 1: PIO I2S in → out passthrough at 48 kHz, then measure the noise floor with nothing plugged in.
