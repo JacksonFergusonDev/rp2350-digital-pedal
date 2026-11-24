@@ -16,4 +16,5 @@ This directory holds contributor references and the evidence behind design decis
 - [Audio codec](decisions/codec.md): why the TI PCM3060, its hardware-mode configuration and the clocking scheme.
 - [Op-amp](decisions/op-amp.md): why the TL072H instead of the classic TL072 (input range on a single 8.7 V rail), with the corrected noise budget.
 - [MCU circuit and pin map](decisions/mcu.md): the RP2350A core copied from Raspberry Pi's minimal design, the PSRAM and USB additions, and the GPIO assignment (an invariant).
+- [Panel parts](decisions/panel-parts.md) (proposed): Tayda shortlist for pots, encoder, OLED, footswitches, jacks, DC jack, LEDs and bezels, and the case for PCB-mounting most of them.
 - [Prototype strategy](decisions/prototype-strategy.md): skipping the full breadboard for a debug-friendly Rev A PCB, and what would trigger a Rev B.
