@@ -17,6 +17,7 @@ The maintainer handoff: where things stand, what's open and what's next. Update 
 
 ## Unresolved
 
+- Decide the design changes proposed by the [reference research](engineering/reference-projects.md#proposed-actions): 2-pole output filter, PhotoMOS output mute, filtered OLED supply, BOOTSEL on the encoder switch, 4-layer board.
 - Pick the panel parts from the [shortlist](engineering/decisions/panel-parts.md): OLED, LED colours, bezels, pot shaft and knobs. The Bypass and jacks and Controls and UI sheets wait for this.
 - Confirm PCBWay can source the RP2350A, PSRAM, relays, LP2985-50, TL072H and the 12.288 MHz oscillator, with a free BOM quote. Otherwise consign them.
 - Email PCBWay with a timeline once parts sourcing and the full plan are underway.

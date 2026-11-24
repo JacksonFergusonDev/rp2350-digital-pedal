@@ -6,6 +6,8 @@ This directory holds contributor references and the evidence behind design decis
 
 - [Analog front end](analog-front-end.md) covers power (9 V barrel and USB-C), the input buffer, the stereo output stage, relay bypass, controls, the noise budget and layout rules.
 
+- [Reference projects and lessons learned](reference-projects.md): open RP2350, Daisy Seed and other pedal projects, their licenses, and the mistakes they made that we should avoid.
+
 ## Hardware design files
 
 - [KiCad project](../hardware/kicad/README.md): schematic sheets, conventions and review status.
