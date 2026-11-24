@@ -13,11 +13,11 @@ The maintainer handoff: where things stand, what's open and what's next. Update 
 
 ## Current
 
-- Schematic capture in KiCad: four sheets drafted (codec, audio input, audio output, MCU). Next: Power, then Bypass and jacks, then Controls and UI. Then review all sheets in the KiCad editor.
+- Schematic capture in KiCad: four sheets drafted (codec, audio input, audio output, MCU), with the five changes from the [reference research](engineering/reference-projects.md#actions-taken). Next: Power, then Bypass and jacks, then Controls and UI. Then review all sheets in the KiCad editor.
 
 ## Unresolved
 
-- Decide the design changes proposed by the [reference research](engineering/reference-projects.md#proposed-actions): 2-pole output filter, PhotoMOS output mute, filtered OLED supply, BOOTSEL on the encoder switch, 4-layer board.
+- Confirm the CPC1017N pinout and LCSC stock ([output mute](engineering/decisions/output-mute.md)).
 - Pick the panel parts from the [shortlist](engineering/decisions/panel-parts.md): OLED, LED colours, bezels, pot shaft and knobs. The Bypass and jacks and Controls and UI sheets wait for this.
 - Confirm PCBWay can source the RP2350A, PSRAM, relays, LP2985-50, TL072H and the 12.288 MHz oscillator, with a free BOM quote. Otherwise consign them.
 - Email PCBWay with a timeline once parts sourcing and the full plan are underway.

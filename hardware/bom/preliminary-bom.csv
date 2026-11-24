@@ -19,7 +19,7 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package / Foot
 18,J4,1,GCT,USB4105-GF-A,"USB-C receptacle, USB 2.0, 16-pin",SMD + THT pegs,SMD,
 19,"K1,K2",2,Hongfa,HFD2/005-M,"Signal relay DPDT 5 V non-latching",DIP-8 20.2x10.2mm,THT,Confirm non-latching suffix; alt: Panasonic TQ2-5V
 20,"Q1,Q2",2,Nexperia,MMBT3904,"NPN, relay drivers",SOT-23,SMD,
-21,FB1,1,Murata,BLM18PG221SN1D,"Ferrite bead 220R @100MHz",0603,SMD,Codec VDD filter
+21,"FB1,FB2",2,Murata,BLM18PG221SN1D,"Ferrite bead 220R @100MHz",0603,SMD,Codec VDD and OLED supply filters
 22,"SW1,SW2",2,TBD,TBD,"Tactile switch, BOOTSEL and RUN",SMD 4x4mm,SMD,Internal service buttons
 23,"R1",1,,,"2.2 MOhm 1%",0603,SMD,Input pulldown
 24,"R3",1,,,"1 MOhm 1%",0603,SMD,Input bias
@@ -42,3 +42,7 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package / Foot
 41,"Cdec",30,,,"100 nF X7R 25 V",0402,SMD,Decoupling (RP2350 minimal design + codec + op-amps)
 42,"C10u",10,,,"10 uF X5R 25 V",0805,SMD,Regulator / VCOM / bulk decoupling
 43,"Cxtal1,Cxtal2",2,,,"15 pF C0G",0402,SMD,Crystal load (per minimal design)
+44,"U11,U12",2,Littelfuse,CPC1017NTR,"PhotoMOS relay 1-Form-A, output mute",SOP-4,SMD,Confirm LCSC stock
+45,D9,1,Nexperia,BAT54W,"Schottky diode, encoder BOOTSEL",SOT-323,SMD,
+46,"R19,R33",2,,,"750 Ohm 1%",0805,SMD,Output filter
+47,"C18,C19",2,,,"3.3 nF C0G 50 V",0805,SMD,Output filter

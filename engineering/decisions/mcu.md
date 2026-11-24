@@ -24,7 +24,8 @@ The RP2350A, flash, crystal and core regulator are copied from Raspberry Pi's **
 - **33 Ω series resistor (R50)** on I2S_DIN at the RP2350, matching the series resistors at the codec's drivers.
 - **CODEC_SCKI to GPIO20 (GPIN0)** through a DNP 0 Ω resistor (R51). If the ADC-master clock scheme fails, fit R51 and firmware can clock from the codec's 12.288 MHz. See the [codec decision](codec.md#schematic-options-rev-a).
 - **OLED on I2C** with 4.7 kΩ pull-ups. I2C needs 2 pins against 5 for SPI, and a 128×64 frame (1 KB) takes about 25 ms at 400 kHz, fast enough for a menu.
-- **2×5 expansion header** with the spare GPIOs, UART0 for debug output, and UART1 on GPIO4/5 for MIDI later.
+- **2×5 expansion header** with the spare GPIOs (1, 4, 5, 19), UART0 for debug output, and UART1 on GPIO4/5 for MIDI later.
+- **Filtered OLED supply** `+3V3_OLED` (FB2, C59, C61): see the [OLED supply decision](oled-supply.md).
 
 ## GPIO pin map
 
@@ -40,7 +41,7 @@ Pin functions are from the RP2350 datasheet (build f6dffdf503a8), Table 677. PIO
 | 5 | 8 | EXP_GPIO5 | UART1 RX (spare) | MIDI in later |
 | 6 | 9 | ENC_A | Encoder A | Grouped with the other panel inputs |
 | 7 | 10 | ENC_B | Encoder B | |
-| 8 | 12 | ENC_SW | Encoder push | |
+| 8 | 12 | ENC_SW | Encoder push | Also enters BOOTSEL when held at power-up, through D9 ([BOOTSEL decision](bootsel-access.md)). External 10 kΩ pull-up R57 |
 | 9 | 13 | FSW_1 | Footswitch 1 (bypass) | |
 | 10 | 14 | FSW_2 | Footswitch 2 (tap or preset) | |
 | 11 | 15 | LED_FX | Effect-on LED | PWM for dimming |
@@ -50,7 +51,7 @@ Pin functions are from the RP2350 datasheet (build f6dffdf503a8), Table 677. PIO
 | 15 | 19 | BARREL_DETECT | 9 V barrel present | Firmware knows which supply is in use |
 | 16 | 27 | UART0_TX | Debug UART | Expansion header |
 | 17 | 28 | UART0_RX | Debug UART | Expansion header |
-| 18 | 29 | EXP_GPIO18 | Spare | Expansion header |
+| 18 | 29 | OUT_MUTE | PhotoMOS output mute | Was a spare; see the [output mute decision](output-mute.md) |
 | 19 | 31 | EXP_GPIO19 | Spare | Expansion header |
 | 20 | 32 | MCU_GPIN0 | CLOCK GPIN0 (optional) | Clock-input pin, through DNP R51 |
 | 21 | 33 | I2S_BCK | PIO input | BCK, LRCK and DOUT are consecutive (21 to 23), so one PIO `in` mapping covers them |

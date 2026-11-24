@@ -99,22 +99,25 @@ The op-amps are TL072H, not the classic TL072: the classic part isn't specified 
 ## 3. Output stage
 
 ```text
-VOUTL+ (pin 20) ── C5 10µF ── R8 10k ──┬── U1B(−)      U1B(+) ── Vbias
-(VOUTL− pin 19: open)                  ├── R9 7.5k ──┐
-                                       └── C6 470p ──┴── U1B out ── R10 1k ── C7 10µF ──┬── to relay (effect out)
-                                                                                         R11 100k
-                                                                                         GND
+VOUTL+ (pin 20) ── C5 10µF ── R8 10k ──┬── R19 750 ──┬── U1B(−)      U1B(+) ── Vbias
+(VOUTL− pin 19: open)                  │             └── C6 470p ──┐
+                                       ├── C18 3n3 ── GND           │
+                                       └── R9 7.5k ─────────────────┴── U1B out ── R10 1k ── C7 10µF ──┬── to relay (effect out)
+                                                                                                         R11 100k
+                                                                                                         GND
 ```
 
 | Part | Value | Why |
 |---|---|---|
 | C5 | 10 µF | DAC is centered at 2.5 V, op-amp at 4.35 V. The 10 kΩ input gives a 1.6 Hz high-pass. The 10 kΩ load meets the DAC's ≥5 kΩ AC-coupled spec |
 | R8/R9 | 10k / 7.5k | **Gain −0.75**: DAC full scale 4 Vp-p → **3 Vp-p**, matching the input, so 0 dBFS in = 0 dBFS out = unity |
-| C6 | 470 pF C0G | Reconstruction low-pass at **45 kHz**, which removes the DAC's out-of-band noise |
+| R19, C18, C6 | 750 Ω / 3.3 nF C0G / 470 pF C0G | **2-pole multiple-feedback low-pass at 54 kHz** (Q about 0.71), TI's own example circuit (SLAS533B Figure 34c). Removes the DAC's out-of-band noise. See the [output filter decision](decisions/output-filter.md) |
 | R10 | 1 kΩ | Keeps the op-amp stable when driving long cables. Short-circuit protection |
 | C7 + R11 | 10 µF + 100 kΩ | Output coupling. R11 holds the jack side at 0 V, so the relay switches without a pop |
 
 The inverting stage flips polarity. **Firmware negates the output samples** to compensate, which costs nothing. In exchange it saves parts compared with a divider + Sallen-Key filter.
+
+The right channel's filter parts are R33 and C19.
 
 **Stereo:** the right channel is an identical copy (VOUTR+ pin 18 → U5A, same values), with VOUTR− (pin 17) left open.
 
@@ -130,7 +133,7 @@ The inverting stage flips polarity. **Firmware negates the output samples** to c
   - K2 pole 2: spare.
 - **Unpowered = bypass**, so if the pedal loses power, the guitar signal still passes. The cost is ~60 mA (two coils) while the effect is on. A latching relay would save that but loses the fail-safe.
 - Driven by an MMBT3904 NPN + 1N4148 flyback diode from a GPIO.
-- **Pop-free switching in firmware:** footswitch press → fade DAC output to zero (~5 ms) → toggle relay → wait ~5 ms → fade in. A purely analog pedal can't do this.
+- **Pop-free switching:** two PhotoMOS switches (U11, U12) short the output jacks to ground while the relays change over, so the dry path and any DC step across the contacts are muted too, not just the DAC. Sequence: mute and fade the DAC, switch the relays after 10 ms, unmute at 20 ms, fade in. See the [output mute decision](decisions/output-mute.md).
 - Footswitch: **soft-touch momentary SPST** (Tayda), read by a GPIO with firmware debounce. It doesn't carry audio, so it never clicks.
 
 ## 5. Controls (affects the earlier UI decision)
@@ -155,7 +158,7 @@ Op-amp noise is integrated from 20 Hz to 20 kHz with a 1/f fit to the two datash
 
 ## 7. Layout rules for the PCB (later)
 
-- One solid ground plane. Keep the codec's AGND pins and analog parts in an "analog island" with no digital traces crossing it. Digital return currents (RP2350, flash/PSRAM, OLED, relays) stay on their own side.
+- **4-layer board** with a solid ground plane on layer 2 (see the [stackup decision](decisions/pcb-stackup.md)). Keep the codec's AGND pins and analog parts in an "analog island" with no digital traces crossing it. Digital return currents (RP2350, flash/PSRAM, OLED, relays) stay on their own side.
 - Codec decoupling right at the pins: VCC, VDD, VCOM (0.1 µF + 10 µF each).
 - 12.288 MHz oscillator next to the codec, with short SCKI traces and BCK/LRCK kept away from VINL/VOUTL.
 - Input jack → buffer trace short. Keep the input and output traces far apart (feedback/oscillation risk at high gain).

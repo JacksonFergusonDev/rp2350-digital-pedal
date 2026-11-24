@@ -29,7 +29,7 @@ Not yet inspected: Signal-Forge-DSP (a PCM3060 pedal on a 4-layer board), kwarc9
 ### Codec and analog
 
 - **The PCM3060 needs a real low-pass filter after the DAC.** TI's datasheet says the built-in output filter "is not enough to attenuate the out-of-band noise" and recommends an external one (SLAS533B, DAC output section, **checked**). Daisy Seed Rev7 (the PCM3060 version) drew many noise complaints: users measured about 225 to 234 µVrms against 19 to 40 µVrms on earlier Seeds ([Daisy forum](https://community.daisy.audio/t/rev-7-noise-floor-vs-rev-4/4943)). A 3.3 kΩ + 2.2 nF RC at the codec output fixed it in a Terrarium ([PedalPCB forum](https://forum.pedalpcb.com/posts/305985)).
-  - **Our output stage is TI's single-ended example with two parts missing.** Figure 34c of SLAS533B (**checked**) uses 10 kΩ in, 7.5 kΩ feedback and 470 pF, as ours does, plus 750 Ω and 3300 pF, which make it a 2-pole multiple-feedback low-pass at 54 kHz with the same gain of 0.75. Ours is only 1-pole at 45 kHz. Proposed change: add the 750 Ω and 3300 pF to each output stage.
+  - **Our output stage is TI's single-ended example with two parts missing.** Figure 34c of SLAS533B (**checked**) uses 10 kΩ in, 7.5 kΩ feedback and 470 pF, as ours does, plus 750 Ω and 3300 pF, which make it a 2-pole multiple-feedback low-pass at 54 kHz with the same gain of 0.75. Ours is only 1-pole at 45 kHz. Done: see the [output filter decision](decisions/output-filter.md).
 - **The Daisy Rev7 runs its PCM3060 in hardware mode** (Electro-Smith staff on the forum). Its full schematic isn't public, so its strap settings are unknown.
 - **The Daisy Seed3 moved to the TI TAC5242**, the codec Torvalds also uses, and builders report a lower noise floor than Rev7. That's an upgrade path if the PCM3060 disappoints on Rev A.
 
@@ -42,7 +42,7 @@ Not yet inspected: Signal-Forge-DSP (a PCM3060 pedal on a 4-layer board), kwarc9
 
 ### Bypass
 
-- **A firmware fade can't silence everything.** bkshepherd adds PhotoMOS switches (CPC1017N) that short the output to ground during the relay change. His sequence: mute, toggle the relay after 10 ms, unmute at 20 ms. mstratman's relay-bypass uses a 35 ms optocoupler mute. A fade can't cover the relay's dry path or a DC step across the contacts. Proposed: add a PhotoMOS output mute to the Bypass sheet.
+- **A firmware fade can't silence everything.** bkshepherd adds PhotoMOS switches (CPC1017N) that short the output to ground during the relay change. His sequence: mute, toggle the relay after 10 ms, unmute at 20 ms. mstratman's relay-bypass uses a 35 ms optocoupler mute. A fade can't cover the relay's dry path or a DC step across the contacts. Done: see the [output mute decision](decisions/output-mute.md).
 - **Test the real fade path.** Torvalds' bypass crossfade ran backwards for months because the bench tests checked only the DSP function.
 
 ### RP2350 hardware and firmware
@@ -52,7 +52,7 @@ Not yet inspected: Signal-Forge-DSP (a PCM3060 pedal on a 4-layer board), kwarc9
 - **Flash write timing.** Torvalds measured a preset save at about 40 ms (erase 30 to 37 ms, program about 8.8 ms). Core 1 keeps playing only because all audio code runs from RAM (`__not_in_flash`), and a build script checks that.
 - **GPIO leakage erratum E9.** RP2350 stepping A2 leaks current on inputs with the pad input enabled and pull-downs can latch. It's fixed in stepping A3 (datasheet Appendix C.2, **checked**; the research report said A4, which was wrong). Buy current-stepping parts, or use external pull-ups on the footswitch and encoder inputs.
 - **Core regulator inductor.** Keep copper pour out from under it (Torvalds added a rule area). He couldn't get the specified Abracon inductor at JLCPCB and substituted FTC201612S3R3MBCD.
-- **BOOTSEL must be reachable in the box.** Torvalds found a BOOTSEL button "useless the moment the thing is screwed into a box". He wired BOOTSEL to the encoder's push switch through a Schottky diode, and added a MIDI command that reboots into BOOTSEL. Proposed: do the same with our encoder switch.
+- **BOOTSEL must be reachable in the box.** Torvalds found a BOOTSEL button "useless the moment the thing is screwed into a box". He wired BOOTSEL to the encoder's push switch through a Schottky diode, and added a MIDI command that reboots into BOOTSEL. Done: see the [BOOTSEL decision](decisions/bootsel-access.md).
 
 ### PIO I2S slave
 
@@ -78,13 +78,13 @@ Not yet inspected: Signal-Forge-DSP (a PCM3060 pedal on a 4-layer board), kwarc9
 - **Torvalds dropped his OLED and two-encoder menu**, saying editing seventeen effects that way "was never going to be pleasant". He moved deep editing to a WebMIDI app. One control per parameter beats menu-diving.
 - **Mechanical:** zero-stomp's author abandoned the board partly over "physical design errors in the pcb" and called the OLED "a bad idea" (issue #1). Funbox builders were confused when the schematic, PCB and BOM drifted apart (issues #15, #20, #23). Keep the BOM generated from the schematic.
 
-## Proposed actions
+## Actions taken
 
-These change the design, so each needs your go-ahead and a decision record:
+All five were approved on 2026-11-24 and are in the schematic:
 
-1. Add TI's 2-pole output filter (750 Ω and 3300 pF per channel) to both output stages.
-2. Add a PhotoMOS output mute to the Bypass sheet.
-3. Give the OLED a filtered 3.3 V feed on the Controls sheet.
-4. Wire BOOTSEL to the encoder switch through a Schottky diode.
-5. Plan a 4-layer board for Rev A, and decide it before layout.
-6. Firmware notes for later: the XOSC start-up delay, fade around preset saves (PSRAM), audio code in RAM, the I2S slip watchdog, and per-sample or small-block processing.
+1. TI's 2-pole output filter on both output stages: [output filter](decisions/output-filter.md).
+2. PhotoMOS output mute: [output mute](decisions/output-mute.md).
+3. Filtered OLED supply: [OLED supply](decisions/oled-supply.md).
+4. BOOTSEL on the encoder switch: [BOOTSEL access](decisions/bootsel-access.md).
+5. 4-layer board: [PCB stackup](decisions/pcb-stackup.md).
+6. Still open, for the firmware: the XOSC start-up delay, fade around preset saves (PSRAM), audio code in RAM, the I2S slip watchdog, and per-sample or small-block processing.
