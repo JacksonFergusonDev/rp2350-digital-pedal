@@ -2,7 +2,7 @@
 
 > **Currency:** this project uses **CAD**. Prices below are marked **US$** where they came from USD sources; convert at roughly 1.4 CAD per USD.
 
-Status: **DECIDED 2026-11-23: TI PCM3060** (PCM3060PWR, TSSOP-28). The breadboard prototype will confirm it.
+Status: **DECIDED 2026-11-23: TI PCM3060** (PCM3060PWR, TSSOP-28). Rev A will confirm it (see the [prototype strategy](prototype-strategy.md)).
 
 ## What we need
 

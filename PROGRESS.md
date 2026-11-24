@@ -9,7 +9,7 @@ The maintainer handoff: where things stand, what's open and what's next. Update 
 - Planning stage. Decided: our own C++ firmware on the Pico SDK, TI PCM3060 codec in hardware mode, mono in and stereo out, OLED + encoder + 4 pots, relay true bypass, 9 V barrel + USB-C power, Tayda 1590BB enclosure with drilling and UV printing, and an RP2350A with flash and PSRAM directly on the PCB, assembled by PCBWay. Licenses: GPL-3.0-or-later (code), CERN-OHL-S-2.0 (hardware), CC-BY-SA-4.0 (docs).
 - The analog front end has a first-pass design with calculated values. Nothing has been built or measured yet.
 - KiCad schematic started (branch `feat/schematic-codec-analog`): codec, audio input and audio output sheets are drafted and pass a netlist check against the design notes. See the [KiCad project](hardware/kicad/README.md).
-- Plan: skip the breadboard and go straight to a debug-friendly Rev A PCB (option resistors on codec straps, test points, 0805 passives). A small codec-only prototype stays optional for early firmware work.
+- Plan: skip the breadboard and go straight to a debug-friendly Rev A PCB. See the [prototype strategy](engineering/decisions/prototype-strategy.md).
 
 ## Current
 

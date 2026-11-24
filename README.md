@@ -16,7 +16,7 @@
 
 A digital guitar pedal with its own firmware, a 24-bit audio codec and a small screen for choosing effects and presets. It follows [Systems Audio Lab](https://github.com/JacksonFergusonDev/systems-audio-lab), which built an analog overdrive and the instruments to measure it. This project moves the effects into software.
 
-The project is in the planning stage: the main design decisions are made and the breadboard prototype is next. See [PROGRESS.md](PROGRESS.md) for where things stand.
+The project is in the design stage: the main decisions are made and the Rev A schematic is being drawn. See [PROGRESS.md](PROGRESS.md) for where things stand.
 
 ## Hardware
 

@@ -14,7 +14,7 @@ IN jack ─► protect/RF ─► U1A buffer ─► AA filter ─► PCM3060 ADC 
 USB-C 5 V ─► boost ─┴─(diode-OR) ─► op-amp rail / LP2985 codec 5 V / 3.3 V LDO ─► RP2350   (details §1)
 ```
 
-Two **TL072H**s (dual JFET op-amps, see [op-amp choice](#op-amp-choice-tl072h)): U1A input buffer, U1B left output stage, U5A right output stage, and U5B spare (or a Vbias buffer). **Mono in, stereo out.**
+Two **TL072H**s (dual JFET op-amps, see the [op-amp decision](decisions/op-amp.md)): U1A input buffer, U1B left output stage, U5A right output stage, and U5B spare (or a Vbias buffer). **Mono in, stereo out.**
 
 ## Design targets
 
@@ -94,18 +94,7 @@ U1A out ── R7 470Ω ──┬── C4 4.7µF (+ toward op-amp) ── VINL 
 
 ### Op-amp choice: TL072H
 
-The first pass assumed the classic TL072 and was wrong about its input range. TI's datasheet (SLOS080W, July 2025) gives two sets of specs:
-
-| | Classic TL072 (TL072CDR, §5.8) | TL072H (TL072HIDR, §5.7) |
-|---|---|---|
-| Specified supply | ±15 V only | 4.5 V to 40 V |
-| Input common-mode range | ±11 V min on ±15 V, so 4 V above the negative rail (typ 3 V) | (V−) + 1.5 V to V+ |
-| Output swing from each rail, 10 kΩ load | 1.5 V typ, 3 V max on ±15 V | 0.1 V typ, 0.2 V max (40 V supply) |
-| Noise density, SOIC package | 37 nV/√Hz at 1 kHz, 21 nV/√Hz at 10 kHz | Same |
-
-On our single 8.7 V rail, the buffer input reaches 2.85 V above ground at full scale. That's below the classic part's guaranteed 4 V, and the classic part isn't specified at this supply voltage at all. The TL072H is specified here with 1.35 V of margin, keeps the same pinout and SOIC-8 footprint. Both U1 and U5 use it, so the BOM has one op-amp line. Only U1A actually needs the wider range: the output stages and the spare section hold their inputs at the 4.35 V bias.
-
-The noise row also corrects the first pass, which used the 18 nV/√Hz figure that TI now quotes only for the PS and NS packages. The [noise budget](#6-noise-and-level-budget-calculated) below uses the SOIC numbers.
+The op-amps are TL072H, not the classic TL072: the classic part isn't specified on an 8.7 V single rail, and its input range doesn't reach down to 2.85 V above ground. See the [op-amp decision](decisions/op-amp.md) for the datasheet comparison and the noise correction.
 
 ## 3. Output stage
 
@@ -149,7 +138,6 @@ The inverting stage flips polarity. **Firmware negates the output samples** to c
 With the RP2350A placed directly on the board, all **4 ADC inputs** (GPIO26–29) are free. (On a Pico 2 module, GPIO29 is used to monitor the supply.)
 
 - **4 pots** (B10K linear, Tayda) on GPIO26–29, each with 1 kΩ + 100 nF RC filtering, powered from the filtered `ADC_AVDD` supply (per Raspberry Pi's minimal design). Add a firmware moving average/hysteresis so values don't jitter.
-- The breadboard prototype on a Pico 2 module has only 3 usable ADC inputs, which is fine for testing.
 - **LEDs:** effect-on LED plus a **clip LED** (red), each on a GPIO through a ~1–2 kΩ resistor. Firmware lights the clip LED (with a ~200 ms hold) whenever an input sample comes within ~0.5 dB of full scale.
 
 ## 6. Noise and level budget (calculated)
@@ -176,7 +164,7 @@ Op-amp noise is integrated from 20 Hz to 20 kHz with a 1/f fit to the two datash
 
 - **PCBWay (SMD, on the board):** TL072H (SOIC-8), LP2985-50, 3.3 V LDO, Schottkys, TVS, BAV99, MMBT3904, relay, all resistors/capacitors (C0G for audio-path caps under 10 nF, X7R/electrolytic for coupling/bulk), ferrite, PCM3060, 12.288 MHz oscillator, **RP2350A + 16 MB QSPI flash + 8 MB PSRAM + 12 MHz crystal (ABM8-272-T3, the one Raspberry Pi qualified)**, USB-C connector, boost converter.
 - **Tayda (panel, hand-soldered):** 1/4" jacks, DC jack, B10K pots, encoder, soft-touch footswitches, LED bezels, knobs.
-- **Breadboard prototype:** through-hole equivalents (TL072 DIP, film caps, 78L05 instead of the SMD regulators), mostly from Tayda. See the parts list in the [codec decision](decisions/codec.md#next-breadboard-prototype-parts).
+- **Optional codec-only prototype:** see the [prototype strategy](decisions/prototype-strategy.md). The full breadboard prototype was dropped.
 
 ## Open items
 

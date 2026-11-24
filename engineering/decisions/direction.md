@@ -104,7 +104,7 @@ Rule of thumb: **anything on the PCB → PCBWay. Anything panel-mounted or mecha
 
 ## 8. Final PCB: RP2350A chip-down. DECIDED
 
-**Decision:** prototype on a Pico 2 module (breadboard), then put the **bare RP2350A chip directly on the final PCB** with 16 MB flash + 8 MB PSRAM, with PCBWay sourcing and placing it. The firmware carries over unchanged because it's the same chip.
+**Decision:** put the **bare RP2350A chip directly on the final PCB** with 16 MB flash + 8 MB PSRAM, with PCBWay sourcing and placing it. The firmware carries over unchanged because it's the same chip. (Updated 2026-11-24: the full breadboard step was dropped; see the [prototype strategy](prototype-strategy.md).)
 
 | | Pico 2 module on the PCB | RP2350A chip-down |
 |---|---|---|
@@ -139,6 +139,6 @@ References: [Hardware design with RP2350](https://pip-assets.raspberrypi.com/cat
 - [x] Enclosure: 1590BB
 - [x] Codec: TI PCM3060 (see [codec decision](codec.md))
 - [x] Share the PCBWay sponsorship details
-- [x] Final PCB: RP2350A chip-down + 16 MB flash + 8 MB PSRAM (§8). The Pico 2 module is for the breadboard prototype only
+- [x] Final PCB: RP2350A chip-down + 16 MB flash + 8 MB PSRAM (§8). The full breadboard prototype was later dropped for a debug-friendly Rev A (see [prototype strategy](prototype-strategy.md)); a Pico 2 module is only for the optional codec-only prototype
 - [x] Licenses: GPL-3.0-or-later for code, CERN-OHL-S-2.0 for hardware, CC-BY-SA-4.0 for docs (copyleft on both, so derivatives stay open)
 - [ ] Email PCBWay with a timeline once parts sourcing and the full plan are underway
