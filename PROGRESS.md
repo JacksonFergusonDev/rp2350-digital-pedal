@@ -17,8 +17,7 @@ The maintainer handoff: where things stand, what's open and what's next. Update 
 
 ## Unresolved
 
-- TL072 input common-mode range: the TL072 is only specified to within about 4 V of its negative rail, and the buffer input swings down to about 2.85 V above ground at full scale. Check the datasheet and either raise VBIAS or switch to a part rated closer to the negative rail (for example the TL072H) before layout.
-- Confirm PCBWay can source the RP2350A, PSRAM, relays, LP2985-50 and the 12.288 MHz oscillator, with a free BOM quote. Otherwise consign them.
+- Confirm PCBWay can source the RP2350A, PSRAM, relays, LP2985-50, TL072H and the 12.288 MHz oscillator, with a free BOM quote. Otherwise consign them.
 - Email PCBWay with a timeline once parts sourcing and the full plan are underway.
 
 ## Next

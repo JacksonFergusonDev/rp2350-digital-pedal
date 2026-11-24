@@ -1300,7 +1300,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TL072"
+		(property "Value" "TL072H"
 			(at 129.54 72.39 0)
 			(effects
 				(font
@@ -1336,7 +1336,16 @@
 				)
 			)
 		)
-		(property "MPN" "TL072CDR"
+		(property "MPN" "TL072HIDR"
+			(at 129.54 67.31 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "TL07xH die: input range (V-)+1.5 V to V+ (TI SLOS080W 5.7)"
 			(at 129.54 67.31 0)
 			(hide yes)
 			(effects
@@ -2412,7 +2421,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TL072"
+		(property "Value" "TL072H"
 			(at 129.54 157.48 0)
 			(effects
 				(font
@@ -2448,7 +2457,16 @@
 				)
 			)
 		)
-		(property "MPN" "TL072CDR"
+		(property "MPN" "TL072HIDR"
+			(at 129.54 152.4 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "TL07xH die: input range (V-)+1.5 V to V+ (TI SLOS080W 5.7)"
 			(at 129.54 152.4 0)
 			(hide yes)
 			(effects
@@ -3271,7 +3289,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TL072"
+		(property "Value" "TL072H"
 			(at 309.88 74.93 0)
 			(effects
 				(font
@@ -3307,7 +3325,16 @@
 				)
 			)
 		)
-		(property "MPN" "TL072CDR"
+		(property "MPN" "TL072HIDR"
+			(at 309.88 69.85 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "TL07xH die: input range (V-)+1.5 V to V+ (TI SLOS080W 5.7)"
 			(at 309.88 69.85 0)
 			(hide yes)
 			(effects
@@ -3455,7 +3482,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "TL072"
+		(property "Value" "TL072H"
 			(at 307.88 161.29 0)
 			(effects
 				(font
@@ -3491,7 +3518,16 @@
 				)
 			)
 		)
-		(property "MPN" "TL072CDR"
+		(property "MPN" "TL072HIDR"
+			(at 309.88 160.02 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "TL07xH die: input range (V-)+1.5 V to V+ (TI SLOS080W 5.7)"
 			(at 309.88 160.02 0)
 			(hide yes)
 			(effects

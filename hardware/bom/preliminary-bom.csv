@@ -6,7 +6,7 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package / Foot
 5,L1,1,Abracon,AOTA-B201610S3R3-101-T,"Inductor, 3.3 uH, RP2350 core regulator",0806 (2016 metric),SMD,Per RP2350 minimal design; confirm against Hardware design with RP2350
 6,U6,1,Texas Instruments,PCM3060PWR,"Audio codec, 24-bit stereo ADC/DAC",TSSOP-28,SMD,LCSC C2651841. Hardware mode: MODE 220k pull-up
 7,X2,1,JGHC,O3212288153350,"Oscillator, 12.288 MHz, 3.3 V CMOS, 25 ppm",3.2x2.5mm 4-pad,SMD,LCSC C437124. Codec SCKI1/SCKI2
-8,"U1,U5",2,Texas Instruments,TL072CDR,"Dual JFET op-amp",SOIC-8,SMD,
+8,"U1,U5",2,Texas Instruments,TL072HIDR,"Dual JFET op-amp, TL07xH die",SOIC-8,SMD,Input range (V-)+1.5 V to V+ on a single 8.7 V rail; confirm LCSC stock
 9,U2,1,Texas Instruments,LP2985-50DBVR,"LDO 5.0 V 150 mA low-noise, codec VCC",SOT-23-5,SMD,
 10,U3,1,Advanced Monolithic Systems,AMS1117-3.3,"LDO 3.3 V 1 A, digital supply",SOT-223,SMD,~0.6 W dissipation; give it copper
 11,U4,1,Aerosemi,MT3608,"Boost converter 5 V -> 9 V, 2 A switch, 1.2 MHz",SOT-23-6,SMD,USB power only; EN pulled low when barrel present. Alt: TI TPS61085

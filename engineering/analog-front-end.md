@@ -14,7 +14,7 @@ IN jack ─► protect/RF ─► U1A buffer ─► AA filter ─► PCM3060 ADC 
 USB-C 5 V ─► boost ─┴─(diode-OR) ─► op-amp rail / LP2985 codec 5 V / 3.3 V LDO ─► RP2350   (details §1)
 ```
 
-Two **TL072**s (dual JFET op-amps): U1A input buffer, U1B left output stage, U5A right output stage, and U5B spare (or a Vbias buffer). **Mono in, stereo out.**
+Two **TL072H**s (dual JFET op-amps, see [op-amp choice](#op-amp-choice-tl072h)): U1A input buffer, U1B left output stage, U5A right output stage, and U5B spare (or a Vbias buffer). **Mono in, stereo out.**
 
 ## Design targets
 
@@ -90,7 +90,22 @@ U1A out ── R7 470Ω ──┬── C4 4.7µF (+ toward op-amp) ── VINL 
 | C4 | 4.7 µF | Coupling into the codec (4.35 V op-amp side → 2.5 V codec side). The codec's 10 kΩ input gives a **3.4 Hz** high-pass, the value from TI's typical circuit |
 | VINR | 4.7 µF to AGND | Unused right channel, terminated |
 
-**Headroom:** the codec clips at 3 Vp-p. The TL072 can swing about 5.7 Vp-p on an 8.7 V rail, so the **codec clips first**, and that's detectable in firmware (clip LED / input meter). The op-amp's input stays ±1.5 V around 4.35 V, far from the TL072's phase-reversal region near the negative rail.
+**Headroom:** the codec clips at 3 Vp-p, so the op-amp's input swings from 2.85 V to 5.85 V around the 4.35 V bias. The TL072H accepts inputs from 1.5 V above ground up to the positive rail, so the buffer handles about 5.7 Vp-p before its input range runs out. The **codec clips first**, and that's detectable in firmware (clip LED / input meter).
+
+### Op-amp choice: TL072H
+
+The first pass assumed the classic TL072 and was wrong about its input range. TI's datasheet (SLOS080W, July 2025) gives two sets of specs:
+
+| | Classic TL072 (TL072CDR, §5.8) | TL072H (TL072HIDR, §5.7) |
+|---|---|---|
+| Specified supply | ±15 V only | 4.5 V to 40 V |
+| Input common-mode range | ±11 V min on ±15 V, so 4 V above the negative rail (typ 3 V) | (V−) + 1.5 V to V+ |
+| Output swing from each rail, 10 kΩ load | 1.5 V typ, 3 V max on ±15 V | 0.1 V typ, 0.2 V max (40 V supply) |
+| Noise density, SOIC package | 37 nV/√Hz at 1 kHz, 21 nV/√Hz at 10 kHz | Same |
+
+On our single 8.7 V rail, the buffer input reaches 2.85 V above ground at full scale. That's below the classic part's guaranteed 4 V, and the classic part isn't specified at this supply voltage at all. The TL072H is specified here with 1.35 V of margin, keeps the same pinout and SOIC-8 footprint. Both U1 and U5 use it, so the BOM has one op-amp line. Only U1A actually needs the wider range: the output stages and the spare section hold their inputs at the 4.35 V bias.
+
+The noise row also corrects the first pass, which used the 18 nV/√Hz figure that TI now quotes only for the PS and NS packages. The [noise budget](#6-noise-and-level-budget-calculated) below uses the SOIC numbers.
 
 ## 3. Output stage
 
@@ -115,7 +130,7 @@ The inverting stage flips polarity. **Firmware negates the output samples** to c
 **Stereo:** the right channel is an identical copy (VOUTR+ pin 18 → U5A, same values), with VOUTR− (pin 17) left open.
 
 - Two mono jacks: **OUT L/MONO** and **OUT R**. OUT R uses a jack with a switch lug, so a GPIO sees whether a cable is plugged in. With only L plugged in, firmware sends a mono sum to L, so stereo effects don't lose half their sound on a mono rig.
-- Cost of stereo vs mono: +1 TL072, +1 relay and driver, +1 jack, ~10 passives, +1 GPIO, about US$2–3 total, and one more hole on the top panel. No real downside.
+- Cost of stereo vs mono: +1 TL072H, +1 relay and driver, +1 jack, ~10 passives, +1 GPIO, about US$2–3 total, and one more hole on the top panel. No real downside.
 
 ## 4. Bypass: relay true bypass
 
@@ -142,10 +157,13 @@ With the RP2350A placed directly on the board, all **4 ADC inputs** (GPIO26–29
 | Path | Full scale | Noise (20 Hz–20 kHz) | Dynamic range |
 |---|---|---|---|
 | Codec ADC alone (datasheet 99 dB) | 3 Vp-p (1.06 Vrms) | 11.9 µV | 99 dB |
-| + TL072 (18 nV/√Hz) + 1 kΩ | — | 12.2 µV | **98.8 dB** (op-amp costs 0.2 dB) |
-| Output: DAC (103 dB SE) × 0.75 + TL072 + resistors | 3 Vp-p | 9.0 µV | **101.4 dB** |
+| + TL072H (37 nV/√Hz at 1 kHz, 21 nV/√Hz at 10 kHz) + R2 + R7 | — | 12.5 µV | **98.6 dB** (op-amp costs 0.4 dB) |
+| Output: DAC (103 dB SE) × 0.75 + TL072H (noise gain 1.75) + R8 + R9 | 3 Vp-p | 10.2 µV | **100.4 dB** |
+| End to end (input chain + output stage) | 3 Vp-p | 16.1 µV | **96.4 dB** |
 
-**Conclusion: the TL072 is good enough.** A US$2–3 boutique op-amp (OPA1642) would change the result by less than 0.2 dB, because the codec sets the noise floor. A guitar at ~100–300 mVrms sits about 80–90 dB above the noise.
+Op-amp noise is integrated from 20 Hz to 20 kHz with a 1/f fit to the two datasheet points (white noise 18.4 nV/√Hz, corner about 3 kHz). The classic 18 nV/√Hz assumption gave 96.9 dB end to end, so the correction costs 0.5 dB.
+
+**Conclusion: the TL072H is good enough.** The codec's ADC still sets the input noise floor. A low-noise op-amp would mostly help the output stage, by about 2.5 dB there and well under 1 dB end to end, so it's only worth revisiting if Rev A measurements show audible hiss. A guitar at ~100–300 mVrms sits about 80–90 dB above the noise.
 
 ## 7. Layout rules for the PCB (later)
 
@@ -156,7 +174,7 @@ With the RP2350A placed directly on the board, all **4 ADC inputs** (GPIO26–29
 
 ## 8. Where parts come from
 
-- **PCBWay (SMD, on the board):** TL072 (SOIC-8), LP2985-50, 3.3 V LDO, Schottkys, TVS, BAV99, MMBT3904, relay, all resistors/capacitors (C0G for audio-path caps under 10 nF, X7R/electrolytic for coupling/bulk), ferrite, PCM3060, 12.288 MHz oscillator, **RP2350A + 16 MB QSPI flash + 8 MB PSRAM + 12 MHz crystal (ABM8-272-T3, the one Raspberry Pi qualified)**, USB-C connector, boost converter.
+- **PCBWay (SMD, on the board):** TL072H (SOIC-8), LP2985-50, 3.3 V LDO, Schottkys, TVS, BAV99, MMBT3904, relay, all resistors/capacitors (C0G for audio-path caps under 10 nF, X7R/electrolytic for coupling/bulk), ferrite, PCM3060, 12.288 MHz oscillator, **RP2350A + 16 MB QSPI flash + 8 MB PSRAM + 12 MHz crystal (ABM8-272-T3, the one Raspberry Pi qualified)**, USB-C connector, boost converter.
 - **Tayda (panel, hand-soldered):** 1/4" jacks, DC jack, B10K pots, encoder, soft-touch footswitches, LED bezels, knobs.
 - **Breadboard prototype:** through-hole equivalents (TL072 DIP, film caps, 78L05 instead of the SMD regulators), mostly from Tayda. See the parts list in the [codec decision](decisions/codec.md#next-breadboard-prototype-parts).
 

@@ -130,7 +130,7 @@ References: [Hardware design with RP2350](https://pip-assets.raspberrypi.com/cat
 - [x] Language: C++ on the Pico SDK
 - [x] UI: encoder + OLED + 4 pots (chip-down RP2350A frees the 4th ADC input), 2 soft-touch footswitches
 - [x] Bypass: non-latching relay, unpowered = bypass (see [analog front end](../analog-front-end.md#4-bypass-relay-true-bypass))
-- [x] Analog front end: first pass in [analog front end](../analog-front-end.md) (TL072, unity gain)
+- [x] Analog front end: first pass in [analog front end](../analog-front-end.md) (TL072H, unity gain)
 - [x] Wi-Fi: none. Plain Pico 2 (non-W) for prototyping
 - [x] Mono in, **stereo out** (2 output jacks, sums to mono when only L is plugged in)
 - [x] Clip LED (firmware-driven)
