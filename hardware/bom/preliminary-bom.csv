@@ -42,7 +42,7 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package / Foot
 41,"Cdec",30,,,"100 nF X7R 25 V",0402,SMD,Decoupling (RP2350 minimal design + codec + op-amps)
 42,"C10u",10,,,"10 uF X5R 25 V",0805,SMD,Regulator / VCOM / bulk decoupling
 43,"Cxtal1,Cxtal2",2,,,"15 pF C0G",0402,SMD,Crystal load (per minimal design)
-44,"U11,U12",2,Littelfuse,CPC1017NTR,"PhotoMOS relay 1-Form-A, output mute",SOP-4,SMD,Confirm LCSC stock
+44,"U11,U12",2,Littelfuse,CPC1017NTR,"PhotoMOS relay 1-Form-A, output mute",SOP-4,SMD,LCSC C81521; 16407 in stock 2026-11-24
 45,D9,1,Nexperia,BAT54W,"Schottky diode, encoder BOOTSEL",SOT-323,SMD,
 46,"R19,R33",2,,,"750 Ohm 1%",0805,SMD,Output filter
 47,"C18,C19",2,,,"3.3 nF C0G 50 V",0805,SMD,Output filter

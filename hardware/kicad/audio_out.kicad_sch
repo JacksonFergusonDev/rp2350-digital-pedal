@@ -4968,7 +4968,7 @@
 			)
 		)
 	)
-	(text "Output mute: PhotoMOS switches short both output jacks to ground while the bypass relays change over.\nOUT_L_JACK / OUT_R_JACK are the relay commons on the Bypass sheet, so the dry and effect paths are both muted.\nFirmware: mute, switch relays after 10 ms, unmute at 20 ms (bkshepherd/DaisySeedProjects sequence).\nOff when unpowered, so the pedal still passes signal with no power."
+	(text "Output mute: PhotoMOS switches short both output jacks to ground while the bypass relays change over.\nOUT_L_JACK / OUT_R_JACK are the relay commons on the Bypass sheet, so the dry and effect paths are both muted.\nFirmware: mute, switch relays 20 ms later, unmute 20 ms after that (PhotoMOS ton/toff are 10 ms max).\nOff when unpowered, so the pedal still passes signal with no power."
 		(exclude_from_sim no)
 		(at 250 180 0)
 		(effects
@@ -4998,7 +4998,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "470"
 			(at 255.27 207.77 90)
 			(effects
 				(font
@@ -5176,7 +5176,16 @@
 				)
 			)
 		)
-		(property "Spec" "PhotoMOS 1-Form-A, 60 V, 16 ohm; confirm pinout and LCSC stock"
+		(property "LCSC" "C81521"
+			(at 304.8 207.01 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "PhotoMOS 1-Form-A, 60 V, 16 ohm, ton/toff 10 ms max (DS-CPC1017N-R10)"
 			(at 304.8 207.01 0)
 			(hide yes)
 			(effects
@@ -5375,7 +5384,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "470"
 			(at 255.27 228.09 90)
 			(effects
 				(font
@@ -5553,7 +5562,16 @@
 				)
 			)
 		)
-		(property "Spec" "PhotoMOS 1-Form-A, 60 V, 16 ohm; confirm pinout and LCSC stock"
+		(property "LCSC" "C81521"
+			(at 304.8 227.33 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "PhotoMOS 1-Form-A, 60 V, 16 ohm, ton/toff 10 ms max (DS-CPC1017N-R10)"
 			(at 304.8 227.33 0)
 			(hide yes)
 			(effects

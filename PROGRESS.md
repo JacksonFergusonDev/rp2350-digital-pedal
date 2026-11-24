@@ -17,7 +17,6 @@ The maintainer handoff: where things stand, what's open and what's next. Update 
 
 ## Unresolved
 
-- Confirm the CPC1017N pinout and LCSC stock ([output mute](engineering/decisions/output-mute.md)).
 - Pick the panel parts from the [shortlist](engineering/decisions/panel-parts.md): OLED, LED colours, bezels, pot shaft and knobs. The Bypass and jacks and Controls and UI sheets wait for this.
 - Confirm PCBWay can source the RP2350A, PSRAM, relays, LP2985-50, TL072H and the 12.288 MHz oscillator, with a free BOM quote. Otherwise consign them.
 - Email PCBWay with a timeline once parts sourcing and the full plan are underway.
