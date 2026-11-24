@@ -6,6 +6,10 @@ This directory holds contributor references and the evidence behind design decis
 
 - [Analog front end](analog-front-end.md) covers power (9 V barrel and USB-C), the input buffer, the stereo output stage, relay bypass, controls, the noise budget and layout rules.
 
+## Hardware design files
+
+- [KiCad project](../hardware/kicad/README.md): schematic sheets, conventions and review status.
+
 ## Decisions
 
 - [Project direction](decisions/direction.md): firmware, language, UI, enclosure, sourcing, and putting the RP2350A directly on the PCB.

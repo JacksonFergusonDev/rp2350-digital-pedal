@@ -73,6 +73,15 @@ Electrical facts that drive the schematic:
 - **Performance @ 48 kHz (typ):** ADC SNR/DR 99 dB, THD+N –93 dB. DAC DR 103 dB single-ended / 104–105 dB differential, THD+N –94 dB.
 - **Separate clock pins:** ADC uses SCKI1/BCK1/LRCK1, DAC uses SCKI2/BCK2/LRCK2. System clock ratios: 256/384/512/768 fs for the ADC.
 
+## Schematic options (Rev A)
+
+The [schematic](../../hardware/kicad/README.md) makes the risky choices changeable on the bench, so a wrong guess costs a soldering iron rather than a board respin:
+
+- **Strap pins on option resistors.** MODE, IFMD, FMT and DEMP each have a fitted resistor for the decided level and a DNP footprint for the other level.
+- **RST pulled low (R28, 10 kΩ).** The codec stays in reset until firmware has started and releases it, which avoids a power-on pop.
+- **33 Ω series resistors** at the drivers of BCK, LRCK, DOUT and the 12.288 MHz clock, to damp ringing on the clock lines.
+- **CODEC_SCKI also goes to the RP2350.** If the ADC-master scheme below ever fails, firmware can lock to the codec clock (clock input pin) and drive BCK/LRCK itself with IFMD strapped low.
+
 ## Clocking: decided
 
 Both codec sections need a **system clock in sync with the audio**: 256 × 48 kHz = **12.288 MHz**. The RP2350's 150 MHz clock doesn't divide down to that cleanly, and a fractional divider adds jitter, which turns into noise. So:

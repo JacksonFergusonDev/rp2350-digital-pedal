@@ -2,7 +2,7 @@
 
 > **Currency:** this project uses **CAD**. Prices below are marked **US$** where they came from USD sources; convert at roughly 1.4 CAD per USD.
 
-Status: first-pass design, 2026-11-23. Values get confirmed on the breadboard before schematic capture in KiCad. Codec facts used below come from the [codec decision](decisions/codec.md) (TI PCM3060 datasheet SLAS533B).
+Status: first-pass design, 2026-11-23, now captured in the [KiCad schematic](../hardware/kicad/README.md) (draft, not reviewed). Values are calculated, not measured. Codec facts used below come from the [codec decision](decisions/codec.md) (TI PCM3060 datasheet SLAS533B).
 
 ## Overview
 
@@ -85,7 +85,7 @@ U1A out ── R7 470Ω ──┬── C4 4.7µF (+ toward op-amp) ── VINL 
 | C1 | 47 nF C0G/film | Input coupling. With R3 → **3.4 Hz** high-pass |
 | R3 | 1 MΩ to Vbias | Sets the DC operating point. **Input impedance ≈ R1‖R3 ≈ 690 kΩ** (raise R1 to 10 MΩ for ~0.9 MΩ) |
 | R2 + C2 | 1 kΩ + 220 pF | RF filter (723 kHz). R2 also limits ESD current into the clamp diodes |
-| R5/R6/Cf | 10k / **DNP** / 100 pF | Unity gain by default. Populate R6 = 10k for +6 dB with low-output single coils |
+| R5/R6/C8/C9 | 10k / **DNP** / **DNP** 10 µF / 100 pF | Unity gain by default. Fit R6 = 10k and C8 = 10 µF for +6 dB with low-output single coils. R6 returns to ground through C8, so it doesn't load VBIAS |
 | R7 + C3 | 470 Ω + 4.7 nF C0G | Anti-alias pole at **72 kHz** (the PCM3060 also has an internal 300 kHz filter and a 64× oversampling modulator). Loses only 0.4 dB into the 10 kΩ codec input |
 | C4 | 4.7 µF | Coupling into the codec (4.35 V op-amp side → 2.5 V codec side). The codec's 10 kΩ input gives a **3.4 Hz** high-pass, the value from TI's typical circuit |
 | VINR | 4.7 µF to AGND | Unused right channel, terminated |
