@@ -28,6 +28,13 @@
 - `firmware/` (C++ on the Pico SDK) and `hardware/` (KiCad) arrive with the first firmware and schematic work. `scripts/` holds Python development scripts as a uv project (`scripts/pyproject.toml`, ruff, mypy strict, pytest), checked by the hooks.
 - Keep effect DSP code portable C++ with no Pico SDK calls, so effects can move to other hardware (such as a Daisy Seed) by swapping the hardware layer.
 
+## Engineering decisions
+
+- Record every major engineering decision (a part choice, a design approach, a plan change, a pin map) in its own file in `engineering/decisions/`, and list it in the [engineering index](engineering/README.md). Commit the record with the change it explains.
+- Shape each record like the existing ones: a status line with the date, what the design needs, the options considered, the evidence (datasheet document number and section, or the calculation), the decision, and open items.
+- Keep the reasoning in the record. Reference docs such as the analog front end, and PROGRESS.md, link to it instead of repeating it.
+- When a decision replaces an earlier one, say so in the new record and update the older docs to point at it.
+
 ## Licensing
 
 - Code (`firmware/`, `scripts/`) is GPL-3.0-or-later, hardware design files (`hardware/`) are CERN-OHL-S-2.0, and documentation and images are CC-BY-SA-4.0. The texts are in `LICENSES/`, and the README's License section explains the split.
