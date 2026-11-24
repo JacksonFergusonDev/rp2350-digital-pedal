@@ -139,6 +139,48 @@
 			)
 		)
 	)
+	(sheet
+		(at 240 60)
+		(size 55 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "ca560d08-f24f-5a90-9569-c29767bdfa77")
+		(property "Sheetname" "MCU"
+			(at 240 59.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 240 90.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rp2350-digital-pedal"
+				(path "/d691003e-a047-5a8c-b926-618397e55f05"
+					(page "5")
+				)
+			)
+		)
+	)
 	(text "RP2350 Digital Pedal: top level"
 		(exclude_from_sim no)
 		(at 20 15 0)

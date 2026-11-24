@@ -1383,20 +1383,9 @@
 		)
 		(uuid "087f17c6-23ae-53d1-bea0-dae93aba2ff9")
 	)
-	(wire
-		(pts
-			(xy 119.38 64.77)
-			(xy 119.38 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7667f2b2-0044-5465-b136-6102e5a88584")
-	)
 	(symbol
 		(lib_id "pedal:VBIAS")
-		(at 119.38 62.23 0)
+		(at 119.38 64.77 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1404,9 +1393,9 @@
 		(on_board yes)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "46b8be71-ee9f-51b4-815f-0408343ae22b")
+		(uuid "7aa25a0d-1192-59f4-8dce-418addd05b07")
 		(property "Reference" "#PWR064"
-			(at 119.38 62.23 0)
+			(at 119.38 64.77 0)
 			(hide yes)
 			(effects
 				(font
@@ -1415,7 +1404,7 @@
 			)
 		)
 		(property "Value" "VBIAS"
-			(at 119.38 58.93 0)
+			(at 116.08 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1440,7 +1429,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3e79d340-093d-50e4-80a4-e120a0bcdb99")
+		(uuid "58bdef21-8c9b-5d01-a11e-5a51ac605243")
 	)
 	(label "OL_INV"
 		(at 119.38 69.85 180)
@@ -1450,7 +1439,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "e942fb1b-c4d4-562e-b240-9751ee8f69be")
+		(uuid "549cd080-4c77-5455-a2bd-0f34ec18a073")
 	)
 	(wire
 		(pts
@@ -1461,7 +1450,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "451ef1f5-3b5c-5719-80dd-a1b043fd1546")
+		(uuid "996cd611-8482-5353-b940-32a9974999a8")
 	)
 	(label "OL_OP"
 		(at 139.7 67.31 0)
@@ -1471,7 +1460,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e725a0ca-a0bf-59a3-b088-4b5394c35bb1")
+		(uuid "2059ed08-7038-559b-a6aa-b20b1445e38c")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -1483,7 +1472,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7ffe8c6a-699b-59c5-9cf6-ff804c38a426")
+		(uuid "5934eeaa-260f-5448-8c37-5f10044c329d")
 		(property "Reference" "R9"
 			(at 129.54 81.79 90)
 			(effects
@@ -1537,10 +1526,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "85b79693-6a9c-5b89-ac94-941271f8248d")
+			(uuid "47a6357c-07ff-5579-b5b4-b1ed4fccd7c5")
 		)
 		(pin "2"
-			(uuid "76753053-a3ed-52ca-8a87-0cfd44de5a55")
+			(uuid "cf75d0cd-b6ad-5dba-a01b-4cc53561a3d1")
 		)
 		(instances
 			(project "rp2350-digital-pedal"
@@ -1560,7 +1549,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e0c2d356-1e69-577a-bda0-4882b6682c7b")
+		(uuid "8fe30cc8-8c2a-54dd-a695-01be5a68d7a4")
 	)
 	(label "OL_INV"
 		(at 123.19 85.09 180)
@@ -1570,7 +1559,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "4dd18822-289e-54e7-85fc-4139bd954e3b")
+		(uuid "943d4ea7-0e86-5aa2-9f2c-859c38cda8ab")
 	)
 	(wire
 		(pts
@@ -1581,7 +1570,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "14aa39dc-5e60-535a-b0b6-1d1a0292a462")
+		(uuid "b0d18b94-801d-5b52-81d0-b5a9f7fbaa78")
 	)
 	(label "OL_OP"
 		(at 135.89 85.09 0)
@@ -1591,7 +1580,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c9052e37-11fe-515a-a4e1-eccaa27845bb")
+		(uuid "c59f0188-e151-5228-bf31-40ee1b43ba88")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -1603,7 +1592,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d92fda31-c892-5dd3-8da9-624599f3615a")
+		(uuid "8b807e75-42f7-5db8-b4ac-1f9fb1ae8090")
 		(property "Reference" "C6"
 			(at 129.54 93.22 90)
 			(effects
@@ -1657,10 +1646,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "4ca53b12-3f30-5e17-b0de-5990a05c39fe")
+			(uuid "96757498-c210-5e01-a58d-4db60b032952")
 		)
 		(pin "2"
-			(uuid "4c1ed465-3cb8-5aa8-841f-8d562a5cbfff")
+			(uuid "c807fb08-7993-55f4-8060-be915cf5f4c0")
 		)
 		(instances
 			(project "rp2350-digital-pedal"
@@ -1680,7 +1669,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "412dbd0b-cd21-5915-8831-144494757f48")
+		(uuid "d6f8b7fb-360f-5d6d-9bfa-5aa62296ea31")
 	)
 	(label "OL_INV"
 		(at 123.19 96.52 180)
@@ -1690,7 +1679,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "328fdd13-136f-57b0-a88d-b8808727ec04")
+		(uuid "c90f0333-6439-55b7-b434-3717e268c204")
 	)
 	(wire
 		(pts
@@ -1701,7 +1690,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "51d8be32-b816-5b09-9516-6d3e449a9c81")
+		(uuid "b4c9e7b1-9fb1-54e7-815b-977015cc5861")
 	)
 	(label "OL_OP"
 		(at 135.89 96.52 0)
@@ -1711,7 +1700,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f77de571-b752-5f0f-ae19-3b1e3aa20c3f")
+		(uuid "04c8526e-3b59-5605-8fb3-cba4a44acab3")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -1723,7 +1712,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "98b2463c-2608-5bfa-a2a3-e50c9d3a4716")
+		(uuid "3fbcb23a-3c3d-562a-8176-f18a306419e4")
 		(property "Reference" "R10"
 			(at 175.26 64.01 90)
 			(effects
@@ -1777,10 +1766,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "0f5d9a81-0370-5261-8a65-d8e5893d2f8d")
+			(uuid "7c75dd70-276d-5dc7-86d8-1bc01155125e")
 		)
 		(pin "2"
-			(uuid "34f96f01-368c-537b-acd1-0530d09a433b")
+			(uuid "1c59e9bd-f4ed-5b82-842f-747469770c7d")
 		)
 		(instances
 			(project "rp2350-digital-pedal"
@@ -1800,7 +1789,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4f63d3dc-32ff-54c2-87c7-33df91ef2af1")
+		(uuid "80859d65-0861-544e-82d6-ff0bc5a90d42")
 	)
 	(label "OL_OP"
 		(at 168.91 67.31 180)
@@ -1810,7 +1799,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "4a8e0fa1-5dcb-5793-ab92-cfb10186d49b")
+		(uuid "a90d2279-bc39-562c-81db-b35f10bf3531")
 	)
 	(wire
 		(pts
@@ -1821,7 +1810,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "af85dc13-c366-525f-93ff-8df36914ab35")
+		(uuid "cb61665a-f739-5d24-9f14-1d61b50ac410")
 	)
 	(label "OL_R"
 		(at 181.61 67.31 0)
@@ -1831,7 +1820,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "00a8d9df-0e7d-5e00-af54-d8ab46bb02ef")
+		(uuid "982d70af-9da3-5780-9506-7b97f955087a")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -1843,7 +1832,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "bdb2600f-5e89-5438-99ef-ccab642ee7c4")
+		(uuid "33433b64-26a5-5918-a351-f9076d2a44a5")
 		(property "Reference" "C7"
 			(at 214.63 64.01 90)
 			(effects
@@ -1897,10 +1886,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "ce0a18f9-6c90-5fa7-83d0-8e711069afd3")
+			(uuid "f105cd32-01ee-5a34-9faa-578b4139ba27")
 		)
 		(pin "2"
-			(uuid "56d1a3bc-9c4f-544f-84f4-215fc24962a9")
+			(uuid "e054f8b0-29a3-5f82-91df-b3de19e7bbad")
 		)
 		(instances
 			(project "rp2350-digital-pedal"
@@ -1920,7 +1909,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d2175c05-34c1-591f-94db-1cb7a88d5504")
+		(uuid "8a772cb1-776e-5452-a36a-fd1c9e081f26")
 	)
 	(label "OL_R"
 		(at 208.28 67.31 180)
@@ -1930,7 +1919,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "6c59cce3-2e1d-5a50-ac0e-82195635c135")
+		(uuid "60f8d4e3-0293-5f6f-8969-2ab2c300ab14")
 	)
 	(wire
 		(pts
@@ -1941,7 +1930,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a2c1d202-562b-5271-81f3-4ca2c450ee02")
+		(uuid "0f2bc2c7-a45b-5d38-b075-f13652359c00")
 	)
 	(global_label "FX_OUT_L"
 		(shape output)
@@ -1953,7 +1942,7 @@
 			)
 			(justify left)
 		)
-		(uuid "6c7e403b-76b4-5a7c-82d0-0fc29e6fb3b3")
+		(uuid "d510ffb3-eef3-59f7-b767-8d325599b973")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 220.98 67.31 0)
 			(hide yes)
@@ -1975,7 +1964,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f7e654e5-8294-5dd2-b3ac-910f50fa0c87")
+		(uuid "25cdc0b9-fc12-5f32-9e4c-adf076911714")
 		(property "Reference" "R11"
 			(at 248.19 86.36 0)
 			(effects
@@ -2031,10 +2020,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "61694cc8-cfb5-5016-abf8-31d4d473d123")
+			(uuid "045eaca9-6688-5044-9a61-30a64752d85a")
 		)
 		(pin "2"
-			(uuid "ea512968-fb0d-5ccb-993b-cb013015268b")
+			(uuid "3ab0e16d-b35d-551b-b6c0-a216bf2a5317")
 		)
 		(instances
 			(project "rp2350-digital-pedal"
@@ -2054,7 +2043,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "31cb32fa-706a-5d29-b6f3-496512d0a39e")
+		(uuid "b3771645-a25e-5fd9-b78a-8a22f8183ecf")
 	)
 	(wire
 		(pts
@@ -2065,7 +2054,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ff52daa4-852c-549c-8ffb-11ab9d0d7641")
+		(uuid "31cb32fa-706a-5d29-b6f3-496512d0a39e")
 	)
 	(global_label "FX_OUT_L"
 		(shape output)
@@ -2077,7 +2066,7 @@
 			)
 			(justify left)
 		)
-		(uuid "6fa147d2-d641-57d6-a887-fc81df09d809")
+		(uuid "1931e8f7-860f-5a18-9b81-04c801d8d91e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 252.73 81.28 0)
 			(hide yes)
@@ -2098,7 +2087,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8efcad1e-9ae2-5b44-9bb2-7d91cc211a89")
+		(uuid "75ebe109-9ad5-5a2c-b3a0-2dd22dc96d47")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2110,7 +2099,7 @@
 		(on_board yes)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "0457bd4a-ccbb-53d4-949b-d7f8b15d7fd6")
+		(uuid "05c9fa35-d87c-5a1a-b1ac-d4f4a5a1c036")
 		(property "Reference" "#PWR065"
 			(at 250.19 93.98 0)
 			(hide yes)
@@ -2147,7 +2136,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "d372ce0d-fda8-5aab-968d-e39b775251a2")
+		(uuid "44afdb74-b6e8-52f0-9345-cca75be73094")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -2159,7 +2148,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d407d175-0b6d-5cde-8710-35052bbc5e61")
+		(uuid "dafc60e5-58a9-5754-a21d-244aec115168")
 		(property "Reference" "C10"
 			(at 39.37 146.56 90)
 			(effects
@@ -2213,10 +2202,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "50327a25-11a2-5484-b250-a8a90809e3e9")
+			(uuid "3dfb5634-7a41-5991-b731-c084f38b6291")
 		)
 		(pin "2"
-			(uuid "7d76d449-64f1-5449-be3e-03c225f81de5")
+			(uuid "70d85ee6-239e-5205-91a5-ed891ba9c543")
 		)
 		(instances
 			(project "rp2350-digital-pedal"
@@ -2236,7 +2225,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "76a0421e-03bd-5e5d-84a5-4a5c0a10ca80")
+		(uuid "5b03aced-7624-5e3a-81af-746b9c7c217f")
 	)
 	(global_label "CODEC_VOUTR"
 		(shape input)
@@ -2248,7 +2237,7 @@
 			)
 			(justify right)
 		)
-		(uuid "41040323-8ede-5596-932f-1c5187d00022")
+		(uuid "c6fcfe24-9a1f-5159-b9d2-8496085d9a14")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 33.02 149.86 0)
 			(hide yes)
@@ -2269,7 +2258,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3370c73a-0ffb-56ba-b882-736fc3a7d1eb")
+		(uuid "40127005-3e9f-56f5-a670-feb2f272b831")
 	)
 	(label "OR_AC"
 		(at 45.72 149.86 0)
@@ -2279,7 +2268,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "334e37ba-c58b-510d-aa75-70825b1e7721")
+		(uuid "f2e2ce25-fa89-52c4-ba4e-8f6f82caf1df")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2291,7 +2280,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "2eb3932d-be61-59b6-996f-2d544d0f59ca")
+		(uuid "70f59ace-dc07-5996-b162-68240dd5118e")
 		(property "Reference" "R12"
 			(at 80.01 146.56 90)
 			(effects
@@ -2345,10 +2334,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "09595c89-4d2f-5a37-9259-723d6e01c686")
+			(uuid "8e106a47-5a7f-57b8-ad29-3097b1d00467")
 		)
 		(pin "2"
-			(uuid "beeac413-a6ef-5d26-8831-0ffcb56a3725")
+			(uuid "db2d83a3-daa5-5499-9cc8-5e65dab20e6b")
 		)
 		(instances
 			(project "rp2350-digital-pedal"
@@ -2368,7 +2357,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "19c1a5e2-a8b8-5677-b31b-8cebe57145be")
+		(uuid "962326e0-25c4-5e66-b543-453f927fd7bb")
 	)
 	(label "OR_AC"
 		(at 73.66 149.86 180)
@@ -2378,7 +2367,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "b709d12f-40ff-541b-a146-0ae4ec6f7516")
+		(uuid "fa808a56-9f0a-5ebe-ac43-8089bdb9b005")
 	)
 	(wire
 		(pts
@@ -2389,7 +2378,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "46f82e91-a7a1-5cfe-ba4c-00a321877b65")
+		(uuid "15511bb2-e6c4-527e-ad0d-8398a21d979b")
 	)
 	(label "OR_INV"
 		(at 86.36 149.86 0)
@@ -2399,7 +2388,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2627400f-87ba-5ad7-92ea-72cbcd13650f")
+		(uuid "9968cece-c6b3-5ca0-948f-bfa2f78e444f")
 	)
 	(symbol
 		(lib_id "Amplifier_Operational:TL072")
@@ -2411,7 +2400,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "489cdf32-7c71-512e-951f-c22ce79646c9")
+		(uuid "e6b8305f-81a6-5cb1-a928-500acd5b9fbe")
 		(property "Reference" "U5"
 			(at 129.54 147.32 0)
 			(effects
@@ -2476,13 +2465,13 @@
 			)
 		)
 		(pin "1"
-			(uuid "3fddf11e-72c2-5d18-abaa-ca46b96e805d")
+			(uuid "387695d3-1947-523a-99f7-1cd07e7208b3")
 		)
 		(pin "2"
-			(uuid "0e836313-d9a0-5776-90f6-760d0b96978f")
+			(uuid "492dfec3-f0e5-547f-a627-8dcd84cecbf0")
 		)
 		(pin "3"
-			(uuid "c679d97f-aa65-52dc-a3fa-505da169298e")
+			(uuid "5541cdc1-c945-5404-a534-62a13e1a0a6a")
 		)
 		(instances
 			(project "rp2350-digital-pedal"
@@ -2502,22 +2491,11 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "30026b8f-c86c-5e77-a05f-2e5ac7ec24c9")
-	)
-	(wire
-		(pts
-			(xy 119.38 149.86)
-			(xy 119.38 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6deddfdd-4c92-53bb-bdd2-92ce57689c4c")
+		(uuid "fc56a8a6-dbab-5b7c-b98a-5150bb71d2b6")
 	)
 	(symbol
 		(lib_id "pedal:VBIAS")
-		(at 119.38 147.32 0)
+		(at 119.38 149.86 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2525,9 +2503,9 @@
 		(on_board yes)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "519eb138-3692-5b63-aa31-485812468d4a")
+		(uuid "7cd9dda3-8178-5eef-9774-fa0928d199e1")
 		(property "Reference" "#PWR066"
-			(at 119.38 147.32 0)
+			(at 119.38 149.86 0)
 			(hide yes)
 			(effects
 				(font
@@ -2536,7 +2514,7 @@
 			)
 		)
 		(property "Value" "VBIAS"
-			(at 119.38 144.02 0)
+			(at 116.08 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2561,7 +2539,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3eaccce1-d09c-5a69-bf0e-b506a9f1966a")
+		(uuid "6deddfdd-4c92-53bb-bdd2-92ce57689c4c")
 	)
 	(label "OR_INV"
 		(at 119.38 154.94 180)
@@ -2571,7 +2549,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "9cf3abc2-e50d-5083-872f-970f8a6f3105")
+		(uuid "73434ffe-2175-5792-9c8a-f0e4ea714586")
 	)
 	(wire
 		(pts
@@ -2582,7 +2560,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bf4d0ac2-0e0b-5236-a277-38bd01ae82cb")
+		(uuid "3eaccce1-d09c-5a69-bf0e-b506a9f1966a")
 	)
 	(label "OR_OP"
 		(at 139.7 152.4 0)
@@ -2592,7 +2570,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "da9007a5-2f6b-57da-8646-fb76eba4ae41")
+		(uuid "9cf3abc2-e50d-5083-872f-970f8a6f3105")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2604,7 +2582,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "93936656-1efe-5851-8de6-2db0026e77d8")
+		(uuid "8155b5ab-4dab-5954-886d-2ba5aea8a3dc")
 		(property "Reference" "R13"
 			(at 129.54 166.88 90)
 			(effects
@@ -2658,10 +2636,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "d27bc95c-4808-5399-b673-a9516a42b5a1")
+			(uuid "f4eaf6ca-ea8e-568c-acb8-72555dd58164")
 		)
 		(pin "2"
-			(uuid "2d94aa4e-da4a-59cf-9768-a6b4207ec2ca")
+			(uuid "b4e8eb1e-b5e2-54f0-80f0-a9ee109de3ce")
 		)
 		(instances
 			(project "rp2350-digital-pedal"
@@ -2681,7 +2659,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "226d6783-ead6-559e-81ea-a56e4fc59736")
+		(uuid "9020ddde-4933-5959-9c8f-556fca426850")
 	)
 	(label "OR_INV"
 		(at 123.19 170.18 180)
@@ -2691,7 +2669,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "66021986-5092-5826-ac96-706de21ca7cb")
+		(uuid "e8fb01a0-22e5-5b9b-b0a9-34422eb12327")
 	)
 	(wire
 		(pts
@@ -2702,7 +2680,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9f2e8fd2-267a-5725-be39-cbcf98aa45e4")
+		(uuid "226d6783-ead6-559e-81ea-a56e4fc59736")
 	)
 	(label "OR_OP"
 		(at 135.89 170.18 0)
@@ -2712,7 +2690,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9322fde7-6d85-5432-b907-a482a0e4d1b9")
+		(uuid "66021986-5092-5826-ac96-706de21ca7cb")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -2724,7 +2702,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "33d601db-18b6-5c2e-a9af-8fd8e13e3173")
+		(uuid "0e2a147f-a65f-5614-bd9f-564c0c111ca8")
 		(property "Reference" "C11"
 			(at 129.54 178.31 90)
 			(effects
@@ -2778,10 +2756,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "3c8e2b62-86c7-51c7-8eaa-a5f910fb7fb3")
+			(uuid "c580d4c3-32b7-54b2-b3db-a516320ab9ed")
 		)
 		(pin "2"
-			(uuid "77c7a8df-8b91-5694-ad6c-dc28f0e75104")
+			(uuid "bd2a799b-fb42-540f-87da-22fc608e142f")
 		)
 		(instances
 			(project "rp2350-digital-pedal"
@@ -2801,7 +2779,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d1c86dd8-ec83-5dff-bb7c-8393babf8c45")
+		(uuid "a385a187-a3de-51ba-ba40-d813ebb57974")
 	)
 	(label "OR_INV"
 		(at 123.19 181.61 180)
@@ -2811,7 +2789,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "22cb160b-c04b-5fba-bc84-28b2a328c74c")
+		(uuid "3cbeab1c-c5c0-5ea1-89ba-f33347d8fc44")
 	)
 	(wire
 		(pts
@@ -2822,7 +2800,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "66df42d2-6090-52c4-80e5-c54197d3b931")
+		(uuid "d1c86dd8-ec83-5dff-bb7c-8393babf8c45")
 	)
 	(label "OR_OP"
 		(at 135.89 181.61 0)
@@ -2832,7 +2810,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "188ae6fb-a7db-544e-95e0-4ea0a98758eb")
+		(uuid "22cb160b-c04b-5fba-bc84-28b2a328c74c")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2844,7 +2822,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3e927cc8-b36e-5042-81dd-74fa023ad7d0")
+		(uuid "542d223c-e651-5922-bb34-18ed324078f1")
 		(property "Reference" "R14"
 			(at 175.26 149.1 90)
 			(effects
@@ -2898,10 +2876,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "b9c2cbf1-76e2-543b-b701-948848cd33f0")
+			(uuid "cfe8080d-ee2c-525d-9a3d-c52850813ff1")
 		)
 		(pin "2"
-			(uuid "ea615d4c-34b9-5d1b-b816-468fbbe0757c")
+			(uuid "78ab7ed9-0aaf-524a-9c5a-a6e68ce8604e")
 		)
 		(instances
 			(project "rp2350-digital-pedal"
@@ -2921,7 +2899,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "aa9fa620-f5ff-5854-a651-d37ec9eae7a6")
+		(uuid "e819498d-2186-515c-b708-15e4d5a5108f")
 	)
 	(label "OR_OP"
 		(at 168.91 152.4 180)
@@ -2931,7 +2909,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "af26e21b-dd07-5daf-8d99-9108ffa85db4")
+		(uuid "cb986b2f-1064-576f-9aa5-9614dd9aa6dd")
 	)
 	(wire
 		(pts
@@ -2942,7 +2920,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "66a6ba36-a300-5d03-ae1f-00f5c86cc068")
+		(uuid "aa9fa620-f5ff-5854-a651-d37ec9eae7a6")
 	)
 	(label "OR_R"
 		(at 181.61 152.4 0)
@@ -2952,7 +2930,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "3d29dcf7-5bf0-50ca-8229-f7b81d2e1cc2")
+		(uuid "af26e21b-dd07-5daf-8d99-9108ffa85db4")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -2964,7 +2942,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "525d2f18-c99c-5e3a-b2c0-f2c9e4657559")
+		(uuid "6f003d8e-f8df-54bd-b017-4fbfb8aafda0")
 		(property "Reference" "C12"
 			(at 214.63 149.1 90)
 			(effects
@@ -3018,10 +2996,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "51918a35-d9c3-5f54-9413-6a1c8a7d3cc2")
+			(uuid "2db7ef2c-441d-58d5-88c9-9a3cdd765d34")
 		)
 		(pin "2"
-			(uuid "0ffdb7b1-2dc8-5c4b-a3ec-0b83f0c85598")
+			(uuid "5e45e5f8-5f07-5290-a313-20677a371b6e")
 		)
 		(instances
 			(project "rp2350-digital-pedal"
@@ -3041,7 +3019,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1f6f0984-3c8c-54d5-b518-2046365e258c")
+		(uuid "cf79eae4-a4ad-5bcb-9cde-1848540cf853")
 	)
 	(label "OR_R"
 		(at 208.28 152.4 180)
@@ -3051,7 +3029,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "8adcd426-ba66-5fbc-9fde-9efce1a3227f")
+		(uuid "589f2423-2fa8-5c0a-b84a-876c673e61c1")
 	)
 	(wire
 		(pts
@@ -3062,7 +3040,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9945b2ca-f269-5075-8eda-b88caad008d8")
+		(uuid "1f6f0984-3c8c-54d5-b518-2046365e258c")
 	)
 	(global_label "FX_OUT_R"
 		(shape output)
@@ -3074,7 +3052,7 @@
 			)
 			(justify left)
 		)
-		(uuid "bc3e670d-87c7-51a2-bcc4-c5764e12cb5c")
+		(uuid "631bbfb9-0a6a-562e-87a5-96c066b7aaa0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 220.98 152.4 0)
 			(hide yes)
@@ -3096,7 +3074,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6931ae27-ceaa-5664-831c-7d75bd9ee103")
+		(uuid "ab83fd9f-05f9-5e1d-9c0d-a2ba5e80fa73")
 		(property "Reference" "R15"
 			(at 248.19 170.18 0)
 			(effects
@@ -3152,10 +3130,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "fe6de96a-fc99-557a-96b1-0411b56b6735")
+			(uuid "457477dd-1337-5f6f-83f4-ef3d60ea6554")
 		)
 		(pin "2"
-			(uuid "1090522e-856c-514c-9f7c-c1bf490a3dec")
+			(uuid "a3647397-e9d7-51b1-9826-e835fc7545fc")
 		)
 		(instances
 			(project "rp2350-digital-pedal"
@@ -3175,7 +3153,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7d5e54fa-2924-522e-93ef-fbc1366398a1")
+		(uuid "f484d84d-1013-586a-8cd8-d5fc4762af36")
 	)
 	(wire
 		(pts
@@ -3186,7 +3164,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "040e91e5-795e-55bf-b4ad-d37973eaabea")
+		(uuid "beaf1e9f-be90-582a-b688-f8b31f15de19")
 	)
 	(global_label "FX_OUT_R"
 		(shape output)
@@ -3198,7 +3176,7 @@
 			)
 			(justify left)
 		)
-		(uuid "3cd15e4a-0560-5bff-8c86-1a8e83eaac80")
+		(uuid "a46a3233-9007-564b-ab89-c9faa7dc3394")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 252.73 165.1 0)
 			(hide yes)
@@ -3219,7 +3197,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "89cdcc09-4b4d-5478-9b74-df7ddd98dae1")
+		(uuid "040e91e5-795e-55bf-b4ad-d37973eaabea")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3231,7 +3209,7 @@
 		(on_board yes)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "3840da24-0baf-5415-a5bf-e0c48d2304b0")
+		(uuid "c4a56cfe-835b-5df4-aa8b-75342a472191")
 		(property "Reference" "#PWR067"
 			(at 250.19 177.8 0)
 			(hide yes)
@@ -3267,7 +3245,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "2919297b-655d-5b3d-80d0-54f90b97b4ed")
+		(uuid "e3487fe5-cc75-5228-8cb2-e090b0b92f2e")
 	)
 	(symbol
 		(lib_id "Amplifier_Operational:TL072")
@@ -3279,7 +3257,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6c166302-3d3b-55ed-b34b-d67f62267ed8")
+		(uuid "f10efd0f-ac32-5eac-8b00-afe0edfab360")
 		(property "Reference" "U5"
 			(at 309.88 64.77 0)
 			(effects
@@ -3344,13 +3322,13 @@
 			)
 		)
 		(pin "5"
-			(uuid "f2e0e3e0-cb41-5305-8c32-49447ad26df0")
+			(uuid "0e5d28c2-c124-5bc9-a9df-36d2b5118202")
 		)
 		(pin "6"
-			(uuid "e78f47a3-6906-5e60-a941-1e5bdd5ec042")
+			(uuid "825c7b74-02bd-56c1-887a-7d1fab300be9")
 		)
 		(pin "7"
-			(uuid "b3598532-74ac-5d74-ba0c-2760b0e7460b")
+			(uuid "a8437418-88cf-5eba-94a5-6c8e6169a516")
 		)
 		(instances
 			(project "rp2350-digital-pedal"
@@ -3370,22 +3348,11 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4625b2bc-06e7-5499-b421-5e5fbdc8e432")
-	)
-	(wire
-		(pts
-			(xy 299.72 67.31)
-			(xy 299.72 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "df88f242-50e2-5dfc-95f6-6dda02227099")
+		(uuid "0063ff48-0ead-50de-bf1a-5bdddc27ee94")
 	)
 	(symbol
 		(lib_id "pedal:VBIAS")
-		(at 299.72 64.77 0)
+		(at 299.72 67.31 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3393,9 +3360,9 @@
 		(on_board yes)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "8e54a802-8d3d-5162-b6a7-1962b657405c")
+		(uuid "da1aaf6c-cbc0-5112-ace1-1b9033ab16d3")
 		(property "Reference" "#PWR068"
-			(at 299.72 64.77 0)
+			(at 299.72 67.31 0)
 			(hide yes)
 			(effects
 				(font
@@ -3404,7 +3371,7 @@
 			)
 		)
 		(property "Value" "VBIAS"
-			(at 299.72 61.47 0)
+			(at 296.42 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3429,7 +3396,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "952c4deb-6dd6-5534-9068-334288c574b6")
+		(uuid "4625b2bc-06e7-5499-b421-5e5fbdc8e432")
 	)
 	(label "U5B_FB"
 		(at 299.72 72.39 180)
@@ -3439,7 +3406,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "946e38e4-34cb-5b42-999b-cc2be666397b")
+		(uuid "fe6092f8-b421-50ba-a9d2-e53b4d486e42")
 	)
 	(wire
 		(pts
@@ -3450,7 +3417,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "39ba50c1-7c94-5a5e-af6c-68ad4e3d84a8")
+		(uuid "b0e1cedc-deb3-5206-b451-856b5109ea01")
 	)
 	(label "U5B_FB"
 		(at 320.04 69.85 0)
@@ -3460,7 +3427,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "28bd36e0-c2ea-5a60-8445-f91e6d6f7cb3")
+		(uuid "e8ad29b6-feb4-5086-ac4e-46c74a03c318")
 	)
 	(symbol
 		(lib_id "Amplifier_Operational:TL072")
@@ -3472,7 +3439,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c665709c-5e3a-55fd-a798-22f090f66063")
+		(uuid "952dfea3-5ada-51f1-b355-164cbe3baef9")
 		(property "Reference" "U5"
 			(at 307.88 158.75 0)
 			(effects
@@ -3537,10 +3504,10 @@
 			)
 		)
 		(pin "4"
-			(uuid "473870d7-b117-56da-ab26-42b2925c1146")
+			(uuid "c0cb42a2-9dbd-5162-b050-388b6a738191")
 		)
 		(pin "8"
-			(uuid "edb52504-be4c-5c24-912e-d882b1924150")
+			(uuid "8471657e-1dda-5eb4-89f8-d2fb0a4495e7")
 		)
 		(instances
 			(project "rp2350-digital-pedal"
@@ -3560,7 +3527,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4eaa5bef-a01d-5a82-93f0-4a91d6f078c0")
+		(uuid "abb95e1b-aa07-5a6e-9dd1-0fc6409f1f1a")
 	)
 	(symbol
 		(lib_id "pedal:+V_OPAMP")
@@ -3572,7 +3539,7 @@
 		(on_board yes)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "d9f4dadb-66d4-55b5-8c9d-6da9103fb9f8")
+		(uuid "0bd4a64c-b481-5348-8976-ac502978d0e4")
 		(property "Reference" "#PWR069"
 			(at 307.34 149.86 0)
 			(hide yes)
@@ -3608,7 +3575,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9bca23eb-9569-5f9f-ac29-6cbc72428736")
+		(uuid "0e84637e-8334-5800-bd03-5c45fe26f66b")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3620,7 +3587,7 @@
 		(on_board yes)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "82ba759e-d1ef-5e11-be92-fe41ec0d89b7")
+		(uuid "51eda019-08f4-5402-b39e-af5bfe46718c")
 		(property "Reference" "#PWR070"
 			(at 307.34 170.18 0)
 			(hide yes)
@@ -3657,7 +3624,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c5995d60-f769-5d27-bc1f-fb3c941f162b")
+		(uuid "6071c859-ad73-5f75-a6c1-448165be8be8")
 		(property "Reference" "C17"
 			(at 328.2 158.75 0)
 			(effects
@@ -3713,10 +3680,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "3c4375b0-eb9e-53ed-9e1f-93a3e6885f67")
+			(uuid "79a88b46-6914-5cb9-8664-65515e301564")
 		)
 		(pin "2"
-			(uuid "86bf1513-0d43-5d87-b927-103f7643856f")
+			(uuid "9655a2e2-2f4f-52c8-8003-acd4b131989a")
 		)
 		(instances
 			(project "rp2350-digital-pedal"
@@ -3736,7 +3703,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "692c32e3-7099-56eb-bd2b-e1d34dce19c5")
+		(uuid "15c93e03-acff-5ede-882b-b261b9d2d75c")
 	)
 	(symbol
 		(lib_id "pedal:+V_OPAMP")
@@ -3748,7 +3715,7 @@
 		(on_board yes)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "1f8e5a2a-61cc-536f-a4de-e37439db608f")
+		(uuid "4c0fe656-a220-5627-b5dd-9df83ae31526")
 		(property "Reference" "#PWR071"
 			(at 330.2 153.67 0)
 			(hide yes)
@@ -3784,7 +3751,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "741c7a59-d71e-5d92-8a5a-bc2276bc42d1")
+		(uuid "79a17f9b-d44b-59f1-b189-cd9ea80ab45b")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3796,7 +3763,7 @@
 		(on_board yes)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "08c4474e-db04-5c1b-adbf-af74a5e3c0bc")
+		(uuid "84a1ad19-8035-5d27-850b-5b5e8b2f5619")
 		(property "Reference" "#PWR072"
 			(at 330.2 166.37 0)
 			(hide yes)

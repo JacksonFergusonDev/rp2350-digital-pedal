@@ -11,18 +11,22 @@ Open `rp2350-digital-pedal.kicad_pro` in KiCad 10. The schematic is a **draft (R
 | Audio input | `audio_in.kicad_sch` | Drafted: input buffer, anti-alias filter, op-amp rail filter and VBIAS |
 | Audio output | `audio_out.kicad_sch` | Drafted: left and right inverting output stages, spare op-amp section |
 | Power | | Not started: 9 V barrel, USB-C boost, LP2985-50, 3.3 V LDO |
-| MCU | | Not started: RP2350A, flash, PSRAM, crystal, USB, debug header |
+| MCU | `mcu.kicad_sch` | Drafted: RP2350A core from Raspberry Pi's minimal design, flash, PSRAM, crystal, USB-C data, SWD, expansion header. Pin map in the [MCU decision](../../engineering/decisions/mcu.md) |
 | Bypass and jacks | | Not started: relays K1/K2, IN, OUT L, OUT R |
 | Controls and UI | | Not started: OLED, encoder, pots, footswitches, LEDs |
 
 ## Conventions
 
-- **Sheets connect through global labels and power symbols**, not sheet pins. Global labels: `I2S_*` (codec to RP2350), `CODEC_*` (codec pins used on other sheets), `FX_IN` and `FX_OUT_L/R` (to and from the bypass relays).
+- **Sheets connect through global labels and power symbols**, not sheet pins. Global labels: `I2S_*` (codec to RP2350), `CODEC_*` (codec pins used on other sheets), `FX_IN` and `FX_OUT_L/R` (to and from the bypass relays), and the panel signals from the MCU (`OLED_*`, `ENC_*`, `FSW_*`, `LED_*`, `POT_*`, `RELAY_DRV`, `OUTR_DETECT`, `BARREL_DETECT`).
 - **Net labels instead of long wires.** Each pin has a short stub with a label, so the sheets read as blocks. Two pins connect when their labels match.
-- **Power nets:** `+9V` (diode-OR output), `+V_OPAMP` (about 8.7 V after the 47 Ω filter), `VBIAS` (about 4.35 V), `+5VA` (codec analog), `+3V3` (digital), `+3V3_CODEC` (codec digital after FB1), `GND` (one ground plane). The project symbol library `pedal.kicad_sym` holds the three custom power symbols.
-- **DNP parts are fitting options** for bench changes: codec straps (R21, R23, R24, R26) and the +6 dB gain option (R6, C8).
+- **Power nets:** `+9V` (diode-OR output), `+V_OPAMP` (about 8.7 V after the 47 Ω filter), `VBIAS` (about 4.35 V), `+5VA` (codec analog), `+3V3` (digital), `+3V3_CODEC` (codec digital after FB1), `+1V1` (RP2350 core, from its internal regulator), `VBUS` (USB 5 V), `GND` (one ground plane). The project symbol library `pedal.kicad_sym` holds the three custom power symbols.
+- **DNP parts are fitting options** for bench changes: codec straps (R21, R23, R24, R26), the +6 dB gain option (R6, C8), the flash chip-select pull-up (R41) and the codec clock to GPIN0 (R51).
 - **Temporary PWR_FLAGs** on the codec and audio input sheets stand in for the regulators. Remove them once the Power sheet drives those rails.
-- Passives are 0805 so they are easy to swap by hand. Each part has `Spec` (dielectric, voltage, tolerance) and, where known, `MPN` and `LCSC` fields for the PCBWay BOM.
+- Analog and codec passives are 0805 so they are easy to swap by hand. Parts around the RP2350 are 0402, as in Raspberry Pi's reference, because the 0.4 mm QFN pitch leaves no room for larger ones. Each part has `Spec` (dielectric, voltage, tolerance) and, where known, `MPN` and `LCSC` fields for the PCBWay BOM.
+
+## Third-party design
+
+The RP2350A core on the MCU sheet (regulator, decoupling, flash, crystal, USB termination, boot and reset) is adapted from Raspberry Pi's RP2350A Minimal design R4-S1, Copyright (c) 2026 Raspberry Pi Ltd, under the MIT licence. The notice is in [LICENSES/MIT-RaspberryPi-Minimal.txt](../../LICENSES/MIT-RaspberryPi-Minimal.txt). MIT is compatible with this project's CERN-OHL-S-2.0.
 
 ## Checks
 
@@ -32,4 +36,4 @@ Run the electrical rules check from KiCad or the command line:
 kicad-cli sch erc --severity-all hardware/kicad/rp2350-digital-pedal.kicad_sch
 ```
 
-Expected until the MCU sheet exists: `I2S_DIN` and `I2S_DOUT` each appear on only one sheet, so ERC reports them as unconnected. The netlist was checked against the design notes pin by pin: 61 parts, no missing or merged nets.
+Expected until the Power and Controls sheets exist: ERC reports the 14 panel and detect labels (`ENC_*`, `FSW_*`, `LED_*`, `POT_*`, `RELAY_DRV`, `OUTR_DETECT`, `BARREL_DETECT`) as connected to only one pin. The netlist was checked against the design notes pin by pin: 105 parts, no missing or merged nets.

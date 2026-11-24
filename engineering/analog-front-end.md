@@ -137,7 +137,7 @@ The inverting stage flips polarity. **Firmware negates the output samples** to c
 
 With the RP2350A placed directly on the board, all **4 ADC inputs** (GPIO26–29) are free. (On a Pico 2 module, GPIO29 is used to monitor the supply.)
 
-- **4 pots** (B10K linear, Tayda) on GPIO26–29, each with 1 kΩ + 100 nF RC filtering, powered from the filtered `ADC_AVDD` supply (per Raspberry Pi's minimal design). Add a firmware moving average/hysteresis so values don't jitter.
+- **4 pots** (B10K linear, Tayda) on GPIO26–29, each with 1 kΩ + 100 nF RC filtering, powered from 3.3 V. Raspberry Pi's minimal design ties ADC_AVDD straight to 3.3 V, and we follow it (see the [MCU decision](decisions/mcu.md)). Add a firmware moving average/hysteresis so values don't jitter.
 - **LEDs:** effect-on LED plus a **clip LED** (red), each on a GPIO through a ~1–2 kΩ resistor. Firmware lights the clip LED (with a ~200 ms hold) whenever an input sample comes within ~0.5 dB of full scale.
 
 ## 6. Noise and level budget (calculated)
