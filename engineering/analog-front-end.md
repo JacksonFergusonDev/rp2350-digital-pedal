@@ -26,6 +26,8 @@ Two **TL072H**s (dual JFET op-amps, see the [op-amp decision](decisions/op-amp.m
 
 ## 1. Power: DECIDED, 9 V barrel + USB-C (either one runs the whole pedal)
 
+> Updated 2026-11-25: the circuit is in the [power decision](decisions/power.md). A TPS563208 buck replaces the 3.3 V LDO (the larger OLED would make the LDO dissipate about 1.3 W), a TI TPS61085 replaces the MT3608, and the barrel input gains a PTC fuse and an SMAJ13A TVS. The table below is the first plan.
+
 - **9 V barrel jack** (2.1 mm, center-negative): the pedalboard standard and main power input.
 - **USB-C**: firmware updates, the preset editor, **and full power** (audio included) from a laptop, charger or power bank. One cable carries both data and power.
 - The USB boost converter is **switched off whenever the barrel is plugged in**, so on a pedalboard no switching regulator runs at all.

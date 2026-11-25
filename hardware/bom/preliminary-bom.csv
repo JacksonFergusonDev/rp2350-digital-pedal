@@ -8,11 +8,11 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package / Foot
 7,X2,1,JGHC,O3212288153350,"Oscillator, 12.288 MHz, 3.3 V CMOS, 25 ppm",3.2x2.5mm 4-pad,SMD,LCSC C437124. Codec SCKI1/SCKI2
 8,"U1,U5",2,Texas Instruments,TL072HIDR,"Dual JFET op-amp, TL07xH die",SOIC-8,SMD,Input range (V-)+1.5 V to V+ on a single 8.7 V rail; confirm LCSC stock
 9,U2,1,Texas Instruments,LP2985-50DBVR,"LDO 5.0 V 150 mA low-noise, codec VCC",SOT-23-5,SMD,
-10,U3,1,Advanced Monolithic Systems,AMS1117-3.3,"LDO 3.3 V 1 A, digital supply",SOT-223,SMD,~0.6 W dissipation; give it copper
-11,U4,1,Aerosemi,MT3608,"Boost converter 5 V -> 9 V, 2 A switch, 1.2 MHz",SOT-23-6,SMD,USB power only; EN pulled low when barrel present. Alt: TI TPS61085
-12,L2,1,TBD,TBD,"Inductor, 22 uH, >=1 A sat, shielded",4x4mm,SMD,Boost inductor
+10,U3,1,Texas Instruments,TPS563208DDCR,"Buck 3.3 V, 3 A, 580 kHz forced continuous mode, digital supply",SOT-23-6,SMD,LCSC C468250. Replaces the AMS1117-3.3 (about 1.3 W of heat); see engineering/decisions/power.md
+11,U4,1,Texas Instruments,TPS61085DGKR,"Boost 5 V -> 9 V, 2 A switch, 1.2 MHz",VSSOP-8,SMD,USB power only; Q3 holds EN low when the barrel is present. Replaces the MT3608 (no manufacturer datasheet)
+12,"L2,L3",2,TBD,TBD,"Inductor 3.3 uH (L2, boost) and 4.7 uH (L3, buck), shielded, Isat >= 1.5 A",4x4mm (FNR4018S footprint),SMD,Pick parts PCBWay stocks
 13,"D1,D3,D4",3,MDD,SS14,"Schottky 1 A 40 V",SMA (DO-214AC),SMD,Reverse polarity + diode-OR + boost rectifier
-14,D2,1,Littelfuse,SMBJ15A,"TVS 15 V",SMB (DO-214AA),SMD,Optional input clamp
+14,D2,1,Littelfuse,SMAJ13A,"TVS 13 V standoff, 14.4 V min breakdown",SMA (DO-214AC),SMD,Clamps below the LP2985's 16 V limit; with F1 it trips on an 18 V adapter
 15,"D5,D6",2,Nexperia,BAV99,"Dual switching diode, input ESD clamp",SOT-23,SMD,
 16,"D7,D8",2,Diodes Inc,1N4148W,"Switching diode, relay flyback",SOD-123,SMD,
 17,U10,1,STMicroelectronics,USBLC6-2SC6,"USB ESD protection",SOT-23-6,SMD,
@@ -46,3 +46,8 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package / Foot
 45,D9,1,Nexperia,BAT54W,"Schottky diode, encoder BOOTSEL",SOT-323,SMD,
 46,"R19,R33",2,,,"750 Ohm 1%",0805,SMD,Output filter
 47,"C18,C19",2,,,"3.3 nF C0G 50 V",0805,SMD,Output filter
+48,F1,1,TBD,TBD,"PTC resettable fuse, 0.5 A hold, 30 V or more",1812,SMD,Barrel input
+49,"D10",1,Nexperia,BAT54W,"Schottky diode, barrel detect isolation",SOT-323,SMD,
+50,Q3,1,Nexperia,MMBT3904,"NPN, boost disable when the barrel is present",SOT-23,SMD,
+51,FB3,1,Murata,BLM18PG221SN1D,"Ferrite bead 220R @100MHz, 1.4 A",0603,SMD,Boost output filter
+52,J3,1,JST,B2B-XH-A,"2-pin header to the panel DC jack",JST XH 2.5 mm,THT,

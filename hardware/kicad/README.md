@@ -10,7 +10,7 @@ Open `rp2350-digital-pedal.kicad_pro` in KiCad 10. The schematic is a **draft (R
 | Codec | `codec.kicad_sch` | Drafted: PCM3060 in hardware mode, 12.288 MHz oscillator, strap options, decoupling |
 | Audio input | `audio_in.kicad_sch` | Drafted: input buffer, anti-alias filter, op-amp rail filter and VBIAS |
 | Audio output | `audio_out.kicad_sch` | Drafted: left and right 2-pole output filters, spare op-amp section, PhotoMOS output mute |
-| Power | | Not started: 9 V barrel, USB-C boost, LP2985-50, 3.3 V LDO |
+| Power | `power.kicad_sch` | Drafted: barrel input with PTC and TVS, TPS61085 USB boost, diode-OR, barrel detect, TPS563208 3.3 V buck, LP2985-50. See the [power decision](../../engineering/decisions/power.md) |
 | MCU | `mcu.kicad_sch` | Drafted: RP2350A core from Raspberry Pi's minimal design, flash, PSRAM, crystal, USB-C data, SWD, expansion header. Pin map in the [MCU decision](../../engineering/decisions/mcu.md) |
 | Bypass and jacks | | Not started: relays K1/K2, IN, OUT L, OUT R |
 | Controls and UI | | Not started: OLED connector (SPI), 74HC165 input chain, 6 encoders, 3 footswitches, 3 LEDs |
