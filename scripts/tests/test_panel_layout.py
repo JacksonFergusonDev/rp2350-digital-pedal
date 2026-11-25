@@ -5,12 +5,18 @@ import pytest
 
 import panel_layout as pl
 
+PANEL = pl.REPO / "hardware" / "panel"
 
-def test_committed_layout_passes_and_svg_is_current(tmp_path: Path) -> None:
+
+@pytest.mark.parametrize(
+    ("layout", "svg"),
+    [("layout.toml", "panel-layout.svg"), ("layout-ips.toml", "panel-layout-ips.svg")],
+)
+def test_committed_layout_passes_and_svg_is_current(tmp_path: Path, layout: str, svg: str) -> None:
     out = tmp_path / "panel.svg"
-    assert pl.main([str(pl.DEFAULT_LAYOUT), "-o", str(out)]) == 0
-    assert out.read_text(encoding="utf-8") == pl.DEFAULT_SVG.read_text(encoding="utf-8"), (
-        "panel-layout.svg is stale: run uv run --directory scripts panel_layout.py"
+    assert pl.main([str(PANEL / layout), "-o", str(out)]) == 0
+    assert out.read_text(encoding="utf-8") == (PANEL / svg).read_text(encoding="utf-8"), (
+        f"{svg} is stale: regenerate it from {layout} with scripts/panel_layout.py"
     )
 
 

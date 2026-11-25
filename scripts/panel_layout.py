@@ -292,23 +292,83 @@ class Svg:
 
 
 def draw_screen(svg: Svg, p: Placed, screen: dict[str, Any]) -> None:
-    """Draw mock screen content at true size: 1 px = active width / px width."""
+    """Draw mock screen content at true size: 1 px = active width / px width.
+
+    The part's spec sets the look: fonts (title, value and label heights in
+    pixels), grid (parameter columns and rows), and colours (background, text,
+    label, and optional per-parameter accents).
+    """
     aw, ah = p.spec["active"]
-    px_w, _ = p.spec["pixels"]
+    px_w, px_h = p.spec["pixels"]
     pitch = float(aw) / float(px_w)
+    title_px, value_px, label_px = (float(v) for v in p.spec.get("fonts", [8, 16, 8]))
+    cols, rows = p.spec.get("grid", [len(screen["labels"]), 1])
+    colours: dict[str, Any] = p.spec.get("colours", {})
+    text = str(colours.get("text", "#f3f4f6"))
+    muted = str(colours.get("label", "#9ca3af"))
+    accents: list[str] = colours.get("accents", [])
+    family = str(p.spec.get("font_family", "DejaVu Sans Mono, Menlo, monospace"))
+
     area = Rect(p.x, p.y, float(aw), float(ah))
-    svg.rect(area, fill="#05070a")
-    glow = "#f3f4f6"
-    mono = "DejaVu Sans Mono, Menlo, monospace"
-    svg.text(area.x0 + 2 * pitch, area.y0 + 9 * pitch, screen["title"], size=8 * pitch, fill=glow, font_family=mono)
+    svg.rect(area, fill=str(colours.get("background", "#05070a")))
+    band = title_px * 1.5
+    if accents:
+        svg.add("rect", x=area.x0, y=area.y0, width=area.w, height=band * pitch, fill=accents[0], fill_opacity=0.25)
+    svg.text(
+        area.x0 + 2 * pitch,
+        area.y0 + (band / 2 + title_px * 0.36) * pitch,
+        screen["title"],
+        size=title_px * pitch,
+        fill=text,
+        font_family=family,
+    )
+
     labels: list[str] = screen["labels"]
     values: list[str] = screen["values"]
-    col = area.w / len(labels)
+    cell_w = float(px_w) / cols
+    cell_h = (float(px_h) - band) / rows
     for i, (label, value) in enumerate(zip(labels, values, strict=True)):
-        cx = area.x0 + col * (i + 0.5)
-        svg.text(cx, area.y0 + 38 * pitch, value, size=16 * pitch, fill=glow, font_family=mono, text_anchor="middle")
+        col, row = i % cols, i // cols
+        cx = area.x0 + (col + 0.5) * cell_w * pitch
+        top = area.y0 + (band + row * cell_h) * pitch
+        if accents:
+            accent = accents[i % len(accents)]
+            svg.add(
+                "rect",
+                x=cx - cell_w * 0.3 * pitch,
+                y=top + (cell_h - 3) * pitch,
+                width=cell_w * 0.6 * pitch,
+                height=2 * pitch,
+                fill=accent,
+            )
+            svg.add(
+                "rect",
+                x=cx - cell_w * 0.45 * pitch,
+                y=top + 2 * pitch,
+                width=cell_w * 0.9 * pitch,
+                height=(cell_h - 4) * pitch,
+                fill="none",
+                stroke=accent,
+                stroke_width=0.5 * pitch,
+                rx=3 * pitch,
+            )
         svg.text(
-            cx, area.y0 + 58 * pitch, label, size=8 * pitch, fill="#9ca3af", font_family=mono, text_anchor="middle"
+            cx,
+            top + (cell_h * 0.5 + value_px * 0.3) * pitch,
+            value,
+            size=value_px * pitch,
+            fill=text,
+            font_family=family,
+            text_anchor="middle",
+        )
+        svg.text(
+            cx,
+            top + (cell_h - label_px * 0.6 - (4 if accents else 0)) * pitch,
+            label,
+            size=label_px * pitch,
+            fill=muted,
+            font_family=family,
+            text_anchor="middle",
         )
 
 
@@ -414,14 +474,15 @@ def render(layout: Layout, checks: list[Check]) -> str:
             draw_screen(svg, p, layout.data["screen"])
             body = p.body()
             assert isinstance(body, Rect)
-            svg.text(
-                p.x,
-                body.y1 - 1.6,
-                f"{p.id}: module {fmt(body.w)} x {fmt(body.h)}, active {fmt(p.spec['active'][0])} x {fmt(p.spec['active'][1])}",
-                size=2.3,
-                fill=MUTED,
-                text_anchor="middle",
-            )
+            if body.y1 - o.y1 >= 4.0:  # label the module only where it has room below the window
+                svg.text(
+                    p.x,
+                    body.y1 - 1.6,
+                    f"{p.id}: module {fmt(body.w)} x {fmt(body.h)}, active {fmt(p.spec['active'][0])} x {fmt(p.spec['active'][1])}",
+                    size=2.3,
+                    fill=MUTED,
+                    text_anchor="middle",
+                )
             continue
         d = float(p.spec["outline"])
         if p.part == "encoder":

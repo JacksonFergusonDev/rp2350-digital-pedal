@@ -2,6 +2,8 @@
 
 [panel-layout.svg](panel-layout.svg) is a to-scale drawing of the lid and back wall, generated from [layout.toml](layout.toml). Status: **proposed**, for the 1590DD, 6 encoder, 3 footswitch, 3.12" OLED direction. It is not a drill template yet.
 
+[panel-layout-ips.svg](panel-layout-ips.svg), from [layout-ips.toml](layout-ips.toml), is the alternative with a 2.8" 320×240 colour IPS LCD. To make it fit, it uses 18 mm knobs and moves every row further toward the front. The [display decision](../../engineering/decisions/display.md) compares the two.
+
 To change the layout, edit `layout.toml` and regenerate:
 
 ```bash

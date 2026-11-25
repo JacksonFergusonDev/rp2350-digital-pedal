@@ -44,19 +44,19 @@
   <text x="94" y="136" font-size="2.6" fill="#b45309" text-anchor="middle">shoe sole, about 100 mm wide, ball of the foot on FS2</text>
   <rect x="54.5" y="13.3" width="79" height="21.4" fill="#20242c" stroke="#1d2330" stroke-width="0.35" rx="0.8"/>
   <rect x="55.6" y="14.4" width="76.8" height="19.2" fill="#05070a"/>
-  <text x="56.2" y="17.1" font-size="2.4" fill="#f3f4f6" font-family="DejaVu Sans Mono, Menlo, monospace">DIGITAL DELAY</text>
-  <text x="62" y="25.8" font-size="4.8" fill="#f3f4f6" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">420</text>
-  <text x="62" y="31.8" font-size="2.4" fill="#9ca3af" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">TIME</text>
-  <text x="74.8" y="25.8" font-size="4.8" fill="#f3f4f6" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">45</text>
-  <text x="74.8" y="31.8" font-size="2.4" fill="#9ca3af" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">FDBK</text>
-  <text x="87.6" y="25.8" font-size="4.8" fill="#f3f4f6" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">30</text>
-  <text x="87.6" y="31.8" font-size="2.4" fill="#9ca3af" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">MIX</text>
-  <text x="100.4" y="25.8" font-size="4.8" fill="#f3f4f6" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">6.2</text>
-  <text x="100.4" y="31.8" font-size="2.4" fill="#9ca3af" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">TONE</text>
-  <text x="113.2" y="25.8" font-size="4.8" fill="#f3f4f6" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">0.8</text>
-  <text x="113.2" y="31.8" font-size="2.4" fill="#9ca3af" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">RATE</text>
-  <text x="126" y="25.8" font-size="4.8" fill="#f3f4f6" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">20</text>
-  <text x="126" y="31.8" font-size="2.4" fill="#9ca3af" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">DEPTH</text>
+  <text x="56.2" y="17.06" font-size="2.4" fill="#f3f4f6" font-family="DejaVu Sans Mono, Menlo, monospace">DIGITAL DELAY</text>
+  <text x="62" y="27.24" font-size="4.8" fill="#f3f4f6" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">420</text>
+  <text x="62" y="32.16" font-size="2.4" fill="#9ca3af" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">TIME</text>
+  <text x="74.8" y="27.24" font-size="4.8" fill="#f3f4f6" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">45</text>
+  <text x="74.8" y="32.16" font-size="2.4" fill="#9ca3af" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">FDBK</text>
+  <text x="87.6" y="27.24" font-size="4.8" fill="#f3f4f6" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">30</text>
+  <text x="87.6" y="32.16" font-size="2.4" fill="#9ca3af" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">MIX</text>
+  <text x="100.4" y="27.24" font-size="4.8" fill="#f3f4f6" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">6.2</text>
+  <text x="100.4" y="32.16" font-size="2.4" fill="#9ca3af" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">TONE</text>
+  <text x="113.2" y="27.24" font-size="4.8" fill="#f3f4f6" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">0.8</text>
+  <text x="113.2" y="32.16" font-size="2.4" fill="#9ca3af" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">RATE</text>
+  <text x="126" y="27.24" font-size="4.8" fill="#f3f4f6" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">20</text>
+  <text x="126" y="32.16" font-size="2.4" fill="#9ca3af" font-family="DejaVu Sans Mono, Menlo, monospace" text-anchor="middle">DEPTH</text>
   <text x="94" y="39.15" font-size="2.3" fill="#6b7280" text-anchor="middle">DISPLAY: module 100 x 33.5, active 76.8 x 19.2</text>
   <circle cx="24" cy="58" r="10" fill="#3b4252" stroke="#1d2330" stroke-width="0.3"/>
   <line x1="24" y1="49.5" x2="24" y2="53" stroke="#ffffff" stroke-width="0.8" stroke-linecap="round"/>
