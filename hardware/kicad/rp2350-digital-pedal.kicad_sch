@@ -223,6 +223,48 @@
 			)
 		)
 	)
+	(sheet
+		(at 380 60)
+		(size 55 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "2461419c-ca58-5250-8069-39ccb3681949")
+		(property "Sheetname" "Bypass and jacks"
+			(at 380 59.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "bypass.kicad_sch"
+			(at 380 90.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rp2350-digital-pedal"
+				(path "/d691003e-a047-5a8c-b926-618397e55f05"
+					(page "7")
+				)
+			)
+		)
+	)
 	(text "RP2350 Digital Pedal: top level"
 		(exclude_from_sim no)
 		(at 20 15 0)
@@ -235,7 +277,7 @@
 		)
 		(uuid "9cf4e73c-7a7c-53f2-8cbd-a250ed2b2e8c")
 	)
-	(text "Sheets connect through global labels (I2S_*, CODEC_*, FX_*, OLED_*, PANEL_*) and power symbols.\nStill to draw: Bypass and jacks (relays K1/K2, IN, OUT L, OUT R),\nControls and UI (OLED connector, 74HC165 chain, 6 encoders, 3 footswitches, 3 LEDs)."
+	(text "Sheets connect through global labels (I2S_*, CODEC_*, FX_*, OLED_*, PANEL_*) and power symbols.\nStill to draw: Controls and UI (OLED connector, 74HC165 chain, 6 encoders, 3 footswitches, 3 LEDs)."
 		(exclude_from_sim no)
 		(at 20 25 0)
 		(effects

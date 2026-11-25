@@ -59,9 +59,9 @@ The [3.12" OLED](display.md) and three LEDs raised the 3.3 V load. Nothing here 
 - **Q3 MMBT3904**, driven through R36 100 kΩ with R37 100 kΩ to ground, pulls the boost's EN low whenever the barrel is present. R38 100 kΩ pulls EN up to VBUS otherwise. TPS61085 EN needs at least 2 V high and at most 0.5 V low (SLVS859B), which Q3 and R38 meet.
 - With both inputs connected the boost is off. Its inductor and rectifier still pass about 4.5 V from VBUS, which D4 blocks because +9V is higher.
 
-## Not settled here
+## Related
 
-- **Relay coil supply.** The first plan used 5 V relays, and nothing generates 5 V for them now (`+5VA` is the codec's). The simplest option is 9 V coil relays straight from +9V (for example Panasonic TQ2-9V, about 15.5 mA per coil, calculated from its 140 mW coil power). This is decided with the Bypass sheet.
+- **Relay coil supply:** settled in the [bypass decision](bypass.md). Hongfa HFD27/009-S relays with 9 V coils run straight from +9V, about 21 mA each.
 
 ## Open items
 

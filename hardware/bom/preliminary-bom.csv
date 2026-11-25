@@ -17,7 +17,7 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package / Foot
 16,"D7,D8",2,Diodes Inc,1N4148W,"Switching diode, relay flyback",SOD-123,SMD,
 17,U10,1,STMicroelectronics,USBLC6-2SC6,"USB ESD protection",SOT-23-6,SMD,
 18,J4,1,GCT,USB4105-GF-A,"USB-C receptacle, USB 2.0, 16-pin",SMD + THT pegs,SMD,
-19,"K1,K2",2,Hongfa,HFD2/005-M,"Signal relay DPDT 5 V non-latching",DIP-8 20.2x10.2mm,THT,Confirm non-latching suffix; alt: Panasonic TQ2-5V
+19,"K1,K2",2,Hongfa,HFD27/009-S,"Signal relay DPDT, 9 V 405 Ohm coil, gold-plated contacts",DIP-8 20.2x10.2mm (G5V-2 footprint),THT,LCSC C154952. Coils on +9V; see engineering/decisions/bypass.md
 20,"Q1,Q2",2,Nexperia,MMBT3904,"NPN, relay drivers",SOT-23,SMD,
 21,"FB1,FB2",2,Murata,BLM18PG221SN1D,"Ferrite bead 220R @100MHz",0603,SMD,Codec VDD and OLED supply filters
 22,"SW1,SW2",2,TBD,TBD,"Tactile switch, BOOTSEL and RUN",SMD 4x4mm,SMD,Internal service buttons
@@ -51,3 +51,9 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package / Foot
 50,Q3,1,Nexperia,MMBT3904,"NPN, boost disable when the barrel is present",SOT-23,SMD,
 51,FB3,1,Murata,BLM18PG221SN1D,"Ferrite bead 220R @100MHz, 1.4 A",0603,SMD,Boost output filter
 52,J3,1,JST,B2B-XH-A,"2-pin header to the panel DC jack",JST XH 2.5 mm,THT,
+53,"J1,J2,J7",3,REAN,NYS216,"6.35 mm stereo jack, insulated, PCB",PCB (footprint TBD),THT,Tayda A-7228. OUT R ring = plug detect
+54,H1,1,,,"Plated M3 mounting hole, chassis bond",MountingHole_3.2mm_M3_Pad_Via,—,Bond to enclosure through R63
+55,"R63",1,,,"0 Ohm jumper",0805,SMD,Chassis bond (lift on the bench)
+56,"R64,R65",2,,,"4.7 kOhm 1%",0603,SMD,Relay driver base resistors
+57,"R66",1,,,"100 kOhm 1%",0603,SMD,RELAY_DRV pull-down (bypass at power-up)
+58,"R67,R68,C66",3,,,"10 kOhm pull-up / 1 kOhm series / 10 nF",0603,SMD,OUT R ring detect

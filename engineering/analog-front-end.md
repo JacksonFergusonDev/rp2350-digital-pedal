@@ -128,6 +128,8 @@ The right channel's filter parts are R33 and C19.
 
 ## 4. Bypass: relay true bypass
 
+> Updated 2026-11-25: the circuit is in the [bypass decision](decisions/bypass.md). The relays are now Hongfa HFD27/009-S with 9 V coils on +9V, K1's second pole grounds the effect input in bypass, and OUT R detects a plug through a stereo jack's ring.
+
 - **Two non-latching 5 V DPDT signal relays** (Hongfa HFD2/005-M or Panasonic TQ2-5V class), driven together, **NC contacts = bypass**.
   - K1 pole 1: OUT L ← NC: IN jack directly / NO: effect L.
   - K1 pole 2: effect input ← NO: IN jack / NC: input buffer grounded through R1 (in bypass the buffer is fully disconnected, so it doesn't load the guitar).

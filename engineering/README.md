@@ -17,6 +17,7 @@ This directory holds contributor references and the evidence behind design decis
 - [Project direction](decisions/direction.md): firmware, language, UI, enclosure, sourcing, and putting the RP2350A directly on the PCB.
 - [Audio codec](decisions/codec.md): why the TI PCM3060, its hardware-mode configuration and the clocking scheme.
 - [Power circuit](decisions/power.md): barrel protection, USB boost, a 3.3 V buck in forced continuous mode, the codec's 5 V LDO, and the barrel detect.
+- [Bypass relays and jacks](decisions/bypass.md): 9 V HFD27 relays, the contact map, coil drivers, OUT R plug detect through the jack's ring, and the single chassis bond.
 - [Output filter](decisions/output-filter.md): TI's 2-pole low-pass after the DAC, against the PCM3060's out-of-band noise.
 - [Output mute](decisions/output-mute.md): PhotoMOS switches that ground the outputs while the bypass relays switch.
 - [OLED supply](decisions/oled-supply.md): a ferrite-filtered 3.3 V rail for the display.

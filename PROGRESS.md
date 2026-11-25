@@ -14,7 +14,7 @@ The maintainer handoff: where things stand, what's open and what's next. Update 
 
 ## Current
 
-- Schematic capture in KiCad: four sheets drafted (codec, audio input, audio output, MCU), with the five changes from the [reference research](engineering/reference-projects.md#actions-taken). The pin map now has SPI for the OLED and a 74HC165 chain for the panel inputs ([controls decision](engineering/decisions/controls.md)). The Power sheet is drafted ([power decision](engineering/decisions/power.md)). Next: Bypass and jacks (including the relay coil voltage), then Controls and UI. Then review all sheets in the KiCad editor.
+- Schematic capture in KiCad: four sheets drafted (codec, audio input, audio output, MCU), with the five changes from the [reference research](engineering/reference-projects.md#actions-taken). The pin map now has SPI for the OLED and a 74HC165 chain for the panel inputs ([controls decision](engineering/decisions/controls.md)). The Power sheet and the Bypass and jacks sheet are drafted ([power](engineering/decisions/power.md), [bypass](engineering/decisions/bypass.md)). Next: Controls and UI. Then review all sheets in the KiCad editor.
 
 ## Unresolved
 

@@ -12,7 +12,7 @@ Open `rp2350-digital-pedal.kicad_pro` in KiCad 10. The schematic is a **draft (R
 | Audio output | `audio_out.kicad_sch` | Drafted: left and right 2-pole output filters, spare op-amp section, PhotoMOS output mute |
 | Power | `power.kicad_sch` | Drafted: barrel input with PTC and TVS, TPS61085 USB boost, diode-OR, barrel detect, TPS563208 3.3 V buck, LP2985-50. See the [power decision](../../engineering/decisions/power.md) |
 | MCU | `mcu.kicad_sch` | Drafted: RP2350A core from Raspberry Pi's minimal design, flash, PSRAM, crystal, USB-C data, SWD, expansion header. Pin map in the [MCU decision](../../engineering/decisions/mcu.md) |
-| Bypass and jacks | | Not started: relays K1/K2, IN, OUT L, OUT R |
+| Bypass and jacks | `bypass.kicad_sch` | Drafted: HFD27 relays K1/K2 and drivers, IN, OUT L and OUT R jacks, OUT R ring detect, chassis bond H1. See the [bypass decision](../../engineering/decisions/bypass.md) |
 | Controls and UI | | Not started: OLED connector (SPI), 74HC165 input chain, 6 encoders, 3 footswitches, 3 LEDs |
 
 ## Conventions
@@ -36,4 +36,4 @@ Run the electrical rules check from KiCad or the command line:
 kicad-cli sch erc --severity-all hardware/kicad/rp2350-digital-pedal.kicad_sch
 ```
 
-Expected until the Bypass and Controls sheets exist: ERC reports 15 labels (`OLED_*`, `PANEL_*`, `LED_1` to `LED_3`, `RELAY_DRV`, `OUTR_DETECT`, `OUT_L_JACK`, `OUT_R_JACK`) as connected to only one pin. The netlist was checked against the design notes pin by pin: 161 parts, no missing or merged nets.
+Expected until the Controls sheet exists: ERC reports 11 labels (`OLED_*`, `PANEL_*`, `LED_1` to `LED_3`) as connected to only one pin. The netlist was checked against the design notes pin by pin: 178 parts, no missing or merged nets. Jack footprints (REAN NYS216) are still to draw.
