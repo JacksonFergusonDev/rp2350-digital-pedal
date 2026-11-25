@@ -21,7 +21,7 @@ Open `rp2350-digital-pedal.kicad_pro` in KiCad 10. The schematic is a **draft (R
 - **Net labels instead of long wires.** Each pin has a short stub with a label, so the sheets read as blocks. Two pins connect when their labels match.
 - **Power nets:** `+9V` (diode-OR output), `+V_OPAMP` (about 8.7 V after the 47 Ω filter), `VBIAS` (about 4.35 V), `+5VA` (codec analog), `+3V3` (digital), `+3V3_CODEC` (codec digital after FB1), `+1V1` (RP2350 core, from its internal regulator), `+3V3_OLED` (OLED supply after FB2), `VBUS` (USB 5 V), `GND` (one ground plane). The project symbol library `pedal.kicad_sym` holds the four custom power symbols.
 - **DNP parts are fitting options** for bench changes: codec straps (R21, R23, R24, R26), the +6 dB gain option (R6, C8), the flash chip-select pull-up (R41) and the codec clock to GPIN0 (R51).
-- **Temporary PWR_FLAGs** on the codec and audio input sheets stand in for the regulators. Remove them once the Power sheet drives those rails.
+- **PWR_FLAGs** sit on the Power sheet for `+9V`, `+3V3` and `GND` (rails driven through diodes or an inductor), and on the MCU sheet for `VBUS`, `+1V1` and `VREG_AVDD`.
 - Analog and codec passives are 0805 so they are easy to swap by hand. Parts around the RP2350 are 0402, as in Raspberry Pi's reference, because the 0.4 mm QFN pitch leaves no room for larger ones. Each part has `Spec` (dielectric, voltage, tolerance) and, where known, `MPN` and `LCSC` fields for the PCBWay BOM.
 
 ## Third-party design
@@ -36,4 +36,4 @@ Run the electrical rules check from KiCad or the command line:
 kicad-cli sch erc --severity-all hardware/kicad/rp2350-digital-pedal.kicad_sch
 ```
 
-Expected until the Bypass and Controls sheets exist: ERC reports 16 labels (`OLED_*`, `PANEL_*`, `LED_1` to `LED_3`, `RELAY_DRV`, `OUTR_DETECT`, `BARREL_DETECT`, `OUT_L_JACK`, `OUT_R_JACK`) as connected to only one pin. The netlist was checked against the design notes pin by pin: 119 parts, no missing or merged nets.
+Expected until the Bypass and Controls sheets exist: ERC reports 15 labels (`OLED_*`, `PANEL_*`, `LED_1` to `LED_3`, `RELAY_DRV`, `OUTR_DETECT`, `OUT_L_JACK`, `OUT_R_JACK`) as connected to only one pin. The netlist was checked against the design notes pin by pin: 161 parts, no missing or merged nets.
