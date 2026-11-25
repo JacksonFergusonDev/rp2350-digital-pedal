@@ -13,11 +13,11 @@ Open `rp2350-digital-pedal.kicad_pro` in KiCad 10. The schematic is a **draft (R
 | Power | | Not started: 9 V barrel, USB-C boost, LP2985-50, 3.3 V LDO |
 | MCU | `mcu.kicad_sch` | Drafted: RP2350A core from Raspberry Pi's minimal design, flash, PSRAM, crystal, USB-C data, SWD, expansion header. Pin map in the [MCU decision](../../engineering/decisions/mcu.md) |
 | Bypass and jacks | | Not started: relays K1/K2, IN, OUT L, OUT R |
-| Controls and UI | | Not started: OLED, encoder, pots, footswitches, LEDs |
+| Controls and UI | | Not started: OLED connector (SPI), 74HC165 input chain, 6 encoders, 3 footswitches, 3 LEDs |
 
 ## Conventions
 
-- **Sheets connect through global labels and power symbols**, not sheet pins. Global labels: `I2S_*` (codec to RP2350), `CODEC_*` (codec pins used on other sheets), `FX_IN` and `FX_OUT_L/R` (to and from the bypass relays), the panel signals from the MCU (`OLED_*`, `ENC_*`, `FSW_*`, `LED_*`, `POT_*`, `RELAY_DRV`, `OUTR_DETECT`, `BARREL_DETECT`), and the output mute (`OUT_MUTE`, `OUT_L_JACK`, `OUT_R_JACK`).
+- **Sheets connect through global labels and power symbols**, not sheet pins. Global labels: `I2S_*` (codec to RP2350), `CODEC_*` (codec pins used on other sheets), `FX_IN` and `FX_OUT_L/R` (to and from the bypass relays), the panel signals from the MCU (`OLED_*`, `PANEL_*`, `ENC1_SW`, `LED_*`, `RELAY_DRV`, `OUTR_DETECT`, `BARREL_DETECT`), and the output mute (`OUT_MUTE`, `OUT_L_JACK`, `OUT_R_JACK`).
 - **Net labels instead of long wires.** Each pin has a short stub with a label, so the sheets read as blocks. Two pins connect when their labels match.
 - **Power nets:** `+9V` (diode-OR output), `+V_OPAMP` (about 8.7 V after the 47 Ω filter), `VBIAS` (about 4.35 V), `+5VA` (codec analog), `+3V3` (digital), `+3V3_CODEC` (codec digital after FB1), `+1V1` (RP2350 core, from its internal regulator), `+3V3_OLED` (OLED supply after FB2), `VBUS` (USB 5 V), `GND` (one ground plane). The project symbol library `pedal.kicad_sym` holds the four custom power symbols.
 - **DNP parts are fitting options** for bench changes: codec straps (R21, R23, R24, R26), the +6 dB gain option (R6, C8), the flash chip-select pull-up (R41) and the codec clock to GPIN0 (R51).
@@ -36,4 +36,4 @@ Run the electrical rules check from KiCad or the command line:
 kicad-cli sch erc --severity-all hardware/kicad/rp2350-digital-pedal.kicad_sch
 ```
 
-Expected until the Bypass and Controls sheets exist: ERC reports 15 labels (`ENC_A`, `ENC_B`, `FSW_*`, `LED_*`, `POT_*`, `RELAY_DRV`, `OUTR_DETECT`, `BARREL_DETECT`, `OUT_L_JACK`, `OUT_R_JACK`) as connected to only one pin. The netlist was checked against the design notes pin by pin: 119 parts, no missing or merged nets.
+Expected until the Bypass and Controls sheets exist: ERC reports 16 labels (`OLED_*`, `PANEL_*`, `LED_1` to `LED_3`, `RELAY_DRV`, `OUTR_DETECT`, `BARREL_DETECT`, `OUT_L_JACK`, `OUT_R_JACK`) as connected to only one pin. The netlist was checked against the design notes pin by pin: 119 parts, no missing or merged nets.

@@ -23,6 +23,9 @@ This directory holds contributor references and the evidence behind design decis
 - [PCB stackup](decisions/pcb-stackup.md): 4 layers with a solid ground plane.
 - [Op-amp](decisions/op-amp.md): why the TL072H instead of the classic TL072 (input range on a single 8.7 V rail), with the corrected noise budget.
 - [MCU circuit and pin map](decisions/mcu.md): the RP2350A core copied from Raspberry Pi's minimal design, the PSRAM and USB additions, and the GPIO assignment (an invariant).
-- [Display](decisions/display.md) (proposed): OLED and LCD options compared on readability, fit in the 1590BB, pins and cost.
-- [Panel parts](decisions/panel-parts.md) (proposed): Tayda shortlist for pots, encoder, OLED, footswitches, jacks, DC jack, LEDs and bezels, and the case for PCB-mounting most of them.
+- [Enclosure](decisions/enclosure.md): a Hammond 1590DD, landscape, with every jack on the back edge.
+- [Controls](decisions/controls.md): six endless encoders with push switches, read with the footswitches through a 74HC165 chain scanned by PIO.
+- [Footswitches](decisions/footswitches.md): three soft-touch switches (bypass, tap, preset) with an LED above each.
+- [Display](decisions/display.md): a 3.12" 256×64 SSD1322 OLED on SPI, compared with smaller OLEDs and colour IPS LCDs.
+- [Panel parts](decisions/panel-parts.md) (proposed): Tayda shortlist for encoders, OLED, footswitches, jacks, DC jack, LEDs, bezels and knobs, and the case for PCB-mounting most of them.
 - [Prototype strategy](decisions/prototype-strategy.md): skipping the full breadboard for a debug-friendly Rev A PCB, and what would trigger a Rev B.
