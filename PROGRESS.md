@@ -6,12 +6,12 @@ The maintainer handoff: where things stand, what's open and what's next. Update 
 
 ## Where we are
 
-Goal for Rev A: order the PCB from PCBWay and the panel parts and enclosure from Tayda. As of 2026-11-26 the project is about 35 to 40% of the way there (a rough estimate). The schematic is nearly done and most decisions are settled; PCB layout, the biggest remaining step, hasn't started.
+Goal for Rev A: order the PCB from PCBWay and the panel parts and enclosure from Tayda. As of 2026-11-26 the project is about 40% of the way there (a rough estimate). The schematic is drafted and the decisions are settled; PCB layout, the biggest remaining step, hasn't started.
 
 | Area | Status |
 |---|---|
 | Design decisions | Settled: our own C++ firmware on the Pico SDK, PCM3060 codec, TL072H op-amps, RP2350A with flash and PSRAM on the PCB, power, relay bypass, output mute, 4-layer stackup, a 1590DD enclosure with all jacks on the back, 6 encoders with push, 3 footswitches, a 3.12" SSD1322 OLED, an expression jack, and one main board. See the [engineering index](engineering/README.md) |
-| Schematic | 7 of 8 sheets drafted and netlist-checked (178 parts): codec, audio input, audio output, MCU, power, bypass and jacks. Left: Controls and UI |
+| Schematic | All 8 sheets drafted (241 parts), ERC clean and netlist-checked against the design notes. Next: your review in the KiCad editor |
 | Panel layout | To-scale [drawing](hardware/panel/README.md) with automated fit checks. Dimensions marked "verify" are still estimates |
 | Footprints and mechanical stack | Not started. Most parts use KiCad's standard footprints; the NYS216 jack, the encoder and the connectors need checking or drawing |
 | PCB layout and routing | Not started |
@@ -24,9 +24,9 @@ Nothing has been built or measured. Every performance number in the docs is calc
 
 Who does what: Claude draws, checks and routes; you review in KiCad and make the calls marked as yours.
 
-1. **Controls and UI sheet** (current). The 74HC165 chain with pull-ups and debounce, 6 encoders, footswitch and LED connectors, the OLED connector, and the expression jack J8 ([controls](engineering/decisions/controls.md)). This also moves GPIO26 and 27 from the expansion header to J8 on the MCU sheet. Completes the schematic.
-2. **Email PCBWay** with the full BOM and a rough timeline. Ask for a sourcing check and a free BOM quote, so parts they can't get (RP2350A, PSRAM, HFD27 relays, TL072H, PCM3060, the 12.288 MHz oscillator) turn up before layout, not after. Their answer runs in parallel with steps 3 to 5.
-3. **Schematic review.** You look over every sheet in the KiCad editor; Claude does a pin-by-pin check against the datasheets.
+1. ~~**Controls and UI sheet.**~~ Done 2026-11-26. The 74HC165 chain with pull-ups and debounce, 6 encoders, footswitch and LED connectors, the OLED connector, and the expression jack J8 ([controls](engineering/decisions/controls.md)). GPIO26 and 27 now go to J8.
+2. **Email PCBWay** (current) with the full BOM and a rough timeline. Ask for a sourcing check and a free BOM quote, so parts they can't get (RP2350A, PSRAM, HFD27 relays, TL072H, PCM3060, the 12.288 MHz oscillator) turn up before layout, not after. Their answer runs in parallel with steps 3 to 5.
+3. **Schematic review** (current, in parallel). You look over every sheet in the KiCad editor; Claude does a pin-by-pin check against the datasheets.
 4. **Footprints.** Assign every footprint and draw the missing ones from the manufacturers' drawings: REAN NYS216, Alpha RE111F (confirm the "-41" mounting style), the connectors.
 5. **Mechanical stack.** Set the board outline and its height inside the 1590DD so the encoder bushings, LED legs and jack centres line up, with a keep-out for the lid-mounted OLED ([panel parts](engineering/decisions/panel-parts.md#mounting-pcb-mount-most-panel-parts-recommended)). Check it in KiCad's 3D view. If the encoder and jack heights can't both work on one board, split into two.
 6. **PCB layout.** Claude places the panel parts from `hardware/panel/layout.toml`, then the RP2350, power, codec and analog circuits following each datasheet's layout guidance, and does a first routing pass. Then we review together in KiCad: you look, Claude fixes. The USB pair gets recalculated for PCBWay's stackup first.

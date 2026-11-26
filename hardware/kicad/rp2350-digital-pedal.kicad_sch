@@ -15,7 +15,7 @@
 	(lib_symbols)
 	(sheet
 		(at 30 60)
-		(size 55 30)
+		(size 65 30)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -56,8 +56,8 @@
 		)
 	)
 	(sheet
-		(at 100 60)
-		(size 55 30)
+		(at 120 60)
+		(size 65 30)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -72,7 +72,7 @@
 		)
 		(uuid "82dda4fa-b944-5850-ac93-8057641c4dd9")
 		(property "Sheetname" "Audio input"
-			(at 100 59.3 0)
+			(at 120 59.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -81,7 +81,7 @@
 			)
 		)
 		(property "Sheetfile" "audio_in.kicad_sch"
-			(at 100 90.6 0)
+			(at 120 90.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -98,8 +98,8 @@
 		)
 	)
 	(sheet
-		(at 170 60)
-		(size 55 30)
+		(at 210 60)
+		(size 65 30)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -114,7 +114,7 @@
 		)
 		(uuid "f93cd41d-a171-56f9-b3dd-e6370ee43ef6")
 		(property "Sheetname" "Audio output"
-			(at 170 59.3 0)
+			(at 210 59.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -123,7 +123,7 @@
 			)
 		)
 		(property "Sheetfile" "audio_out.kicad_sch"
-			(at 170 90.6 0)
+			(at 210 90.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -140,8 +140,8 @@
 		)
 	)
 	(sheet
-		(at 240 60)
-		(size 55 30)
+		(at 300 60)
+		(size 65 30)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -156,7 +156,7 @@
 		)
 		(uuid "ca560d08-f24f-5a90-9569-c29767bdfa77")
 		(property "Sheetname" "MCU"
-			(at 240 59.3 0)
+			(at 300 59.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -165,7 +165,7 @@
 			)
 		)
 		(property "Sheetfile" "mcu.kicad_sch"
-			(at 240 90.6 0)
+			(at 300 90.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -182,8 +182,8 @@
 		)
 	)
 	(sheet
-		(at 310 60)
-		(size 55 30)
+		(at 30 120)
+		(size 65 30)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -198,7 +198,7 @@
 		)
 		(uuid "d15b3d8a-7e99-5eb4-93c2-6a12c5301be9")
 		(property "Sheetname" "Power"
-			(at 310 59.3 0)
+			(at 30 119.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -207,7 +207,7 @@
 			)
 		)
 		(property "Sheetfile" "power.kicad_sch"
-			(at 310 90.6 0)
+			(at 30 150.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -224,8 +224,8 @@
 		)
 	)
 	(sheet
-		(at 380 60)
-		(size 55 30)
+		(at 120 120)
+		(size 65 30)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -240,7 +240,7 @@
 		)
 		(uuid "2461419c-ca58-5250-8069-39ccb3681949")
 		(property "Sheetname" "Bypass and jacks"
-			(at 380 59.3 0)
+			(at 120 119.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -249,7 +249,7 @@
 			)
 		)
 		(property "Sheetfile" "bypass.kicad_sch"
-			(at 380 90.6 0)
+			(at 120 150.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -261,6 +261,48 @@
 			(project "rp2350-digital-pedal"
 				(path "/d691003e-a047-5a8c-b926-618397e55f05"
 					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 210 120)
+		(size 65 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "ba6957f8-b72b-583d-98ce-e9ff3e819dfe")
+		(property "Sheetname" "Controls and UI"
+			(at 210 119.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "controls.kicad_sch"
+			(at 210 150.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rp2350-digital-pedal"
+				(path "/d691003e-a047-5a8c-b926-618397e55f05"
+					(page "8")
 				)
 			)
 		)
@@ -277,7 +319,7 @@
 		)
 		(uuid "9cf4e73c-7a7c-53f2-8cbd-a250ed2b2e8c")
 	)
-	(text "Sheets connect through global labels (I2S_*, CODEC_*, FX_*, OLED_*, PANEL_*) and power symbols.\nStill to draw: Controls and UI (OLED connector, 74HC165 chain, 6 encoders, 3 footswitches, 3 LEDs)."
+	(text "Sheets connect through global labels (I2S_*, CODEC_*, FX_*, OLED_*, PANEL_*, EXP_*) and power symbols."
 		(exclude_from_sim no)
 		(at 20 25 0)
 		(effects

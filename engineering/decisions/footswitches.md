@@ -15,7 +15,7 @@ Status: **DECIDED 2026-11-25.** Three soft-touch momentary footswitches, about 5
 - **Part:** PIC PBS24B4 soft-touch SPST momentary (Tayda A-1091). Soft touch means no click.
 - **Inputs:** read through the [74HC165 chain](controls.md) with the encoders, so they cost no extra GPIOs.
 - **LEDs:** one 3 mm LED above each footswitch (`LED_1` to `LED_3`, GPIO11, 12 and 19, PWM for dimming). The separate clip LED is dropped: the OLED shows clipping instead.
-- **External footswitch:** three spare shift-register inputs are reserved for a TRS footswitch jack later.
+- **External footswitch:** the [expression and aux jack](controls.md#decision-an-expression-and-aux-jack-on-rev-a-2026-11-26) J8 takes a single or dual footswitch, read on two ADC pins.
 
 ## Options considered
 

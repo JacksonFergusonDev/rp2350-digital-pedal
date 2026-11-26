@@ -13,7 +13,7 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package / Foot
 12,"L2,L3",2,TBD,TBD,"Inductor 3.3 uH (L2, boost) and 4.7 uH (L3, buck), shielded, Isat >= 1.5 A",4x4mm (FNR4018S footprint),SMD,Pick parts PCBWay stocks
 13,"D1,D3,D4",3,MDD,SS14,"Schottky 1 A 40 V",SMA (DO-214AC),SMD,Reverse polarity + diode-OR + boost rectifier
 14,D2,1,Littelfuse,SMAJ13A,"TVS 13 V standoff, 14.4 V min breakdown",SMA (DO-214AC),SMD,Clamps below the LP2985's 16 V limit; with F1 it trips on an 18 V adapter
-15,"D5,D6",2,Nexperia,BAV99,"Dual switching diode, input ESD clamp",SOT-23,SMD,
+15,"D5,D6,D11",3,Nexperia,BAV99,"Dual switching diode, ESD clamp",SOT-23,SMD,"D5 guitar input, D6/D11 expression jack tip and ring"
 16,"D7,D8",2,Diodes Inc,1N4148W,"Switching diode, relay flyback",SOD-123,SMD,
 17,U10,1,STMicroelectronics,USBLC6-2SC6,"USB ESD protection",SOT-23-6,SMD,
 18,J4,1,GCT,USB4105-GF-A,"USB-C receptacle, USB 2.0, 16-pin",SMD + THT pegs,SMD,
@@ -57,3 +57,17 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package / Foot
 56,"R64,R65",2,,,"4.7 kOhm 1%",0603,SMD,Relay driver base resistors
 57,"R66",1,,,"100 kOhm 1%",0603,SMD,RELAY_DRV pull-down (bypass at power-up)
 58,"R67,R68,C66",3,,,"10 kOhm pull-up / 1 kOhm series / 10 nF",0603,SMD,OUT R ring detect
+59,"U13,U14,U15",3,Nexperia,"74HC165D,653","8-bit parallel-in serial-out shift register",SOIC-16,SMD,Panel input chain scanned by PIO
+60,"RN1-RN12",12,Yageo,YC164-JR-0710KL,"Resistor array 4 x 10 kOhm 5%",0603 x4 convex,SMD,Panel input pull-ups (RN1-RN6) and series (RN7-RN12)
+61,"C67-C87",21,,,"10 nF X7R 25 V",0603,SMD,Panel input filters (10k + 10n)
+62,"C88-C90",3,,,"100 nF X7R 25 V",0603,SMD,74HC165 decoupling
+63,"SW3-SW8",6,Alpha,RE111F-41B3-15F-20P,"Rotary encoder 11 mm, 20 detents, push switch, 6 mm D shaft",EC11 pattern (verify),THT,Tayda A-6331. Hand-soldered
+64,"D12,D13,D14",3,,,"3 mm LED, colour TBD",LED_D3.0mm,THT,Tayda. Avoid blue and white
+65,"R69,R70,R71",3,,,"470 Ohm 1%",0603,SMD,LED current (about 2.5 mA calculated)
+66,J8,1,REAN,NYS216,"6.35 mm stereo jack, insulated, PCB, expression and aux",PCB (footprint TBD),THT,Tayda A-7228
+67,"R73,R74,R75",3,,,"1 kOhm 1%",0603,SMD,Expression ring feed and ADC series resistors
+68,"R72",1,,,"10 kOhm 1%",0603,SMD,OLED chip-select pull-up
+69,"R76",1,,,"100 kOhm 1%",0603,SMD,Expression tip pull-up
+70,"C91,C92",2,,,"10 nF X7R 25 V",0603,SMD,Expression ADC filters
+71,J9,1,JST,B4B-XH-A,"4-pin header to the footswitches",JST XH 2.5 mm,THT,
+72,J10,1,JST,B7B-XH-A,"7-pin header to the OLED module",JST XH 2.5 mm,THT,

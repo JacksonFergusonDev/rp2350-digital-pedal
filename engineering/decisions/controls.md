@@ -14,6 +14,7 @@ Status: **DECIDED 2026-11-25.** Six endless rotary encoders with push switches r
 - **A push switch on every knob.** Firmware uses it for reset to default, fine adjustment while held, a second layer of parameters, and selecting a parameter to fill the screen. Pots with momentary push switches are rare; on encoders it's standard.
 - **Six, in one row under the OLED.** The screen shows 6 parameter columns in knob order. Six covers a complex effect on one page, or two effects in a chain with 3 knobs each, or 4 effect knobs plus 2 global ones (level, mix).
 - **Part:** Alpha RE111F-41B3-15F-20P (Tayda A-6331): 11 mm, 20 detents, push switch, PCB mount, 6 mm D shaft. See the [panel parts](panel-parts.md) list.
+- **Mounting tabs float.** The bushing already meets the enclosure through its nut, so grounding the tabs would add six more ground-to-chassis bonds. H1 stays the only one ([bypass decision](bypass.md)).
 
 ## Decision: read the switches through 74HC165 shift registers
 
@@ -22,7 +23,9 @@ Each encoder needs 3 inputs (A, B and push), so 6 encoders plus 3 footswitches n
 - **Three 74HC165 parallel-in, serial-out registers in a chain** give 24 inputs on 3 GPIOs: `PANEL_LOAD_N` (GPIO8), `PANEL_CLK` (GPIO9) and `PANEL_DATA` (GPIO10).
 - **A PIO state machine scans the chain continuously** and pushes each 24-bit snapshot to a FIFO, so the CPU decodes encoder steps from snapshots without bit-banging. Load and clock are consecutive pins so they can be PIO side-set pins.
 - **Scan rate (calculated):** at a 4 MHz shift clock, 24 bits plus the load pulse take under 10 µs, so the chain can be scanned at tens of kHz. A 20-detent encoder spun fast (5 turns per second) gives about 400 quadrature transitions per second, so no step is missed.
-- **Inputs:** 18 encoder lines, 3 footswitches, and 3 spares reserved for an external footswitch jack. Each input has a pull-up to 3.3 V, and the switch pulls it to ground. Debounce RC values come with the Controls sheet, from the encoder's datasheet.
+- **Inputs:** 18 encoder lines, 3 footswitches, and 3 spares (pulled up, unused). The switch pulls its input to ground.
+- **Filter on every input:** a 10 kΩ pull-up at the switch, then 10 kΩ in series and 10 nF to ground at the register, the filter Bourns suggests for its PEC11R encoders (Alpha publishes none). The time constants are 0.1 ms when the switch closes and 0.2 ms when it opens (calculated), far shorter than the 2.5 ms between steps of a fast-spun encoder. The 74HC165 has no Schmitt inputs, so a slow edge can read either way for one scan; the quadrature decoder ignores invalid transitions.
+- **Read order:** U13 takes E1 A, E1 B, E1 push, E2 A, E2 B, E2 push, E3 A, E3 B on D0 to D7; U14 takes E3 push, E4 (A, B, push), E5 (A, B, push), E6 A; U15 takes E6 B, E6 push, FS1, FS2, FS3 and the 3 spares. After a load, the first bit out is U15 D7 and the last is U13 D0.
 - **BOOTSEL:** encoder E1's push switch keeps the diode D9 to the BOOTSEL node, so holding E1 at power-up still enters BOOTSEL. Its net is `ENC1_SW`, with pull-up R57. See the [BOOTSEL decision](bootsel-access.md).
 
 ## Decision: an expression and aux jack on Rev A (2026-11-26)
@@ -30,9 +33,10 @@ Each encoder needs 3 inputs (A, B and push), so 6 encoders plus 3 footswitches n
 A sixth jack on the back wall, J8, takes either an expression pedal or an external footswitch (single or dual). Adding it later would mean a new drilled enclosure, and it costs one jack and a few passives.
 
 - **Part:** the same REAN NYS216 stereo jack as the audio jacks (Tayda A-7228), at x = 82 mm on the back wall, between DC and OUT R. See the [panel layout](../../hardware/panel/README.md).
-- **Pins:** tip to `EXP_TIP` (GPIO26, ADC0) and ring to `EXP_RING` (GPIO27, ADC1), both through a series resistor with a small filter cap, and each with its own pull-up to 3.3 V. Sleeve is ground. GPIO28 and 29 stay on the expansion header.
-- **Why two ADC pins with matching pull-ups:** expression pedals don't agree on which of tip and ring is the wiper. With identical pull-ups on both, the pot's top end sits below 3.3 V and the wiper reads a fraction of it, whichever way round it's wired. Firmware reads both pins and uses the ratio, so either polarity works and supply drift cancels. A footswitch shorts tip or ring (or both, for a dual switch) to the sleeve, which reads as near 0 V.
-- **Values and ESD protection** come with the Controls sheet. The jack is exposed to the outside world, so both lines get a clamp, and the pull-ups keep the ADC pins at or below 3.3 V.
+- **Pins:** tip to `EXP_TIP` (GPIO26, ADC0) and ring to `EXP_RING` (GPIO27, ADC1). Sleeve is ground. GPIO28 and 29 stay on the expansion header, which also breaks out `EXP_TIP` and `EXP_RING` for probing.
+- **Circuit (Controls sheet):** R73 (1 kΩ) feeds the ring from 3.3 V. Tip has a 100 kΩ pull-up (R76). Each line reaches its ADC pin through 1 kΩ (R74, R75) with 10 nF to ground (C91, C92) and a BAV99 clamp to the rails (D6, D11), because the jack is exposed to the outside world.
+- **Expression pedal:** the standard TRS wiring, tip = wiper and ring = the pot's top end. Firmware reads both pins and uses the ratio, so the 1 kΩ feed and supply drift cancel, and calibrates heel and toe. With a 10 kΩ pedal the 100 kΩ pull-up bends the curve by under 3% (calculated). Pedals wired the other way round (ring = wiper) aren't supported.
+- **Footswitch:** a switch shorts tip or ring (or both, for a dual switch) to the sleeve, which reads near 0 V. A TS plug grounds the ring permanently, drawing 3.3 mA through R73.
 - The 3 spare 74HC165 inputs stay spare: the ADC pins already read footswitches.
 
 ## Freed pins
@@ -51,5 +55,4 @@ The pots' ADC pins (GPIO26 to 29) were freed by the encoders. GPIO26 and 27 now 
 
 ## Open items
 
-- Draw the Controls sheet: 74HC165 chain, pull-ups, debounce, encoder footprints, footswitch and LED connectors, OLED connector, and the expression jack J8 with its pull-ups, filters and ESD clamps.
 - Check the Alpha drawing for the "-41" mounting style and bushing height before setting the PCB height.
