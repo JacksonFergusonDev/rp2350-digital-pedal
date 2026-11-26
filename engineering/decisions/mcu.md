@@ -25,7 +25,7 @@ The RP2350A, flash, crystal and core regulator are copied from Raspberry Pi's **
 - **CODEC_SCKI to GPIO20 (GPIN0)** through a DNP 0 Ω resistor (R51). If the ADC-master clock scheme fails, fit R51 and firmware can clock from the codec's 12.288 MHz. See the [codec decision](codec.md#schematic-options-rev-a).
 - **OLED on SPI0** (5 pins) with 33 Ω series resistors R52 and R53 on clock and data. The 3.12" SSD1322 display has no I2C. See the [display decision](display.md). (Until 2026-11-25 this was I2C on GPIO2 and 3, for a smaller display.)
 - **Panel inputs through three 74HC165 shift registers** on 3 pins, scanned by PIO: 6 encoders with push switches, 3 footswitches and 3 spares. See the [controls decision](controls.md).
-- **2×6 expansion header** (J6) with the spare GPIOs (4, 5 and 26 to 29), UART0 for debug output, and UART1 on GPIO4/5 for MIDI later. GPIO26 to 29 can be ADC inputs, for an expression pedal or supply monitoring.
+- **2×6 expansion header** (J6) with the spare GPIOs (4, 5, 28 and 29; GPIO26 and 27 moved to the expression jack on 2026-11-26), UART0 for debug output, and UART1 on GPIO4/5 for MIDI later. GPIO28 and 29 can be ADC inputs, for supply monitoring.
 - **Filtered OLED supply** `+3V3_OLED` (FB2, C59, C61): see the [OLED supply decision](oled-supply.md).
 
 ## GPIO pin map
@@ -60,8 +60,8 @@ Pin functions are from the RP2350 datasheet (build f6dffdf503a8), Table 677. PIO
 | 23 | 35 | I2S_DOUT | PIO input (codec to RP2350) | |
 | 24 | 36 | I2S_DIN | PIO output (RP2350 to codec) | Through R50 |
 | 25 | 37 | CODEC_RST_N | Codec reset, active low | Held low by R28 until firmware releases it |
-| 26 | 40 | EXP_GPIO26 | ADC0 (spare) | Expansion header. Freed when encoders replaced the pots |
-| 27 | 41 | EXP_GPIO27 | ADC1 (spare) | Expansion header |
+| 26 | 40 | EXP_TIP | ADC0 | Expression and aux jack J8, tip (added 2026-11-26, see [controls](controls.md#decision-an-expression-and-aux-jack-on-rev-a-2026-11-26)) |
+| 27 | 41 | EXP_RING | ADC1 | Expression and aux jack J8, ring |
 | 28 | 42 | EXP_GPIO28 | ADC2 (spare) | Expansion header |
 | 29 | 43 | EXP_GPIO29 | ADC3 (spare) | Expansion header |
 
@@ -70,4 +70,4 @@ The codec signals (GPIO20 to 25) and the spare ADC pins (GPIO26 to 29) sit on th
 ## Open items
 
 - Confirm the pin-side assumption against the QFN-60 footprint during placement, and swap GPIOs within the panel group if routing is easier. Update this table when you do.
-- Check that the 2-layer USB trace geometry works on our board thickness (guide §5.1 assumes 1 mm).
+- Recalculate the USB trace geometry for PCBWay's 4-layer stackup (guide §5.1 assumes a 2-layer 1 mm board). See the [PCB stackup](pcb-stackup.md).

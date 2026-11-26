@@ -25,9 +25,19 @@ Each encoder needs 3 inputs (A, B and push), so 6 encoders plus 3 footswitches n
 - **Inputs:** 18 encoder lines, 3 footswitches, and 3 spares reserved for an external footswitch jack. Each input has a pull-up to 3.3 V, and the switch pulls it to ground. Debounce RC values come with the Controls sheet, from the encoder's datasheet.
 - **BOOTSEL:** encoder E1's push switch keeps the diode D9 to the BOOTSEL node, so holding E1 at power-up still enters BOOTSEL. Its net is `ENC1_SW`, with pull-up R57. See the [BOOTSEL decision](bootsel-access.md).
 
+## Decision: an expression and aux jack on Rev A (2026-11-26)
+
+A sixth jack on the back wall, J8, takes either an expression pedal or an external footswitch (single or dual). Adding it later would mean a new drilled enclosure, and it costs one jack and a few passives.
+
+- **Part:** the same REAN NYS216 stereo jack as the audio jacks (Tayda A-7228), at x = 82 mm on the back wall, between DC and OUT R. See the [panel layout](../../hardware/panel/README.md).
+- **Pins:** tip to `EXP_TIP` (GPIO26, ADC0) and ring to `EXP_RING` (GPIO27, ADC1), both through a series resistor with a small filter cap, and each with its own pull-up to 3.3 V. Sleeve is ground. GPIO28 and 29 stay on the expansion header.
+- **Why two ADC pins with matching pull-ups:** expression pedals don't agree on which of tip and ring is the wiper. With identical pull-ups on both, the pot's top end sits below 3.3 V and the wiper reads a fraction of it, whichever way round it's wired. Firmware reads both pins and uses the ratio, so either polarity works and supply drift cancels. A footswitch shorts tip or ring (or both, for a dual switch) to the sleeve, which reads as near 0 V.
+- **Values and ESD protection** come with the Controls sheet. The jack is exposed to the outside world, so both lines get a clamp, and the pull-ups keep the ADC pins at or below 3.3 V.
+- The 3 spare 74HC165 inputs stay spare: the ADC pins already read footswitches.
+
 ## Freed pins
 
-The pots' ADC pins (GPIO26 to 29) go to the expansion header, ready for an expression pedal input or supply monitoring later.
+The pots' ADC pins (GPIO26 to 29) were freed by the encoders. GPIO26 and 27 now serve the expression jack, and GPIO28 and 29 go to the expansion header for supply monitoring or other uses later.
 
 ## Options considered
 
@@ -41,5 +51,5 @@ The pots' ADC pins (GPIO26 to 29) go to the expansion header, ready for an expre
 
 ## Open items
 
-- Draw the Controls sheet: 74HC165 chain, pull-ups, debounce, encoder footprints, footswitch and LED connectors, OLED connector.
+- Draw the Controls sheet: 74HC165 chain, pull-ups, debounce, encoder footprints, footswitch and LED connectors, OLED connector, and the expression jack J8 with its pull-ups, filters and ESD clamps.
 - Check the Alpha drawing for the "-41" mounting style and bushing height before setting the PCB height.

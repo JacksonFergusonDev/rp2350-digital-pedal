@@ -76,7 +76,7 @@ pitch = 55.0
 # Back wall, drawn unfolded above the lid so x lines up with the top view.
 # z is the hole centre's distance below the lid's top surface.
 [wall_parts.jack]
-label = "6.35 mm jack (PJ-644C)"
+label = "6.35 mm stereo jack (REAN NYS216)"
 hole = 9.5                  # 3/8 in bushing, verify
 plug = 20.0                 # right-angle plug body, typical
 
@@ -100,6 +100,12 @@ z = 18.0
 part = "dc"
 id = "DC"
 x = 56.0
+z = 18.0
+
+[[wall]]
+part = "jack"
+id = "EXP"
+x = 82.0
 z = 18.0
 
 [[wall]]

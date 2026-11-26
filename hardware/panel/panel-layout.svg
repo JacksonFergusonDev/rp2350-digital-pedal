@@ -13,6 +13,10 @@
   <circle cx="56" cy="-40" r="6" fill="#ffffff" stroke="#1d2330" stroke-width="0.35"/>
   <text x="56" y="-54.5" font-size="3" text-anchor="middle" font-weight="bold" fill="#1d2330">DC</text>
   <text x="56" y="-24" font-size="2.2" fill="#6b7280" text-anchor="middle">x 56</text>
+  <circle cx="82" cy="-40" r="10" fill="none" stroke="#6b7280" stroke-width="0.25" stroke-dasharray="1.2 0.8"/>
+  <circle cx="82" cy="-40" r="4.75" fill="#ffffff" stroke="#1d2330" stroke-width="0.35"/>
+  <text x="82" y="-54.5" font-size="3" text-anchor="middle" font-weight="bold" fill="#1d2330">EXP</text>
+  <text x="82" y="-24" font-size="2.2" fill="#6b7280" text-anchor="middle">x 82</text>
   <circle cx="108" cy="-40" r="10" fill="none" stroke="#6b7280" stroke-width="0.25" stroke-dasharray="1.2 0.8"/>
   <circle cx="108" cy="-40" r="4.75" fill="#ffffff" stroke="#1d2330" stroke-width="0.35"/>
   <text x="108" y="-54.5" font-size="3" text-anchor="middle" font-weight="bold" fill="#1d2330">OUT R</text>
@@ -127,7 +131,7 @@
   <text x="214" y="39.5" font-size="2.8" fill="#1a7f37" font-weight="bold">PASS  Foot room around the footswitches</text>
   <text x="223.5" y="43.1" font-size="2.3" fill="#6b7280">32.1 mm from FS1 to the E2 knob, need 25</text>
   <text x="214" y="49" font-size="2.8" fill="#1a7f37" font-weight="bold">PASS  Plugs fit side by side</text>
-  <text x="223.5" y="52.6" font-size="2.3" fill="#6b7280">tightest 6.0 mm (OUT R/OUT L), need 1</text>
+  <text x="223.5" y="52.6" font-size="2.3" fill="#6b7280">tightest 6.0 mm (EXP/OUT R), need 1</text>
   <text x="214" y="58.5" font-size="2.8" fill="#1a7f37" font-weight="bold">PASS  Plugs stay within the pedal's width</text>
   <text x="223.5" y="62.1" font-size="2.3" fill="#6b7280">tightest 16.0 mm (IN)</text>
   <text x="214" y="72" font-size="4" font-weight="bold" fill="#1d2330">Parts</text>
@@ -135,7 +139,7 @@
   <text x="214" y="83.2" font-size="2.5" fill="#1d2330">Alpha RE111F encoder with push, 20 mm knob</text>
   <text x="214" y="87.4" font-size="2.5" fill="#1d2330">Soft-touch momentary footswitch (PIC PBS24B4)</text>
   <text x="214" y="91.6" font-size="2.5" fill="#1d2330">3 mm LED in chrome bezel (A-661)</text>
-  <text x="214" y="95.8" font-size="2.5" fill="#1d2330">6.35 mm jack (PJ-644C)</text>
+  <text x="214" y="95.8" font-size="2.5" fill="#1d2330">6.35 mm stereo jack (REAN NYS216)</text>
   <text x="214" y="100" font-size="2.5" fill="#1d2330">2.1 mm DC jack (A-2237)</text>
   <text x="214" y="104.2" font-size="2.5" fill="#1d2330">USB-C</text>
   <text x="214" y="112.4" font-size="4" font-weight="bold" fill="#1d2330">Legend</text>

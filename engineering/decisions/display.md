@@ -17,13 +17,13 @@ Status: **DECIDED 2026-11-25.** A **3.12" 256×64 white OLED with the SSD1322 co
 - **Screen layout:** a title line in an 8-pixel font (2.4 mm), and 6 columns with values in a 16-pixel font (4.8 mm) and labels in 8 pixels. The panel drawing shows this at true size.
 - **Interface: 4-wire SPI.** The SSD1322 has no I2C, and a 7-pin module is the SPI version: SCK, MOSI, CS, DC and reset. Pins: `OLED_CS_N` GPIO1, `OLED_SCK` GPIO2 (SPI0 SCK), `OLED_MOSI` GPIO3 (SPI0 TX), `OLED_DC` GPIO6, `OLED_RST_N` GPIO7, with 33 Ω series resistors R52 and R53 on the clock and data lines at the RP2350. See the [pin map](mcu.md#gpio-pin-map).
 - **Frame time (calculated):** a full 256×64 frame at 4 bits per pixel is 8 KB. At a 10 MHz SPI clock that's about 6.6 ms, so smooth animation is possible, sent by DMA with no CPU load.
-- **Mounting:** the module sits on standoffs against the lid window and connects to the main PCB by a cable, so the PCB height is independent of the display.
+- **Mounting:** the module is fixed under the lid window and connects to the main PCB by a cable, so neither the PCB height nor its layout depends on the module's undocumented hole positions. See [panel parts](panel-parts.md#mounting-pcb-mount-most-panel-parts-recommended).
 
 ## Sourcing
 
-Tayda listed only 3 in stock on 2026-11-25, and the module is unbranded with no datasheet. Buy 2 (one spare) while stock lasts.
+Tayda listed only 3 in stock on 2026-11-25, and the module is unbranded with no datasheet. Still 3 on 2026-11-26. Buy 2 (one spare, because it's the most fragile panel part and the fallback costs about 3 times as much) in the single Tayda order, if they're still in stock.
 
-If it runs out, the documented alternative is the **Newhaven NHD-3.12-25664UC series** (about US$42 to 46 at DigiKey), which uses the same SSD1322 and the same active area, so the firmware and the window are unchanged. Its module outline differs (88 mm or wider, 20-pin header), so its standoff holes and connector would change.
+If it runs out, the documented alternative is the **Newhaven NHD-3.12-25664UC series** (about US$42 to 46 at DigiKey), which uses the same SSD1322 and the same active area, so the firmware and the window are unchanged. Its module outline differs (88 mm or wider, 20-pin header), so only its cable would change.
 
 ## Options compared
 
