@@ -3,9 +3,10 @@
 - Commit and push directly to `origin/main` by default for a single, self-contained change, such as a doc update or a small firmware fix. Check the pull request criteria below before choosing this path.
 - Commit completed, coherent changes autonomously using conventional commit messages (`feat(audio): …`, `fix(codec): …`, `docs(analog): …`, `chore: …`). The commit-msg hook validates them.
 - Push after each coherent milestone and before ending a development session. The pre-push hook runs during `git push`.
+- Don't ask for approval before routine commits, pushes, refactoring, dependency changes or other development work.
 - Never force-push, rewrite published Git history, delete remote branches, or perform destructive repository operations.
 - Never bypass Git hooks, disable CI, remove failing tests, or weaken verification to make changes pass.
-- [PROGRESS.md](PROGRESS.md) is the maintainer handoff, not a log. Update it only when current work, unresolved issues or next steps change, or at a milestone. Keep longer plans and design decisions in `engineering/` and link to them from the [engineering index](engineering/README.md).
+- [PROGRESS.md](PROGRESS.md) is the maintainer handoff, not a log. Anyone opening it should see at once where the project stands and what's next. Keep three things current: the status table by area, the numbered plan to the next milestone (such as ordering Rev A) with done steps marked and the current step labelled, and the unresolved items with a recommendation for each. Update it when any of those change, not for routine fixes. Keep longer plans and design decisions in `engineering/` and link to them from the [engineering index](engineering/README.md).
 
 ### When to use a pull request
 
@@ -13,6 +14,14 @@
 - Prefer a PR when you expect several rounds of iteration, such as bringing up a new peripheral or tuning an effect. Keep the intermediate commits on the branch and squash-merge the finished work into `main` as one conventional commit.
 - Use a PR when the change needs a lasting explanation beyond a commit message: the problem, why you chose the approach, and how you verified it. Document any invariants the change affects, such as pin assignments, the audio block size or the codec configuration.
 - Use a PR when the diff is large or the work is complex, even if it has a single goal.
+
+## Autonomous execution
+
+- Work through the plan in PROGRESS.md without asking for permission at each step.
+- Make routine design and implementation decisions yourself, following the decision records. Record major ones as described under Engineering decisions.
+- Prefer finished, checked work over partial work.
+- Use existing libraries, reference designs and KiCad library parts where they fit, rather than reinventing them.
+- Escalate only genuinely blocking ambiguities, choices that are the maintainer's to make (looks, cost trade-offs, schedule), and anything outside the repository that spends money or speaks for the maintainer: orders, quotes submitted in their name, and messages to PCBWay, Tayda or anyone else.
 
 ## Verification
 
@@ -27,6 +36,11 @@
 - `docs/` is reserved for build and user guides once there is something to build or use.
 - `firmware/` (C++ on the Pico SDK) and `hardware/` (KiCad) arrive with the first firmware and schematic work. `scripts/` holds Python development scripts as a uv project (`scripts/pyproject.toml`, ruff, mypy strict, pytest), checked by the hooks.
 - Keep effect DSP code portable C++ with no Pico SDK calls, so effects can move to other hardware (such as a Daisy Seed) by swapping the hardware layer.
+
+## Tooling
+
+- Tooling follows the same patterns as the maintainer's other repositories. Match the existing setup rather than adding alternatives: prek hooks in `.pre-commit-config.yaml`, rumdl for Markdown (not markdownlint), gitleaks, gitfluff for commit messages, zizmor and actionlint for workflows, Renovate for dependency updates, and a uv project with ruff, strict mypy and pytest for Python.
+- Pin every GitHub Action to a full commit SHA with the version in a trailing comment, such as `uses: actions/checkout@<sha> # v7.0.1`. Renovate keeps the pins current.
 
 ## Engineering decisions
 
@@ -46,5 +60,6 @@
 - Never hard-wrap Markdown. Write each paragraph and list item as a single line and let the editor soft-wrap. rumdl enforces this (`.rumdl.toml`) and its pre-commit hook joins wrapped lines automatically.
 - Write for first-time readers: lead with the answer, say "you", and use no em dashes in prose.
 - Quote prices in CAD. Label prices from USD sources as US$.
+- README badges are shields.io in `flat-square` style with `labelColor=0f172a` and the orange accent `f97316`, in the centred header block.
 - Cite datasheets (document number and section or table) for codec, regulator and MCU facts, and link performance claims to the measurement or calculation behind them.
 - This repository is public. Credit PCBWay where their sponsorship applies, but never commit sponsor contact details or private correspondence.
