@@ -6,20 +6,20 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package / Foot
 5,L1,1,Abracon,AOTA-B201610S3R3-101-T,"Inductor, 3.3 uH, RP2350 core regulator",0806 (2016 metric),SMD,Per RP2350 minimal design; confirm against Hardware design with RP2350
 6,U6,1,Texas Instruments,PCM3060PWR,"Audio codec, 24-bit stereo ADC/DAC",TSSOP-28,SMD,LCSC C2651841. Hardware mode: MODE 220k pull-up
 7,X2,1,JGHC,O3212288153350,"Oscillator, 12.288 MHz, 3.3 V CMOS, 25 ppm",3.2x2.5mm 4-pad,SMD,LCSC C437124. Codec SCKI1/SCKI2
-8,"U1,U5",2,Texas Instruments,TL072CDR,"Dual JFET op-amp",SOIC-8,SMD,
+8,"U1,U5",2,Texas Instruments,TL072HIDR,"Dual JFET op-amp, TL07xH die",SOIC-8,SMD,Input range (V-)+1.5 V to V+ on a single 8.7 V rail; confirm LCSC stock
 9,U2,1,Texas Instruments,LP2985-50DBVR,"LDO 5.0 V 150 mA low-noise, codec VCC",SOT-23-5,SMD,
-10,U3,1,Advanced Monolithic Systems,AMS1117-3.3,"LDO 3.3 V 1 A, digital supply",SOT-223,SMD,~0.6 W dissipation; give it copper
-11,U4,1,Aerosemi,MT3608,"Boost converter 5 V -> 9 V, 2 A switch, 1.2 MHz",SOT-23-6,SMD,USB power only; EN pulled low when barrel present. Alt: TI TPS61085
-12,L2,1,TBD,TBD,"Inductor, 22 uH, >=1 A sat, shielded",4x4mm,SMD,Boost inductor
+10,U3,1,Texas Instruments,TPS563208DDCR,"Buck 3.3 V, 3 A, 580 kHz forced continuous mode, digital supply",SOT-23-6,SMD,LCSC C468250. Replaces the AMS1117-3.3 (about 1.3 W of heat); see engineering/decisions/power.md
+11,U4,1,Texas Instruments,TPS61085DGKR,"Boost 5 V -> 9 V, 2 A switch, 1.2 MHz",VSSOP-8,SMD,USB power only; Q3 holds EN low when the barrel is present. Replaces the MT3608 (no manufacturer datasheet)
+12,"L2,L3",2,TBD,TBD,"Inductor 3.3 uH (L2, boost) and 4.7 uH (L3, buck), shielded, Isat >= 1.5 A",4x4mm (FNR4018S footprint),SMD,Pick parts PCBWay stocks
 13,"D1,D3,D4",3,MDD,SS14,"Schottky 1 A 40 V",SMA (DO-214AC),SMD,Reverse polarity + diode-OR + boost rectifier
-14,D2,1,Littelfuse,SMBJ15A,"TVS 15 V",SMB (DO-214AA),SMD,Optional input clamp
-15,"D5,D6",2,Nexperia,BAV99,"Dual switching diode, input ESD clamp",SOT-23,SMD,
+14,D2,1,Littelfuse,SMAJ13A,"TVS 13 V standoff, 14.4 V min breakdown",SMA (DO-214AC),SMD,Clamps below the LP2985's 16 V limit; with F1 it trips on an 18 V adapter
+15,"D5,D6,D11",3,Nexperia,BAV99,"Dual switching diode, ESD clamp",SOT-23,SMD,"D5 guitar input, D6/D11 expression jack tip and ring"
 16,"D7,D8",2,Diodes Inc,1N4148W,"Switching diode, relay flyback",SOD-123,SMD,
 17,U10,1,STMicroelectronics,USBLC6-2SC6,"USB ESD protection",SOT-23-6,SMD,
 18,J4,1,GCT,USB4105-GF-A,"USB-C receptacle, USB 2.0, 16-pin",SMD + THT pegs,SMD,
-19,"K1,K2",2,Hongfa,HFD2/005-M,"Signal relay DPDT 5 V non-latching",DIP-8 20.2x10.2mm,THT,Confirm non-latching suffix; alt: Panasonic TQ2-5V
+19,"K1,K2",2,Hongfa,HFD27/009-S,"Signal relay DPDT, 9 V 405 Ohm coil, gold-plated contacts",DIP-8 20.2x10.2mm (G5V-2 footprint),THT,LCSC C154952. Coils on +9V; see engineering/decisions/bypass.md
 20,"Q1,Q2",2,Nexperia,MMBT3904,"NPN, relay drivers",SOT-23,SMD,
-21,FB1,1,Murata,BLM18PG221SN1D,"Ferrite bead 220R @100MHz",0603,SMD,Codec VDD filter
+21,"FB1,FB2",2,Murata,BLM18PG221SN1D,"Ferrite bead 220R @100MHz",0603,SMD,Codec VDD and OLED supply filters
 22,"SW1,SW2",2,TBD,TBD,"Tactile switch, BOOTSEL and RUN",SMD 4x4mm,SMD,Internal service buttons
 23,"R1",1,,,"2.2 MOhm 1%",0603,SMD,Input pulldown
 24,"R3",1,,,"1 MOhm 1%",0603,SMD,Input bias
@@ -42,3 +42,32 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package / Foot
 41,"Cdec",30,,,"100 nF X7R 25 V",0402,SMD,Decoupling (RP2350 minimal design + codec + op-amps)
 42,"C10u",10,,,"10 uF X5R 25 V",0805,SMD,Regulator / VCOM / bulk decoupling
 43,"Cxtal1,Cxtal2",2,,,"15 pF C0G",0402,SMD,Crystal load (per minimal design)
+44,"U11,U12",2,Littelfuse,CPC1017NTR,"PhotoMOS relay 1-Form-A, output mute",SOP-4,SMD,LCSC C81521; 16407 in stock 2026-11-24
+45,D9,1,Nexperia,BAT54W,"Schottky diode, encoder BOOTSEL",SOT-323,SMD,
+46,"R19,R33",2,,,"750 Ohm 1%",0805,SMD,Output filter
+47,"C18,C19",2,,,"3.3 nF C0G 50 V",0805,SMD,Output filter
+48,F1,1,TBD,TBD,"PTC resettable fuse, 0.5 A hold, 30 V or more",1812,SMD,Barrel input
+49,"D10",1,Nexperia,BAT54W,"Schottky diode, barrel detect isolation",SOT-323,SMD,
+50,Q3,1,Nexperia,MMBT3904,"NPN, boost disable when the barrel is present",SOT-23,SMD,
+51,FB3,1,Murata,BLM18PG221SN1D,"Ferrite bead 220R @100MHz, 1.4 A",0603,SMD,Boost output filter
+52,J3,1,JST,B2B-XH-A,"2-pin header to the panel DC jack",JST XH 2.5 mm,THT,
+53,"J1,J2,J7",3,REAN,NYS216,"6.35 mm stereo jack, insulated, PCB",PCB (footprint TBD),THT,Tayda A-7228. OUT R ring = plug detect
+54,H1,1,,,"Plated M3 mounting hole, chassis bond",MountingHole_3.2mm_M3_Pad_Via,—,Bond to enclosure through R63
+55,"R63",1,,,"0 Ohm jumper",0805,SMD,Chassis bond (lift on the bench)
+56,"R64,R65",2,,,"4.7 kOhm 1%",0603,SMD,Relay driver base resistors
+57,"R66",1,,,"100 kOhm 1%",0603,SMD,RELAY_DRV pull-down (bypass at power-up)
+58,"R67,R68,C66",3,,,"10 kOhm pull-up / 1 kOhm series / 10 nF",0603,SMD,OUT R ring detect
+59,"U13,U14,U15",3,Nexperia,"74HC165D,653","8-bit parallel-in serial-out shift register",SOIC-16,SMD,Panel input chain scanned by PIO
+60,"RN1-RN12",12,Yageo,YC164-JR-0710KL,"Resistor array 4 x 10 kOhm 5%",0603 x4 convex,SMD,Panel input pull-ups (RN1-RN6) and series (RN7-RN12)
+61,"C67-C87",21,,,"10 nF X7R 25 V",0603,SMD,Panel input filters (10k + 10n)
+62,"C88-C90",3,,,"100 nF X7R 25 V",0603,SMD,74HC165 decoupling
+63,"SW3-SW8",6,Alpha,RE111F-41B3-15F-20P,"Rotary encoder 11 mm, 20 detents, push switch, 6 mm D shaft",EC11 pattern (verify),THT,Tayda A-6331. Hand-soldered
+64,"D12,D13,D14",3,,,"3 mm LED, colour TBD",LED_D3.0mm,THT,Tayda. Avoid blue and white
+65,"R69,R70,R71",3,,,"470 Ohm 1%",0603,SMD,LED current (about 2.5 mA calculated)
+66,J8,1,REAN,NYS216,"6.35 mm stereo jack, insulated, PCB, expression and aux",PCB (footprint TBD),THT,Tayda A-7228
+67,"R73,R74,R75",3,,,"1 kOhm 1%",0603,SMD,Expression ring feed and ADC series resistors
+68,"R72",1,,,"10 kOhm 1%",0603,SMD,OLED chip-select pull-up
+69,"R76",1,,,"100 kOhm 1%",0603,SMD,Expression tip pull-up
+70,"C91,C92",2,,,"10 nF X7R 25 V",0603,SMD,Expression ADC filters
+71,J9,1,JST,B4B-XH-A,"4-pin header to the footswitches",JST XH 2.5 mm,THT,
+72,J10,1,JST,B7B-XH-A,"7-pin header to the OLED module",JST XH 2.5 mm,THT,

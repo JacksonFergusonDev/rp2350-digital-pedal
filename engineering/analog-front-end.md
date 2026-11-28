@@ -2,7 +2,7 @@
 
 > **Currency:** this project uses **CAD**. Prices below are marked **US$** where they came from USD sources; convert at roughly 1.4 CAD per USD.
 
-Status: first-pass design, 2026-11-23. Values get confirmed on the breadboard before schematic capture in KiCad. Codec facts used below come from the [codec decision](decisions/codec.md) (TI PCM3060 datasheet SLAS533B).
+Status: first-pass design, 2026-11-23, now captured in the [KiCad schematic](../hardware/kicad/README.md) (draft, not reviewed). Values are calculated, not measured. Codec facts used below come from the [codec decision](decisions/codec.md) (TI PCM3060 datasheet SLAS533B).
 
 ## Overview
 
@@ -14,7 +14,7 @@ IN jack ─► protect/RF ─► U1A buffer ─► AA filter ─► PCM3060 ADC 
 USB-C 5 V ─► boost ─┴─(diode-OR) ─► op-amp rail / LP2985 codec 5 V / 3.3 V LDO ─► RP2350   (details §1)
 ```
 
-Two **TL072**s (dual JFET op-amps): U1A input buffer, U1B left output stage, U5A right output stage, and U5B spare (or a Vbias buffer). **Mono in, stereo out.**
+Two **TL072H**s (dual JFET op-amps, see the [op-amp decision](decisions/op-amp.md)): U1A input buffer, U1B left output stage, U5A right output stage, and U5B spare (or a Vbias buffer). **Mono in, stereo out.**
 
 ## Design targets
 
@@ -25,6 +25,8 @@ Two **TL072**s (dual JFET op-amps): U1A input buffer, U1B left output stage, U5A
 - Cheap, common parts that PCBWay can source (sponsorship constraint).
 
 ## 1. Power: DECIDED, 9 V barrel + USB-C (either one runs the whole pedal)
+
+> Updated 2026-11-25: the circuit is in the [power decision](decisions/power.md). A TPS563208 buck replaces the 3.3 V LDO (the larger OLED would make the LDO dissipate about 1.3 W), a TI TPS61085 replaces the MT3608, and the barrel input gains a PTC fuse and an SMAJ13A TVS. The table below is the first plan.
 
 - **9 V barrel jack** (2.1 mm, center-negative): the pedalboard standard and main power input.
 - **USB-C**: firmware updates, the preset editor, **and full power** (audio included) from a laptop, charger or power bank. One cable carries both data and power.
@@ -85,39 +87,48 @@ U1A out ── R7 470Ω ──┬── C4 4.7µF (+ toward op-amp) ── VINL 
 | C1 | 47 nF C0G/film | Input coupling. With R3 → **3.4 Hz** high-pass |
 | R3 | 1 MΩ to Vbias | Sets the DC operating point. **Input impedance ≈ R1‖R3 ≈ 690 kΩ** (raise R1 to 10 MΩ for ~0.9 MΩ) |
 | R2 + C2 | 1 kΩ + 220 pF | RF filter (723 kHz). R2 also limits ESD current into the clamp diodes |
-| R5/R6/Cf | 10k / **DNP** / 100 pF | Unity gain by default. Populate R6 = 10k for +6 dB with low-output single coils |
+| R5/R6/C8/C9 | 10k / **DNP** / **DNP** 10 µF / 100 pF | Unity gain by default. Fit R6 = 10k and C8 = 10 µF for +6 dB with low-output single coils. R6 returns to ground through C8, so it doesn't load VBIAS |
 | R7 + C3 | 470 Ω + 4.7 nF C0G | Anti-alias pole at **72 kHz** (the PCM3060 also has an internal 300 kHz filter and a 64× oversampling modulator). Loses only 0.4 dB into the 10 kΩ codec input |
 | C4 | 4.7 µF | Coupling into the codec (4.35 V op-amp side → 2.5 V codec side). The codec's 10 kΩ input gives a **3.4 Hz** high-pass, the value from TI's typical circuit |
 | VINR | 4.7 µF to AGND | Unused right channel, terminated |
 
-**Headroom:** the codec clips at 3 Vp-p. The TL072 can swing about 5.7 Vp-p on an 8.7 V rail, so the **codec clips first**, and that's detectable in firmware (clip LED / input meter). The op-amp's input stays ±1.5 V around 4.35 V, far from the TL072's phase-reversal region near the negative rail.
+**Headroom:** the codec clips at 3 Vp-p, so the op-amp's input swings from 2.85 V to 5.85 V around the 4.35 V bias. The TL072H accepts inputs from 1.5 V above ground up to the positive rail, so the buffer handles about 5.7 Vp-p before its input range runs out. The **codec clips first**, and that's detectable in firmware (clip LED / input meter).
+
+### Op-amp choice: TL072H
+
+The op-amps are TL072H, not the classic TL072: the classic part isn't specified on an 8.7 V single rail, and its input range doesn't reach down to 2.85 V above ground. See the [op-amp decision](decisions/op-amp.md) for the datasheet comparison and the noise correction.
 
 ## 3. Output stage
 
 ```text
-VOUTL+ (pin 20) ── C5 10µF ── R8 10k ──┬── U1B(−)      U1B(+) ── Vbias
-(VOUTL− pin 19: open)                  ├── R9 7.5k ──┐
-                                       └── C6 470p ──┴── U1B out ── R10 1k ── C7 10µF ──┬── to relay (effect out)
-                                                                                         R11 100k
-                                                                                         GND
+VOUTL+ (pin 20) ── C5 10µF ── R8 10k ──┬── R19 750 ──┬── U1B(−)      U1B(+) ── Vbias
+(VOUTL− pin 19: open)                  │             └── C6 470p ──┐
+                                       ├── C18 3n3 ── GND           │
+                                       └── R9 7.5k ─────────────────┴── U1B out ── R10 1k ── C7 10µF ──┬── to relay (effect out)
+                                                                                                         R11 100k
+                                                                                                         GND
 ```
 
 | Part | Value | Why |
 |---|---|---|
 | C5 | 10 µF | DAC is centered at 2.5 V, op-amp at 4.35 V. The 10 kΩ input gives a 1.6 Hz high-pass. The 10 kΩ load meets the DAC's ≥5 kΩ AC-coupled spec |
 | R8/R9 | 10k / 7.5k | **Gain −0.75**: DAC full scale 4 Vp-p → **3 Vp-p**, matching the input, so 0 dBFS in = 0 dBFS out = unity |
-| C6 | 470 pF C0G | Reconstruction low-pass at **45 kHz**, which removes the DAC's out-of-band noise |
+| R19, C18, C6 | 750 Ω / 3.3 nF C0G / 470 pF C0G | **2-pole multiple-feedback low-pass at 54 kHz** (Q about 0.71), TI's own example circuit (SLAS533B Figure 34c). Removes the DAC's out-of-band noise. See the [output filter decision](decisions/output-filter.md) |
 | R10 | 1 kΩ | Keeps the op-amp stable when driving long cables. Short-circuit protection |
 | C7 + R11 | 10 µF + 100 kΩ | Output coupling. R11 holds the jack side at 0 V, so the relay switches without a pop |
 
 The inverting stage flips polarity. **Firmware negates the output samples** to compensate, which costs nothing. In exchange it saves parts compared with a divider + Sallen-Key filter.
 
+The right channel's filter parts are R33 and C19.
+
 **Stereo:** the right channel is an identical copy (VOUTR+ pin 18 → U5A, same values), with VOUTR− (pin 17) left open.
 
 - Two mono jacks: **OUT L/MONO** and **OUT R**. OUT R uses a jack with a switch lug, so a GPIO sees whether a cable is plugged in. With only L plugged in, firmware sends a mono sum to L, so stereo effects don't lose half their sound on a mono rig.
-- Cost of stereo vs mono: +1 TL072, +1 relay and driver, +1 jack, ~10 passives, +1 GPIO, about US$2–3 total, and one more hole on the top panel. No real downside.
+- Cost of stereo vs mono: +1 TL072H, +1 relay and driver, +1 jack, ~10 passives, +1 GPIO, about US$2–3 total, and one more hole on the top panel. No real downside.
 
 ## 4. Bypass: relay true bypass
+
+> Updated 2026-11-25: the circuit is in the [bypass decision](decisions/bypass.md). The relays are now Hongfa HFD27/009-S with 9 V coils on +9V, K1's second pole grounds the effect input in bypass, and OUT R detects a plug through a stereo jack's ring.
 
 - **Two non-latching 5 V DPDT signal relays** (Hongfa HFD2/005-M or Panasonic TQ2-5V class), driven together, **NC contacts = bypass**.
   - K1 pole 1: OUT L ← NC: IN jack directly / NO: effect L.
@@ -126,15 +137,14 @@ The inverting stage flips polarity. **Firmware negates the output samples** to c
   - K2 pole 2: spare.
 - **Unpowered = bypass**, so if the pedal loses power, the guitar signal still passes. The cost is ~60 mA (two coils) while the effect is on. A latching relay would save that but loses the fail-safe.
 - Driven by an MMBT3904 NPN + 1N4148 flyback diode from a GPIO.
-- **Pop-free switching in firmware:** footswitch press → fade DAC output to zero (~5 ms) → toggle relay → wait ~5 ms → fade in. A purely analog pedal can't do this.
+- **Pop-free switching:** two PhotoMOS switches (U11, U12) short the output jacks to ground while the relays change over, so the dry path and any DC step across the contacts are muted too, not just the DAC. Sequence: mute and fade the DAC, switch the relays after 10 ms, unmute at 20 ms, fade in. See the [output mute decision](decisions/output-mute.md).
 - Footswitch: **soft-touch momentary SPST** (Tayda), read by a GPIO with firmware debounce. It doesn't carry audio, so it never clicks.
 
 ## 5. Controls (affects the earlier UI decision)
 
 With the RP2350A placed directly on the board, all **4 ADC inputs** (GPIO26–29) are free. (On a Pico 2 module, GPIO29 is used to monitor the supply.)
 
-- **4 pots** (B10K linear, Tayda) on GPIO26–29, each with 1 kΩ + 100 nF RC filtering, powered from the filtered `ADC_AVDD` supply (per Raspberry Pi's minimal design). Add a firmware moving average/hysteresis so values don't jitter.
-- The breadboard prototype on a Pico 2 module has only 3 usable ADC inputs, which is fine for testing.
+- **4 pots** (B10K linear, Tayda) on GPIO26–29, each with 1 kΩ + 100 nF RC filtering, powered from 3.3 V. Raspberry Pi's minimal design ties ADC_AVDD straight to 3.3 V, and we follow it (see the [MCU decision](decisions/mcu.md)). Add a firmware moving average/hysteresis so values don't jitter.
 - **LEDs:** effect-on LED plus a **clip LED** (red), each on a GPIO through a ~1–2 kΩ resistor. Firmware lights the clip LED (with a ~200 ms hold) whenever an input sample comes within ~0.5 dB of full scale.
 
 ## 6. Noise and level budget (calculated)
@@ -142,23 +152,26 @@ With the RP2350A placed directly on the board, all **4 ADC inputs** (GPIO26–29
 | Path | Full scale | Noise (20 Hz–20 kHz) | Dynamic range |
 |---|---|---|---|
 | Codec ADC alone (datasheet 99 dB) | 3 Vp-p (1.06 Vrms) | 11.9 µV | 99 dB |
-| + TL072 (18 nV/√Hz) + 1 kΩ | — | 12.2 µV | **98.8 dB** (op-amp costs 0.2 dB) |
-| Output: DAC (103 dB SE) × 0.75 + TL072 + resistors | 3 Vp-p | 9.0 µV | **101.4 dB** |
+| + TL072H (37 nV/√Hz at 1 kHz, 21 nV/√Hz at 10 kHz) + R2 + R7 | — | 12.5 µV | **98.6 dB** (op-amp costs 0.4 dB) |
+| Output: DAC (103 dB SE) × 0.75 + TL072H (noise gain 1.75) + R8 + R9 | 3 Vp-p | 10.2 µV | **100.4 dB** |
+| End to end (input chain + output stage) | 3 Vp-p | 16.1 µV | **96.4 dB** |
 
-**Conclusion: the TL072 is good enough.** A US$2–3 boutique op-amp (OPA1642) would change the result by less than 0.2 dB, because the codec sets the noise floor. A guitar at ~100–300 mVrms sits about 80–90 dB above the noise.
+Op-amp noise is integrated from 20 Hz to 20 kHz with a 1/f fit to the two datasheet points (white noise 18.4 nV/√Hz, corner about 3 kHz). The classic 18 nV/√Hz assumption gave 96.9 dB end to end, so the correction costs 0.5 dB.
+
+**Conclusion: the TL072H is good enough.** The codec's ADC still sets the input noise floor. A low-noise op-amp would mostly help the output stage, by about 2.5 dB there and well under 1 dB end to end, so it's only worth revisiting if Rev A measurements show audible hiss. A guitar at ~100–300 mVrms sits about 80–90 dB above the noise.
 
 ## 7. Layout rules for the PCB (later)
 
-- One solid ground plane. Keep the codec's AGND pins and analog parts in an "analog island" with no digital traces crossing it. Digital return currents (RP2350, flash/PSRAM, OLED, relays) stay on their own side.
+- **4-layer board** with a solid ground plane on layer 2 (see the [stackup decision](decisions/pcb-stackup.md)). Keep the codec's AGND pins and analog parts in an "analog island" with no digital traces crossing it. Digital return currents (RP2350, flash/PSRAM, OLED, relays) stay on their own side.
 - Codec decoupling right at the pins: VCC, VDD, VCOM (0.1 µF + 10 µF each).
 - 12.288 MHz oscillator next to the codec, with short SCKI traces and BCK/LRCK kept away from VINL/VOUTL.
 - Input jack → buffer trace short. Keep the input and output traces far apart (feedback/oscillation risk at high gain).
 
 ## 8. Where parts come from
 
-- **PCBWay (SMD, on the board):** TL072 (SOIC-8), LP2985-50, 3.3 V LDO, Schottkys, TVS, BAV99, MMBT3904, relay, all resistors/capacitors (C0G for audio-path caps under 10 nF, X7R/electrolytic for coupling/bulk), ferrite, PCM3060, 12.288 MHz oscillator, **RP2350A + 16 MB QSPI flash + 8 MB PSRAM + 12 MHz crystal (ABM8-272-T3, the one Raspberry Pi qualified)**, USB-C connector, boost converter.
+- **PCBWay (SMD, on the board):** TL072H (SOIC-8), LP2985-50, 3.3 V LDO, Schottkys, TVS, BAV99, MMBT3904, relay, all resistors/capacitors (C0G for audio-path caps under 10 nF, X7R/electrolytic for coupling/bulk), ferrite, PCM3060, 12.288 MHz oscillator, **RP2350A + 16 MB QSPI flash + 8 MB PSRAM + 12 MHz crystal (ABM8-272-T3, the one Raspberry Pi qualified)**, USB-C connector, boost converter.
 - **Tayda (panel, hand-soldered):** 1/4" jacks, DC jack, B10K pots, encoder, soft-touch footswitches, LED bezels, knobs.
-- **Breadboard prototype:** through-hole equivalents (TL072 DIP, film caps, 78L05 instead of the SMD regulators), mostly from Tayda. See the parts list in the [codec decision](decisions/codec.md#next-breadboard-prototype-parts).
+- **Optional codec-only prototype:** see the [prototype strategy](decisions/prototype-strategy.md). The full breadboard prototype was dropped.
 
 ## Open items
 

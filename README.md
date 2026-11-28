@@ -16,7 +16,7 @@
 
 A digital guitar pedal with its own firmware, a 24-bit audio codec and a small screen for choosing effects and presets. It follows [Systems Audio Lab](https://github.com/JacksonFergusonDev/systems-audio-lab), which built an analog overdrive and the instruments to measure it. This project moves the effects into software.
 
-The project is in the planning stage: the main design decisions are made and the breadboard prototype is next. See [PROGRESS.md](PROGRESS.md) for where things stand.
+The project is in the design stage: the main decisions are made and the Rev A schematic is being drawn. See [PROGRESS.md](PROGRESS.md) for where things stand.
 
 ## Hardware
 
@@ -25,7 +25,7 @@ The project is in the planning stage: the main design decisions are made and the
 - **Controls:** 128×64 OLED, rotary encoder, 4 pots, 2 soft-touch footswitches, clip LED.
 - **Bypass:** relay true bypass that passes your guitar through when the pedal has no power.
 - **Power:** standard 9 V barrel jack or USB-C, which also carries firmware updates and the preset editor.
-- **Enclosure:** Hammond 1590BB size, drilled and UV-printed by Tayda.
+- **Enclosure:** Hammond 1590DD, drilled and UV-printed by Tayda.
 
 The [engineering notes](engineering/README.md) explain each decision.
 

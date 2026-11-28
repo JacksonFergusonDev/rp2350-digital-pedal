@@ -42,6 +42,8 @@ C++ has less friction for real-time audio, and every reference design is written
 
 **Recommendation: multi-effect, with a small OLED + rotary encoder + 3–4 pots.**
 
+> Superseded 2026-11-25: six encoders with push switches, three footswitches and a 3.12" OLED. See the [controls](controls.md), [footswitches](footswitches.md) and [display](display.md) decisions.
+
 - **Knob/pots only:** works for 2–4 fixed effects with a selector switch. When you change effects, the pots map to new parameters and you can't see what they do. This gets painful past about 4 effects.
 - **Encoder + screen:** you can see the effect name, parameter values, presets, and tuner. A 0.96"/1.3" 128×64 I2C OLED (SSD1306/SH1106) costs about US$3 and is easy to drive.
 - **Hybrid (recommended):** 3–4 pots for "live" parameters (shown on screen with their current function), plus 1 encoder w/ push for menus and effect selection. Footswitches: **bypass** + **preset/tap-tempo**.
@@ -61,6 +63,8 @@ Suggested v1 effect set: clean boost/overdrive, delay (tap tempo), chorus/flange
 **The screen window: solved.** Tayda's Box Tool supports rectangles and triangles as well as round holes, so Tayda cuts the OLED window as a rectangle, with no hand work.
 
 **Enclosure size:** **1590BB** (119 × 94 mm) is my pick for 4 pots + encoder + screen + 2 footswitches. A 125B is possible with top-mounted jacks but tight.
+
+> Superseded 2026-11-25: a 1590DD, landscape, with top jacks. See the [enclosure decision](enclosure.md).
 
 ## 5. Parts sourcing: PCBWay vs Tayda vs AliExpress vs local
 
@@ -104,7 +108,7 @@ Rule of thumb: **anything on the PCB → PCBWay. Anything panel-mounted or mecha
 
 ## 8. Final PCB: RP2350A chip-down. DECIDED
 
-**Decision:** prototype on a Pico 2 module (breadboard), then put the **bare RP2350A chip directly on the final PCB** with 16 MB flash + 8 MB PSRAM, with PCBWay sourcing and placing it. The firmware carries over unchanged because it's the same chip.
+**Decision:** put the **bare RP2350A chip directly on the final PCB** with 16 MB flash + 8 MB PSRAM, with PCBWay sourcing and placing it. The firmware carries over unchanged because it's the same chip. (Updated 2026-11-24: the full breadboard step was dropped; see the [prototype strategy](prototype-strategy.md).)
 
 | | Pico 2 module on the PCB | RP2350A chip-down |
 |---|---|---|
@@ -128,17 +132,17 @@ References: [Hardware design with RP2350](https://pip-assets.raspberrypi.com/cat
 
 - [x] Firmware: our own, borrowing from reference projects
 - [x] Language: C++ on the Pico SDK
-- [x] UI: encoder + OLED + 4 pots (chip-down RP2350A frees the 4th ADC input), 2 soft-touch footswitches
+- [x] UI: encoder + OLED + 4 pots (chip-down RP2350A frees the 4th ADC input), 2 soft-touch footswitches. Superseded by 6 encoders, 3 footswitches and a 3.12" OLED ([controls](controls.md))
 - [x] Bypass: non-latching relay, unpowered = bypass (see [analog front end](../analog-front-end.md#4-bypass-relay-true-bypass))
-- [x] Analog front end: first pass in [analog front end](../analog-front-end.md) (TL072, unity gain)
+- [x] Analog front end: first pass in [analog front end](../analog-front-end.md) (TL072H, unity gain)
 - [x] Wi-Fi: none. Plain Pico 2 (non-W) for prototyping
 - [x] Mono in, **stereo out** (2 output jacks, sums to mono when only L is plugged in)
-- [x] Clip LED (firmware-driven)
+- [x] Clip LED (firmware-driven). Superseded: clipping shows on the OLED, and the 3 LEDs sit above the footswitches ([footswitches](footswitches.md))
 - [x] OLED window: Tayda rectangle cutout
 - [x] Power: 9 V barrel + USB-C (data + full power; boost off when barrel present), see [analog front end §1](../analog-front-end.md#1-power-decided-9-v-barrel--usb-c-either-one-runs-the-whole-pedal)
-- [x] Enclosure: 1590BB
+- [x] Enclosure: 1590BB. Superseded by the 1590DD ([enclosure](enclosure.md))
 - [x] Codec: TI PCM3060 (see [codec decision](codec.md))
 - [x] Share the PCBWay sponsorship details
-- [x] Final PCB: RP2350A chip-down + 16 MB flash + 8 MB PSRAM (§8). The Pico 2 module is for the breadboard prototype only
+- [x] Final PCB: RP2350A chip-down + 16 MB flash + 8 MB PSRAM (§8). The full breadboard prototype was later dropped for a debug-friendly Rev A (see [prototype strategy](prototype-strategy.md)); a Pico 2 module is only for the optional codec-only prototype
 - [x] Licenses: GPL-3.0-or-later for code, CERN-OHL-S-2.0 for hardware, CC-BY-SA-4.0 for docs (copyleft on both, so derivatives stay open)
 - [ ] Email PCBWay with a timeline once parts sourcing and the full plan are underway
