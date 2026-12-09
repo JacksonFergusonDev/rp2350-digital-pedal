@@ -1,6 +1,6 @@
 # MCU Circuit and GPIO Pin Map
 
-Status: **DECIDED 2026-11-24** for Rev A. The pin map is an invariant: firmware and the PCB layout both depend on it, so change it only with a PR that updates this record, the [MCU sheet](../../hardware/kicad/README.md) and the firmware together.
+Status: **DECIDED 2026-11-24** for Rev A. Updated 2026-12-09: U7 is an RP2354A with 2 MB flash in the package, and the external flash U8 is DNP (see the [RP2354 decision](rp2354.md)). The pin map is an invariant: firmware and the PCB layout both depend on it, so change it only with a PR that updates this record, the [MCU sheet](../../hardware/kicad/README.md) and the firmware together.
 
 ## MCU core circuit: copy Raspberry Pi's reference
 
@@ -10,7 +10,7 @@ The RP2350A, flash, crystal and core regulator are copied from Raspberry Pi's **
 |---|---|---|
 | Core regulator | L1 3.3 µH Abracon AOTA-B201610S3R3-101-T (polarity-marked), C49 4.7 µF at VREG_VIN, C53 4.7 µF on the 1.1 V output, R40 33 Ω + C54 4.7 µF filter on VREG_AVDD | Guide §2.1. Copy the reference layout block too, including the inductor orientation |
 | Decoupling | 100 nF per IOVDD group and per DVDD pin, 10 µF bulk on 3.3 V | Guide §2.2.1. The KiCad symbol stacks the IOVDD and DVDD pins, so the sheet shows the caps as a group |
-| Flash | W25Q128JVSIQ (16 MB, the RP2350's maximum) on QSPI_SS. R41 10 kΩ pull-up DNP | Guide §3.1 (the pull-up is unnecessary with this flash) |
+| Flash | 2 MB inside the RP2354A, on QSPI_SS. U8 W25Q128JVSIQ (16 MB) footprint kept as DNP for an RP2350A fallback. R41 10 kΩ pull-up DNP | Guide §3.1. See the [RP2354 decision](rp2354.md) |
 | Crystal | ABM8-272-T3 12 MHz, 15 pF load caps, 1 kΩ series resistor on XOUT | Guide §4. Raspberry Pi tuned the circuit for this exact crystal at 3.3 V |
 | USB | 27 Ω series resistors next to the chip | Guide §5.1 |
 | Boot and reset | BOOTSEL button through 1 kΩ to QSPI_SS, RUN button through 1 kΩ to ground | Guide §3.1, §5.4 |

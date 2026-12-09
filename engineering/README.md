@@ -24,6 +24,7 @@ This directory holds contributor references and the evidence behind design decis
 - [BOOTSEL access](decisions/bootsel-access.md): entering BOOTSEL through the encoder button with the enclosure closed.
 - [PCB stackup](decisions/pcb-stackup.md): 4 layers with a solid ground plane.
 - [Op-amp](decisions/op-amp.md): why the TL072H instead of the classic TL072 (input range on a single 8.7 V rail), with the corrected noise budget.
+- [RP2354A](decisions/rp2354.md): the RP2354A's 2 MB in-package flash instead of an external 16 MB chip, with the old footprint kept as a fallback.
 - [MCU circuit and pin map](decisions/mcu.md): the RP2350A core copied from Raspberry Pi's minimal design, the PSRAM and USB additions, and the GPIO assignment (an invariant).
 - [Enclosure](decisions/enclosure.md): a Hammond 1590DD, landscape, with every jack on the back edge.
 - [Controls](decisions/controls.md): six endless encoders with push switches, read with the footswitches through a 74HC165 chain scanned by PIO, plus an expression and aux jack on two ADC pins.

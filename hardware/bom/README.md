@@ -12,7 +12,7 @@
 
 | Part | Status |
 |---|---|
-| RP2350A | Stocked at LCSC (C42411118) and DigiKey, about US$1.10–1.70 (2026-11-23) |
+| RP2354A | LCSC C41378174; cached pages disagree on stock (900 or none) as of 2026-12-09. Fallback: RP2350A (C42411118, 3,000+ in stock) plus the W25Q128 on U8. See the [RP2354 decision](../../engineering/decisions/rp2354.md) |
 | APS6404L-3SQR-SN PSRAM | LCSC stock varies (C5333729); Mouser lists high stock (2026-11-23) |
 | PCM3060PWR codec | Stocked at LCSC (C2651841), about US$3–5 (2026-11-23) |
 | 12.288 MHz oscillator | Several 3225 CMOS parts at LCSC, such as JGHC O3212288153350 (C437124) |

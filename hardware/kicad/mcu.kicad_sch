@@ -5,7 +5,7 @@
 	(uuid "5b2e43b2-4806-5f1d-adc3-24e1f4d67991")
 	(paper "A3")
 	(title_block
-		(title "RP2350A, flash, PSRAM, crystal, USB-C data and debug")
+		(title "RP2354A (2 MB flash in package), PSRAM, crystal, USB-C data and debug")
 		(date "2026-11-24")
 		(rev "A")
 		(comment 1 "SPDX-License-Identifier: CERN-OHL-S-2.0")
@@ -5730,7 +5730,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "RP2350A core: copied from Raspberry Pi's RP2350A Minimal design R4 (MIT licence, (c) 2026 Raspberry Pi Ltd),\ndescribed in 'Hardware design with RP2350' (Release 3). Keep these values; the regulator layout must follow theirs."
+	(text "RP2350A core: copied from Raspberry Pi's RP2350A Minimal design R4 (MIT licence, (c) 2026 Raspberry Pi Ltd),\ndescribed in 'Hardware design with RP2350' (Release 3). Keep these values; the regulator layout must follow theirs.\nU7 is fitted as an RP2354A: the same die and pinout with 2 MB flash stacked in the package (A4 stepping).\nIt uses KiCad's RP2350A symbol, because the RP2354A symbol is an alias of it with identical pins."
 		(exclude_from_sim no)
 		(at 20 15 0)
 		(effects
@@ -5762,7 +5762,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "RP2350A"
+		(property "Value" "RP2354A"
 			(at 221.996 94.996 0)
 			(effects
 				(font
@@ -5789,7 +5789,7 @@
 				)
 			)
 		)
-		(property "Description" "A microcontroller by Raspberry Pi, dual CPU architecture (ARM Cortex-M33 / RISC-V Hazard3), 150MHz, no flash, 520KB SRAM, 12 PIO state machines, VQFN-60"
+		(property "Description" "A microcontroller by Raspberry Pi, dual CPU architecture (ARM Cortex-M33 / RISC-V Hazard3), 150MHz, 2MB flash, 520KB SRAM, 12 PIO state machines, VQFN-60"
 			(at 204.47 139.7 0)
 			(hide yes)
 			(effects
@@ -5798,7 +5798,7 @@
 				)
 			)
 		)
-		(property "MPN" "RP2350A"
+		(property "MPN" "RP2354A"
 			(at 204.47 139.7 0)
 			(hide yes)
 			(effects
@@ -5807,7 +5807,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C42411118"
+		(property "LCSC" "C41378174"
 			(at 204.47 139.7 0)
 			(hide yes)
 			(effects
@@ -10615,7 +10615,7 @@
 		)
 		(uuid "74dc8c92-24ee-502c-9613-003f1ec926a3")
 	)
-	(text "QSPI: 16 MB flash on QSPI_SS, 8 MB PSRAM on GPIO0 (QMI CS1n). Short, direct traces."
+	(text "QSPI: U7 is an RP2354A with 2 MB flash inside, on QSPI_SS. 8 MB PSRAM on GPIO0 (QMI CS1n).\nU8 and C55 are DNP: fit them only with an RP2350A (no internal flash), if the RP2354A is unavailable.\nKeep U8 close to U7 so its empty pads leave only a short stub. Short, direct traces."
 		(exclude_from_sim no)
 		(at 20 85 0)
 		(effects
@@ -10635,7 +10635,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "fd826f68-fc61-5250-beab-9b59bfa28a67")
 		(property "Reference" "U8"
 			(at 63.5 100.33 0)
@@ -10953,7 +10953,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "395d14bd-67b6-5b5e-8b3c-2667c2585647")
 		(property "Reference" "C55"
 			(at 88.17 110.49 0)
