@@ -1,0 +1,381 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "d691003e-a047-5a8c-b926-618397e55f05")
+	(paper "A3")
+	(title_block
+		(title "RP2350 Digital Pedal")
+		(date "2026-11-24")
+		(rev "A")
+		(comment 1 "SPDX-License-Identifier: CERN-OHL-S-2.0")
+		(comment 2 "https://github.com/JacksonFergusonDev/rp2350-digital-pedal")
+		(comment 3 "Draft: generated from the engineering notes, not yet reviewed or built")
+	)
+	(lib_symbols)
+	(sheet
+		(at 30 60)
+		(size 65 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "84fae489-dba3-58a4-8ddc-68912fded7b5")
+		(property "Sheetname" "Codec"
+			(at 30 59.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "codec.kicad_sch"
+			(at 30 90.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rp2350-digital-pedal"
+				(path "/d691003e-a047-5a8c-b926-618397e55f05"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 120 60)
+		(size 65 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "82dda4fa-b944-5850-ac93-8057641c4dd9")
+		(property "Sheetname" "Audio input"
+			(at 120 59.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "audio_in.kicad_sch"
+			(at 120 90.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rp2350-digital-pedal"
+				(path "/d691003e-a047-5a8c-b926-618397e55f05"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 210 60)
+		(size 65 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "f93cd41d-a171-56f9-b3dd-e6370ee43ef6")
+		(property "Sheetname" "Audio output"
+			(at 210 59.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "audio_out.kicad_sch"
+			(at 210 90.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rp2350-digital-pedal"
+				(path "/d691003e-a047-5a8c-b926-618397e55f05"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 300 60)
+		(size 65 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "ca560d08-f24f-5a90-9569-c29767bdfa77")
+		(property "Sheetname" "MCU"
+			(at 300 59.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 300 90.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rp2350-digital-pedal"
+				(path "/d691003e-a047-5a8c-b926-618397e55f05"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30 120)
+		(size 65 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "d15b3d8a-7e99-5eb4-93c2-6a12c5301be9")
+		(property "Sheetname" "Power"
+			(at 30 119.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 30 150.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rp2350-digital-pedal"
+				(path "/d691003e-a047-5a8c-b926-618397e55f05"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 120 120)
+		(size 65 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "2461419c-ca58-5250-8069-39ccb3681949")
+		(property "Sheetname" "Bypass and jacks"
+			(at 120 119.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "bypass.kicad_sch"
+			(at 120 150.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rp2350-digital-pedal"
+				(path "/d691003e-a047-5a8c-b926-618397e55f05"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 210 120)
+		(size 65 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "ba6957f8-b72b-583d-98ce-e9ff3e819dfe")
+		(property "Sheetname" "Controls and UI"
+			(at 210 119.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "controls.kicad_sch"
+			(at 210 150.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rp2350-digital-pedal"
+				(path "/d691003e-a047-5a8c-b926-618397e55f05"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 300 120)
+		(size 65 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "ab65a556-b61d-4720-ba73-35eda24dc41e")
+		(property "Sheetname" "Test points"
+			(at 300 119.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "test_points.kicad_sch"
+			(at 300 150.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rp2350-digital-pedal"
+				(path "/d691003e-a047-5a8c-b926-618397e55f05"
+					(page "9")
+				)
+			)
+		)
+	)
+	(text "RP2350 Digital Pedal: top level"
+		(exclude_from_sim no)
+		(at 20 15 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "9cf4e73c-7a7c-53f2-8cbd-a250ed2b2e8c")
+	)
+	(text "Sheets connect through global labels (I2S_*, CODEC_*, FX_*, OLED_*, PANEL_*, EXP_*) and power symbols."
+		(exclude_from_sim no)
+		(at 20 25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "33652779-f46e-59d9-8d86-fca6e69abafd")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

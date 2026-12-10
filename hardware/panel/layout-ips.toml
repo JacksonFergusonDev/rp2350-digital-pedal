@@ -1,0 +1,139 @@
+# SPDX-License-Identifier: CERN-OHL-S-2.0
+#
+# Top panel layout, colour IPS variant, read by scripts/panel_layout.py.
+# Same as layout.toml except the display, knob size and row positions.
+# Units are millimetres. Origin: the back-left outer corner of the lid, seen
+# from above with the player in front. x runs left to right, y runs from the
+# back (jack) edge toward the player.
+#
+# Status: PROPOSED. Dimensions marked "verify" are estimates to confirm against
+# the part drawings or the delivered parts before the drill template is final.
+
+[enclosure]
+name = "Hammond 1590DD"
+outer = [188.0, 119.5]      # Hammond 1590 series table
+inner = [178.3, 110.3]      # largest board the walls accept (RS listing)
+corner_radius = 5.0         # illustrative only
+outside_height = 37.0       # RS listing, body plus lid
+
+[checks]
+min_outline_gap = 3.0       # space between knobs, caps and bezels, for fingers
+body_margin = 1.0           # under-lid bodies must clear the inner wall by this
+foot_clearance = 25.0       # footswitch centre to the nearest knob edge
+min_plug_gap = 1.0          # space between plugs on the back wall
+
+# Part types. hole: round panel hole. window: rectangular cutout.
+# outline: what sits above the lid (knob, cap, bezel), as a diameter.
+# body / body_d: what sits under the lid, as a rectangle or a diameter.
+[parts.ips]
+label = "2.8in 320x240 colour IPS LCD, ST7789 class"
+body = [69.2, 50.0]         # glass outline (4DLCD 28320240 IPS); FPC tail to one side, verify
+active = [57.6, 43.2]       # 320 x 240 px at 0.18 mm pitch
+window = [59.8, 45.4]       # active area plus 1.1 mm each side
+pixels = [320, 240]
+fonts = [20, 40, 16]        # title, value, label heights in pixels
+grid = [3, 2]
+font_family = "Helvetica, Arial, sans-serif"
+colours = { background = "#0b0d12", text = "#f8fafc", label = "#94a3b8", accents = ["#38bdf8", "#f472b6", "#a3e635", "#fbbf24", "#a78bfa", "#fb7185"] }
+
+[parts.encoder]
+label = "Alpha RE111F encoder with push, 20 mm knob"
+hole = 7.5                  # M7 bushing, verify
+outline = 18.0              # knob diameter
+body = [11.7, 12.5]         # verify
+
+[parts.footswitch]
+label = "Soft-touch momentary footswitch (PIC PBS24B4)"
+hole = 12.2                 # 12 mm bushing, verify
+outline = 17.0              # nut and cap, verify
+body_d = 17.0               # verify
+
+[parts.led]
+label = "3 mm LED in chrome bezel (A-661)"
+hole = 6.0                  # verify
+outline = 8.0               # verify
+
+# Placements. A row places count parts at pitch, centred on x (default: the
+# lid's centre line). ids name them left to right.
+[[row]]
+part = "ips"
+ids = ["DISPLAY"]
+y = 31.0
+
+[[row]]
+part = "encoder"
+ids = ["E1", "E2", "E3", "E4", "E5", "E6"]
+y = 66.0
+pitch = 28.0
+
+[[row]]
+part = "led"
+ids = ["LED1", "LED2", "LED3"]
+y = 85.0
+pitch = 55.0
+
+[[row]]
+part = "footswitch"
+ids = ["FS1", "FS2", "FS3"]
+y = 101.0
+pitch = 55.0
+
+# Back wall, drawn unfolded above the lid so x lines up with the top view.
+# z is the hole centre's distance below the lid's top surface.
+[wall_parts.jack]
+label = "6.35 mm jack (PJ-644C)"
+hole = 9.5                  # 3/8 in bushing, verify
+plug = 20.0                 # right-angle plug body, typical
+
+[wall_parts.dc]
+label = "2.1 mm DC jack (A-2237)"
+hole = 12.0                 # verify
+plug = 16.0                 # typical power plug boot
+
+[wall_parts.usb]
+label = "USB-C"
+slot = [9.5, 4.0]           # cutout, verify against the connector
+plug = 13.0                 # typical cable overmould width
+
+[[wall]]
+part = "usb"
+id = "USB"
+x = 26.0
+z = 18.0
+
+[[wall]]
+part = "dc"
+id = "DC"
+x = 56.0
+z = 18.0
+
+[[wall]]
+part = "jack"
+id = "OUT R"
+x = 108.0
+z = 18.0
+
+[[wall]]
+part = "jack"
+id = "OUT L"
+x = 134.0
+z = 18.0
+
+[[wall]]
+part = "jack"
+id = "IN"
+x = 162.0
+z = 18.0
+
+# Mock screen content drawn in the active area at true size.
+[screen]
+title = "DIGITAL DELAY"
+labels = ["TIME", "FDBK", "MIX", "TONE", "RATE", "DEPTH"]
+values = ["420", "45", "30", "6.2", "0.8", "20"]
+
+# A shoe outline over one footswitch, for scale. Approximate, for a large shoe.
+[shoe]
+over = "FS2"
+width = 100.0               # sole width across the ball of the foot
+length = 300.0
+ball_to_toe = 75.0          # the toe reaches this far past the switch

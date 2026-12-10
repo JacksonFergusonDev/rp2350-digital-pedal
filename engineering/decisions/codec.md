@@ -2,7 +2,7 @@
 
 > **Currency:** this project uses **CAD**. Prices below are marked **US$** where they came from USD sources; convert at roughly 1.4 CAD per USD.
 
-Status: **DECIDED 2026-11-23: TI PCM3060** (PCM3060PWR, TSSOP-28). The breadboard prototype will confirm it.
+Status: **DECIDED 2026-11-23: TI PCM3060** (PCM3060PWR, TSSOP-28). Rev A will confirm it (see the [prototype strategy](prototype-strategy.md)).
 
 ## What we need
 
@@ -73,6 +73,25 @@ Electrical facts that drive the schematic:
 - **Performance @ 48 kHz (typ):** ADC SNR/DR 99 dB, THD+N –93 dB. DAC DR 103 dB single-ended / 104–105 dB differential, THD+N –94 dB.
 - **Separate clock pins:** ADC uses SCKI1/BCK1/LRCK1, DAC uses SCKI2/BCK2/LRCK2. System clock ratios: 256/384/512/768 fs for the ADC.
 
+## Schematic options (Rev A)
+
+The [schematic](../../hardware/kicad/README.md) makes the risky choices changeable on the bench, so a wrong guess costs a soldering iron rather than a board respin:
+
+- **Strap pins on option resistors.** MODE, IFMD, FMT and DEMP each have a fitted resistor for the decided level and a DNP footprint for the other level.
+- **RST pulled low (R28, 10 kΩ).** The codec stays in reset until firmware has started and releases it, which avoids a power-on pop.
+- **33 Ω series resistors** at the drivers of BCK, LRCK, DOUT and the 12.288 MHz clock, to damp ringing on the clock lines.
+- **CODEC_SCKI also goes to the RP2350.** If the ADC-master scheme below ever fails, firmware can lock to the codec clock (clock input pin) and drive BCK/LRCK itself with IFMD strapped low.
+- **I2C control option** (R77, R78, DNP since 2026-12-09). See below.
+
+### I2C control option
+
+Hardware mode gives no sign the codec is alive until audio flows. For bring-up, two DNP 0 Ω links let you switch the codec to I2C (software) control and read its registers back, as GuitarML's pedal does with its codec (see the [GuitarPedalSTM32 review](guitarpedalstm32-review.md)):
+
+- **R77** joins pin 2 (DEMP in hardware mode, SDA in software mode) to `GPIO28_SDA`, and **R78** joins pin 1 (FMT, SCL) to `GPIO29_SCL`. GPIO28 and 29 are the RP2350's I2C0 SDA and SCL, and they also go to the expansion header J6.
+- **To switch to I2C mode:** fit R77 and R78, fit R26 and R24 (10 kΩ pull-ups to `+3V3_CODEC`, which then serve as the I2C pull-ups), remove R27 and R25 (the pull-downs that set DEMP and FMT low), and tie MODE to ground: remove R20 and fit R21 as 0 Ω. The IFMD strap (pin 27) then sets the address bit.
+- **Before relying on it,** confirm the MODE levels for I2C and SPI and the I2C address in SLAS533B (the mode-control table). The strap table above records "tied directly to DGND/VDD = I2C/SPI".
+- Software mode also gives digital mute, attenuation and ADC high-pass control. Hardware mode stays the default, so Rev A doesn't depend on an I2C driver.
+
 ## Clocking: decided
 
 Both codec sections need a **system clock in sync with the audio**: 256 × 48 kHz = **12.288 MHz**. The RP2350's 150 MHz clock doesn't divide down to that cleanly, and a fractional divider adds jitter, which turns into noise. So:
@@ -100,7 +119,7 @@ Default: **mono in, mono out**. The codec is stereo anyway, so the PCB can route
 | PCM3060PWR | 3 | DigiKey / Mouser (LCSC is cheaper but ships from China) |
 | TSSOP-28 to DIP adapter boards | 3–5 | AliExpress / Amazon / local |
 | 12.288 MHz 3.3 V crystal oscillator (DIP-8/DIP-14 can is easiest on a breadboard) | 2 | DigiKey / Mouser |
-| TL072 op-amps (input buffer + output buffer) | 4 | Tayda |
+| TL072 op-amps (input buffer + output buffer). The PCB uses the TL072H; see the [op-amp choice](../analog-front-end.md#op-amp-choice-tl072h) | 4 | Tayda |
 | 220 kΩ resistors (MODE strap), 4.7 µF + 10 µF + 0.1 µF caps | few | Tayda |
 | 78L05 5 V regulator (9 V → 5 V for codec VCC and Pico 2 VSYS on the breadboard; the PCB uses the regulators in the [analog front end](../analog-front-end.md)) | 3 | Tayda |
 | 1/4" jacks, 9 V supply, breadboard, jumpers | — | Tayda / local |
