@@ -6835,15 +6835,27 @@
 		)
 		(uuid "867442a6-f4f2-55e7-b37f-c6621caf5112")
 	)
-	(label "EXP_GPIO28"
+	(global_label "GPIO28_SDA"
+		(shape bidirectional)
 		(at 232.41 175.26 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "20d8861d-9da3-5e9a-8d7f-4b3b8a96c545")
+		(uuid "1eb7e82e-2465-4207-ae9e-5cf88f9ae802")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 232.41 175.26 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -6856,15 +6868,27 @@
 		)
 		(uuid "7f200b5e-1bc8-5850-93c9-a60103cae933")
 	)
-	(label "EXP_GPIO29"
+	(global_label "GPIO29_SCL"
+		(shape bidirectional)
 		(at 232.41 177.8 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "9585e21f-59fb-5347-a07b-7d431a0c1669")
+		(uuid "2cf43bd7-2e37-4134-b02c-7d821d097c2f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 232.41 177.8 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -16672,15 +16696,27 @@
 		)
 		(uuid "4ca48716-9000-50e2-b1af-7cf32a03a99b")
 	)
-	(label "EXP_GPIO28"
+	(global_label "GPIO28_SDA"
+		(shape bidirectional)
 		(at 322.58 232.41 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
-		(uuid "3fba9d6d-3774-5ca0-a58c-2e296826645c")
+		(uuid "9da013c8-0d92-4809-85be-7744fb02fcd4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 322.58 232.41 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -16693,15 +16729,27 @@
 		)
 		(uuid "2b3076ed-bc56-5d34-9cc2-25c3f4270758")
 	)
-	(label "EXP_GPIO29"
+	(global_label "GPIO29_SCL"
+		(shape bidirectional)
 		(at 340.36 232.41 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "7ecafcef-443a-5be3-b07d-52af2773e8d1")
+		(uuid "68d40136-3c71-496b-b04d-438cf94b62ed")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 340.36 232.41 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(wire
 		(pts

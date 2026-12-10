@@ -307,6 +307,48 @@
 			)
 		)
 	)
+	(sheet
+		(at 300 120)
+		(size 65 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "ab65a556-b61d-4720-ba73-35eda24dc41e")
+		(property "Sheetname" "Test points"
+			(at 300 119.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "test_points.kicad_sch"
+			(at 300 150.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rp2350-digital-pedal"
+				(path "/d691003e-a047-5a8c-b926-618397e55f05"
+					(page "9")
+				)
+			)
+		)
+	)
 	(text "RP2350 Digital Pedal: top level"
 		(exclude_from_sim no)
 		(at 20 15 0)

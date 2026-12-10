@@ -39,3 +39,4 @@ Switching between bypass and effect must not pop or click. The first pass relied
 ## Open items
 
 - Tune the 20 ms timings on Rev A by listening and with a scope.
+- Consider the CPC1018N (same package) for a deeper mute, once its on-resistance, LED current and switching time are checked in the datasheet. See the [GuitarPedalSTM32 review](guitarpedalstm32-review.md#part-swaps-before-the-bom-is-final-step-7).

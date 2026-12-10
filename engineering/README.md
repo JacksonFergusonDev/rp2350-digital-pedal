@@ -31,4 +31,5 @@ This directory holds contributor references and the evidence behind design decis
 - [Footswitches](decisions/footswitches.md): three soft-touch switches (bypass, tap, preset) with an LED above each.
 - [Display](decisions/display.md): a 3.12" 256×64 SSD1322 OLED on SPI, compared with smaller OLEDs and colour IPS LCDs.
 - [Panel parts](decisions/panel-parts.md) (proposed): Tayda shortlist for encoders, OLED, footswitches, jacks, DC jack, LEDs, bezels and knobs, and the case for PCB-mounting most of them.
+- [GuitarPedalSTM32 review](decisions/guitarpedalstm32-review.md): what we changed after comparing GuitarML's pedal with ours (test points, codec I2C option, electrolytic coupling caps, a placement check), and the deferred findings with the step where each is due.
 - [Prototype strategy](decisions/prototype-strategy.md): skipping the full breadboard for a debug-friendly Rev A PCB, and what would trigger a Rev B.

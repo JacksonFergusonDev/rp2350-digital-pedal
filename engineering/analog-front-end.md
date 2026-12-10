@@ -89,7 +89,7 @@ U1A out ── R7 470Ω ──┬── C4 4.7µF (+ toward op-amp) ── VINL 
 | R2 + C2 | 1 kΩ + 220 pF | RF filter (723 kHz). R2 also limits ESD current into the clamp diodes |
 | R5/R6/C8/C9 | 10k / **DNP** / **DNP** 10 µF / 100 pF | Unity gain by default. Fit R6 = 10k and C8 = 10 µF for +6 dB with low-output single coils. R6 returns to ground through C8, so it doesn't load VBIAS |
 | R7 + C3 | 470 Ω + 4.7 nF C0G | Anti-alias pole at **72 kHz** (the PCM3060 also has an internal 300 kHz filter and a 64× oversampling modulator). Loses only 0.4 dB into the 10 kΩ codec input |
-| C4 | 4.7 µF | Coupling into the codec (4.35 V op-amp side → 2.5 V codec side). The codec's 10 kΩ input gives a **3.4 Hz** high-pass, the value from TI's typical circuit |
+| C4 | 4.7 µF aluminium electrolytic | Coupling into the codec (4.35 V op-amp side → 2.5 V codec side, so + toward the op-amp). The codec's 10 kΩ input gives a **3.4 Hz** high-pass, the value from TI's typical circuit. Electrolytic rather than X7R since 2026-12-09: ceramics in the audio path are microphonic and distort with DC bias (see the [GuitarPedalSTM32 review](decisions/guitarpedalstm32-review.md)) |
 | VINR | 4.7 µF to AGND | Unused right channel, terminated |
 
 **Headroom:** the codec clips at 3 Vp-p, so the op-amp's input swings from 2.85 V to 5.85 V around the 4.35 V bias. The TL072H accepts inputs from 1.5 V above ground up to the positive rail, so the buffer handles about 5.7 Vp-p before its input range runs out. The **codec clips first**, and that's detectable in firmware (clip LED / input meter).
@@ -111,11 +111,11 @@ VOUTL+ (pin 20) ── C5 10µF ── R8 10k ──┬── R19 750 ──┬�
 
 | Part | Value | Why |
 |---|---|---|
-| C5 | 10 µF | DAC is centered at 2.5 V, op-amp at 4.35 V. The 10 kΩ input gives a 1.6 Hz high-pass. The 10 kΩ load meets the DAC's ≥5 kΩ AC-coupled spec |
+| C5 | 10 µF aluminium electrolytic, + toward R8 | DAC is centered at 2.5 V, op-amp at 4.35 V. The 10 kΩ input gives a 1.6 Hz high-pass. The 10 kΩ load meets the DAC's ≥5 kΩ AC-coupled spec |
 | R8/R9 | 10k / 7.5k | **Gain −0.75**: DAC full scale 4 Vp-p → **3 Vp-p**, matching the input, so 0 dBFS in = 0 dBFS out = unity |
 | R19, C18, C6 | 750 Ω / 3.3 nF C0G / 470 pF C0G | **2-pole multiple-feedback low-pass at 54 kHz** (Q about 0.71), TI's own example circuit (SLAS533B Figure 34c). Removes the DAC's out-of-band noise. See the [output filter decision](decisions/output-filter.md) |
 | R10 | 1 kΩ | Keeps the op-amp stable when driving long cables. Short-circuit protection |
-| C7 + R11 | 10 µF + 100 kΩ | Output coupling. R11 holds the jack side at 0 V, so the relay switches without a pop |
+| C7 + R11 | 10 µF aluminium electrolytic (+ toward the op-amp) + 100 kΩ | Output coupling. R11 holds the jack side at 0 V, so the relay switches without a pop |
 
 The inverting stage flips polarity. **Firmware negates the output samples** to compensate, which costs nothing. In exchange it saves parts compared with a divider + Sallen-Key filter.
 
@@ -169,7 +169,7 @@ Op-amp noise is integrated from 20 Hz to 20 kHz with a 1/f fit to the two datash
 
 ## 8. Where parts come from
 
-- **PCBWay (SMD, on the board):** TL072H (SOIC-8), LP2985-50, 3.3 V LDO, Schottkys, TVS, BAV99, MMBT3904, relay, all resistors/capacitors (C0G for audio-path caps under 10 nF, X7R/electrolytic for coupling/bulk), ferrite, PCM3060, 12.288 MHz oscillator, **RP2350A + 16 MB QSPI flash + 8 MB PSRAM + 12 MHz crystal (ABM8-272-T3, the one Raspberry Pi qualified)**, USB-C connector, boost converter.
+- **PCBWay (SMD, on the board):** TL072H (SOIC-8), LP2985-50, 3.3 V LDO, Schottkys, TVS, BAV99, MMBT3904, relay, all resistors/capacitors (C0G for audio-path caps under 10 nF, aluminium electrolytic for audio coupling, X7R for decoupling and bulk), ferrite, PCM3060, 12.288 MHz oscillator, **RP2354A (2 MB flash in package) + 8 MB PSRAM + 12 MHz crystal (ABM8-272-T3, the one Raspberry Pi qualified)**, USB-C connector, boost converter.
 - **Tayda (panel, hand-soldered):** 1/4" jacks, DC jack, B10K pots, encoder, soft-touch footswitches, LED bezels, knobs.
 - **Optional codec-only prototype:** see the [prototype strategy](decisions/prototype-strategy.md). The full breadboard prototype was dropped.
 

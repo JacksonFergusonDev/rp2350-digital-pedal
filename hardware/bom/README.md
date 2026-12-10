@@ -1,6 +1,6 @@
 # Bill of materials
 
-[rev-a-bom.csv](rev-a-bom.csv) is the Rev A BOM, exported from the KiCad schematic on 2026-11-26 and grouped by value, footprint and part number. It's for PCBWay's sourcing check and assembly quote. DNP fitting options are left out.
+[rev-a-bom.csv](rev-a-bom.csv) is the Rev A BOM, exported from the KiCad schematic on 2026-11-26 and grouped by value, footprint and part number. It's for PCBWay's sourcing check and assembly quote. DNP fitting options and the test pads (bare copper, nothing to place) are left out. Updated by hand on 2026-12-09 for the electrolytic coupling caps.
 
 - **Assembly column:** "PCBWay" parts are placed by PCBWay. "Customer (hand-soldered)" parts are the panel parts from Tayda (the 6 encoders, the 4 jacks and the 3 LEDs), which have to line up with the enclosure holes.
 - **Not on the PCB, so not listed:** the footswitches, the DC jack, the OLED module, knobs and bezels. They connect by cable to J9, J3 and J10.

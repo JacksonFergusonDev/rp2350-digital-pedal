@@ -7013,5 +7013,238 @@
 			)
 		)
 	)
+(symbol
+		(lib_id "Device:R")
+		(at 165.1 60.96 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "82693c1c-4445-4a19-bf15-f62ebb8629c3")
+		(property "Reference" "R77"
+			(at 165.1 58.42 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify)
+			)
+		)
+		(property "Value" "0"
+			(at 165.1 63.5 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 165.1 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 165.1 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "0 ohm jumper 0805, DNP: fit for I2C control"
+			(at 165.1 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "857b9852-4398-4814-a50f-b4f021e468bd")
+		)
+		(pin "2"
+			(uuid "f385ab35-bdd3-4af4-80d5-39756a9e3033")
+		)
+		(instances
+			(project "rp2350-digital-pedal"
+				(path "/d691003e-a047-5a8c-b926-618397e55f05/84fae489-dba3-58a4-8ddc-68912fded7b5"
+					(reference "R77")
+					(unit 1)
+				)
+			)
+		)
+	)	(label "CODEC_DEMP"
+		(at 161.29 60.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a7abb994-0ddf-4e00-bc64-af0089dfd09a")
+	)
+	(global_label "GPIO28_SDA"
+		(shape bidirectional)
+		(at 168.91 60.96 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b2ee5b83-d900-4da9-9ce8-872abd15b534")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 168.91 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+(symbol
+		(lib_id "Device:R")
+		(at 165.1 71.12 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "4bdc0dc2-d032-4173-972d-fccf23542c99")
+		(property "Reference" "R78"
+			(at 165.1 68.58 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify)
+			)
+		)
+		(property "Value" "0"
+			(at 165.1 73.66000000000001 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 165.1 71.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 71.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 165.1 71.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "0 ohm jumper 0805, DNP: fit for I2C control"
+			(at 165.1 71.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "49a01660-a8f7-4eb1-8e17-9649ee8522fb")
+		)
+		(pin "2"
+			(uuid "63f7f5ee-69eb-4181-8b4e-33091de68899")
+		)
+		(instances
+			(project "rp2350-digital-pedal"
+				(path "/d691003e-a047-5a8c-b926-618397e55f05/84fae489-dba3-58a4-8ddc-68912fded7b5"
+					(reference "R78")
+					(unit 1)
+				)
+			)
+		)
+	)	(label "CODEC_FMT"
+		(at 161.29 71.12 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "59f3df99-801c-4121-adea-6933514c6a6c")
+	)
+	(global_label "GPIO29_SCL"
+		(shape bidirectional)
+		(at 168.91 71.12 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8d32c803-c23e-469a-bc28-9c418ccabbcd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 168.91 71.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(text "I2C control option (R77, R78 DNP): fit both to wire SDA/SCL to GPIO28/29 (RP2350 I2C0).\nFor software mode, also fit R26/R24 (10k pull-ups), remove R27/R25, and swap R20/R21 so MODE\nis tied to ground through 0 ohm. See engineering/decisions/codec.md."
+		(exclude_from_sim no)
+		(at 125.73 44.45 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "4fb40a47-565c-43cd-8817-f29d38ddc570")
+	)
 	(embedded_fonts no)
 )

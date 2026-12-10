@@ -81,6 +81,16 @@ The [schematic](../../hardware/kicad/README.md) makes the risky choices changeab
 - **RST pulled low (R28, 10 kΩ).** The codec stays in reset until firmware has started and releases it, which avoids a power-on pop.
 - **33 Ω series resistors** at the drivers of BCK, LRCK, DOUT and the 12.288 MHz clock, to damp ringing on the clock lines.
 - **CODEC_SCKI also goes to the RP2350.** If the ADC-master scheme below ever fails, firmware can lock to the codec clock (clock input pin) and drive BCK/LRCK itself with IFMD strapped low.
+- **I2C control option** (R77, R78, DNP since 2026-12-09). See below.
+
+### I2C control option
+
+Hardware mode gives no sign the codec is alive until audio flows. For bring-up, two DNP 0 Ω links let you switch the codec to I2C (software) control and read its registers back, as GuitarML's pedal does with its codec (see the [GuitarPedalSTM32 review](guitarpedalstm32-review.md)):
+
+- **R77** joins pin 2 (DEMP in hardware mode, SDA in software mode) to `GPIO28_SDA`, and **R78** joins pin 1 (FMT, SCL) to `GPIO29_SCL`. GPIO28 and 29 are the RP2350's I2C0 SDA and SCL, and they also go to the expansion header J6.
+- **To switch to I2C mode:** fit R77 and R78, fit R26 and R24 (10 kΩ pull-ups to `+3V3_CODEC`, which then serve as the I2C pull-ups), remove R27 and R25 (the pull-downs that set DEMP and FMT low), and tie MODE to ground: remove R20 and fit R21 as 0 Ω. The IFMD strap (pin 27) then sets the address bit.
+- **Before relying on it,** confirm the MODE levels for I2C and SPI and the I2C address in SLAS533B (the mode-control table). The strap table above records "tied directly to DGND/VDD = I2C/SPI".
+- Software mode also gives digital mute, attenuation and ADC high-pass control. Hardware mode stays the default, so Rev A doesn't depend on an I2C driver.
 
 ## Clocking: decided
 

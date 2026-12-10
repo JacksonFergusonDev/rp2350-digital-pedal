@@ -2,8 +2,9 @@ Designator,Qty,Value,Manufacturer part number,LCSC,Package,Type,Assembly,Notes
 C1,1,47n,,,1206,SMD,PCBWay,C0G 50 V 1206
 C2,1,220p,,,0805,SMD,PCBWay,C0G 50 V 0805
 C3,1,4n7,,,0805,SMD,PCBWay,C0G 50 V 0805
-"C4,C26",2,4u7,,,0805,SMD,PCBWay,X7R 25 V 0805
-"C5,C7,C10,C12",4,10u,,,1206,SMD,PCBWay,X7R 25 V 1206
+C26,1,4u7,,,0805,SMD,PCBWay,X7R 25 V 0805
+C4,1,4u7,EEE-FK1E4R7R,,CP_Elec_4x5.8,SMD,PCBWay,"Aluminium electrolytic 25 V, 4 x 5.8 mm SMD, polarised (+ toward the op-amp)"
+"C5,C7,C10,C12",4,10u,EEE-FK1E100R,C178538,CP_Elec_4x5.8,SMD,PCBWay,"Aluminium electrolytic 25 V, 4 x 5.8 mm SMD, polarised (+ toward the op-amp)"
 "C6,C11",2,470p,,,0805,SMD,PCBWay,C0G 50 V 0805
 C9,1,100p,,,0805,SMD,PCBWay,C0G 50 V 0805
 C13,1,100u,,,CP_Elec_6.3x7.7,SMD,PCBWay,25 V electrolytic 6.3x7.7

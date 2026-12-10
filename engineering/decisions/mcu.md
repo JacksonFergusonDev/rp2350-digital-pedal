@@ -25,7 +25,7 @@ The RP2350A, flash, crystal and core regulator are copied from Raspberry Pi's **
 - **CODEC_SCKI to GPIO20 (GPIN0)** through a DNP 0 Ω resistor (R51). If the ADC-master clock scheme fails, fit R51 and firmware can clock from the codec's 12.288 MHz. See the [codec decision](codec.md#schematic-options-rev-a).
 - **OLED on SPI0** (5 pins) with 33 Ω series resistors R52 and R53 on clock and data. The 3.12" SSD1322 display has no I2C. See the [display decision](display.md). (Until 2026-11-25 this was I2C on GPIO2 and 3, for a smaller display.)
 - **Panel inputs through three 74HC165 shift registers** on 3 pins, scanned by PIO: 6 encoders with push switches, 3 footswitches and 3 spares. See the [controls decision](controls.md).
-- **2×6 expansion header** (J6) with the spare GPIOs (4, 5, 28 and 29), plus `EXP_TIP` and `EXP_RING` (GPIO26 and 27, the expression jack since 2026-11-26) brought out for probing, UART0 for debug output, and UART1 on GPIO4/5 for MIDI later. GPIO28 and 29 can be ADC inputs, for supply monitoring.
+- **2×6 expansion header** (J6) with the spare GPIOs (4, 5, 28 and 29; nets `GPIO28_SDA` and `GPIO29_SCL` since 2026-12-09, because DNP links R77 and R78 can join them to the codec's I2C pins, see the [codec decision](codec.md#i2c-control-option)), plus `EXP_TIP` and `EXP_RING` (GPIO26 and 27, the expression jack since 2026-11-26) brought out for probing, UART0 for debug output, and UART1 on GPIO4/5 for MIDI later. GPIO28 and 29 can be ADC inputs, for supply monitoring.
 - **Filtered OLED supply** `+3V3_OLED` (FB2, C59, C61): see the [OLED supply decision](oled-supply.md).
 
 ## GPIO pin map

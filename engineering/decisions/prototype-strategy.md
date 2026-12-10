@@ -26,7 +26,7 @@ The datasheet itself is not the risk. Transcription mistakes are, and a pin-by-p
 
 ## Decision
 
-- **Rev A is a debug board as well as the product board:** test points on the audio path and power rails, solder jumpers or option resistors where a choice might be wrong, 0805 passives in the analog and codec sections so they're easy to swap, and an SWD debug header.
+- **Rev A is a debug board as well as the product board:** test points on the audio path and power rails (the Test points sheet, added 2026-12-09), solder jumpers or option resistors where a choice might be wrong, 0805 passives in the analog and codec sections so they're easy to swap, and an SWD debug header.
 - **Optional codec-only prototype** (Pico 2, PCM3060 on a TSSOP-28 adapter, the oscillator, two jacks, about $25): only if you want to develop the I2S firmware while Rev A is being laid out and fabricated. It is a schedule choice, not a risk reduction.
 - **Plan time for a Rev B, but don't assume it.** If Rev A only needs value changes and cleanup, Rev A ships.
 
